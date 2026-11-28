@@ -123,6 +123,19 @@ theorem invS_ietT_inLetterInterval {a : Fin 5} {x : ℝ} (hx : InLetterInterval 
   unfold invS
   ring
 
+/-- Exact image identity `S(T(P_a)) = P_{swap34 a}` on the five open intervals. -/
+theorem invS_ietT_image_eq (a : Fin 5) (y : ℝ) :
+    InLetterInterval (swap34 a) y ↔ ∃ x : ℝ, InLetterInterval a x ∧ invS (ietT x) = y := by
+  constructor
+  · intro hy
+    have h := invS_ietT_inLetterInterval hy
+    rw [swap34_involutive] at h
+    refine ⟨invS (ietT y), h.1, ?_⟩
+    rw [h.2]
+    unfold invS; ring
+  · rintro ⟨x, hx, rfl⟩
+    exact (invS_ietT_inLetterInterval hx).1
+
 theorem inLetterInterval_subset_J {a : Fin 5} {x : ℝ} (hx : InLetterInterval a x) :
     -φ ^ 2 / 2 < x ∧ x < φ ^ 3 / 2 := by
   rcases cut_chain with ⟨c1, c2, c3, c4, c5⟩
@@ -907,5 +920,81 @@ theorem fB5_iter_length_rec (w : List (Fin 5)) (k : ℕ) :
 /-- Initial prefix lengths `|f_5^k(0)|` for `k = 0..7` (`1, 2, 4, 7, 11, 17, 27, 44`). -/
 theorem fB5_prefix_lengths_0_to_7 :
     (List.range 8).map (fun k => (iterMorph fB5 k [0]).length) = [1, 2, 4, 7, 11, 17, 27, 44] := rfl
+
+/-- OEIS `A005252` (Harris–Styles 1964, offset 0):
+`1, 1, 1, 1, 2, 4, 7, 11, 17, 27, 44, ...` satisfying
+`a(n + 4) + a(n + 2) = 2 * a(n + 3) + a(n)`. -/
+def a005252 : ℕ → ℕ
+  | 0 => 1
+  | 1 => 1
+  | 2 => 1
+  | 3 => 1
+  | n + 4 => 2 * a005252 (n + 3) + a005252 n - a005252 (n + 2)
+
+/-- `a005252` is nondecreasing, so the subtraction in its definition never truncates. -/
+theorem a005252_mono_step (n : ℕ) : a005252 n ≤ a005252 (n + 1) := by
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    match n with
+    | 0 => decide
+    | 1 => decide
+    | 2 => decide
+    | 3 => decide
+    | m + 4 =>
+      have h1 : a005252 (m + 3) ≤ a005252 (m + 4) := ih (m + 3) (by omega)
+      have hdef : a005252 (m + 4 + 1) = 2 * a005252 (m + 4) + a005252 (m + 1) - a005252 (m + 3) := rfl
+      rw [hdef]
+      omega
+
+/-- Exact 4th-order Harris–Styles / OEIS `A005252` recurrence without truncation. -/
+theorem a005252_rec (n : ℕ) :
+    a005252 (n + 4) + a005252 (n + 2) = 2 * a005252 (n + 3) + a005252 n := by
+  have h : a005252 (n + 2) ≤ a005252 (n + 3) := a005252_mono_step (n + 2)
+  have hdef : a005252 (n + 4) = 2 * a005252 (n + 3) + a005252 n - a005252 (n + 2) := rfl
+  rw [hdef]
+  omega
+
+/-- Single-seed `[0]` iterate lengths satisfy the 4th-order `A005252` recurrence directly. -/
+theorem fB5_iter_zero_length_rec4 (k : ℕ) :
+    (iterMorph fB5 (k + 4) [0]).length + (iterMorph fB5 (k + 2) [0]).length =
+    2 * (iterMorph fB5 (k + 3) [0]).length + (iterMorph fB5 k [0]).length := by
+  have hZ : ∀ m : ℕ,
+      ((iterMorph fB5 (m + 4) [0]).length : ℤ) - 2 * ((iterMorph fB5 (m + 3) [0]).length : ℤ) +
+      ((iterMorph fB5 (m + 2) [0]).length : ℤ) - ((iterMorph fB5 m [0]).length : ℤ) = 0 := by
+    intro m
+    induction m with
+    | zero => decide
+    | succ m ih =>
+      have h5 := fB5_iter_length_rec [0] m
+      have h5Z : ((iterMorph fB5 (m + 5) [0]).length : ℤ) + ((iterMorph fB5 (m + 2) [0]).length : ℤ) =
+          ((iterMorph fB5 (m + 4) [0]).length : ℤ) + ((iterMorph fB5 (m + 3) [0]).length : ℤ) +
+          ((iterMorph fB5 (m + 1) [0]).length : ℤ) + ((iterMorph fB5 m [0]).length : ℤ) := by
+        exact_mod_cast h5
+      linarith
+  have hk := hZ k
+  omega
+
+/-- **Exact Single-Seed OEIS `A005252` Identity (`fB5_iter_zero_length_eq_a005252`)**:
+For every `k : ℕ`, `|f_5^k([0])| = A005252(k + 3)` (offset zero). -/
+theorem fB5_iter_zero_length_eq_a005252 (k : ℕ) :
+    (iterMorph fB5 k [0]).length = a005252 (k + 3) := by
+  induction k using Nat.strong_induction_on with
+  | h k ih =>
+    match k with
+    | 0 => rfl
+    | 1 => rfl
+    | 2 => rfl
+    | 3 => rfl
+    | m + 4 =>
+      have h0 := ih m (by omega)
+      have h2 := ih (m + 2) (by omega)
+      have h3 := ih (m + 3) (by omega)
+      have hr := fB5_iter_zero_length_rec4 m
+      have ha := a005252_rec (m + 3)
+      have hidx1 : m + 4 + 3 = m + 3 + 4 := by omega
+      have hidx3 : m + 2 + 3 = m + 3 + 2 := by omega
+      rw [hidx1]
+      rw [hidx3] at h2
+      omega
 
 end BadkobehOchemB5

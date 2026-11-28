@@ -1056,4 +1056,201 @@ theorem b5_critExp_irrational : Irrational (critExp b5) := by
   have hzero := rat_add_rat_mul_phi_eq_zero hlin
   norm_num at hzero
 
+/-! ## Section 5: Fibonacci Expansion of `E_j`, Explicit Extremal Factor Family & Length-Threshold `E*` -/
+
+/-- Standard Fibonacci numbers `F_0 = 0, F_1 = 1, F_{n+2} = F_{n+1} + F_n`. -/
+def fibNat : ℕ → ℕ
+  | 0 => 0
+  | 1 => 1
+  | n + 2 => fibNat (n + 1) + fibNat n
+
+/-- Odd negative-power Fibonacci identity:
+`-F_{2k+2} + F_{2k+1} * φ = 1 / φ ^ (2k + 1)` for every `k : ℕ`. -/
+theorem inv_phi_pow_odd_eq_fib (k : ℕ) :
+    -(fibNat (2 * k + 2) : ℝ) + (fibNat (2 * k + 1) : ℝ) * φ = 1 / φ ^ (2 * k + 1) := by
+  have hsq : φ ^ 2 = φ + 1 := phi_sq
+  have hne : φ ≠ 0 := ne_of_gt phi_pos
+  induction k with
+  | zero =>
+    simp only [Nat.mul_zero, zero_add, pow_one, fibNat, Nat.cast_one]
+    rw [inv_phi]
+    ring
+  | succ k ih =>
+    have hinv2 : 1 / φ ^ 2 = 2 - φ := by
+      rw [div_eq_iff (pow_ne_zero 2 hne)]
+      nlinarith [hsq]
+    have hpow : 1 / φ ^ (2 * (k + 1) + 1) = (1 / φ ^ (2 * k + 1)) * (1 / φ ^ 2) := by
+      have hexp : 2 * (k + 1) + 1 = (2 * k + 1) + 2 := by omega
+      rw [hexp, pow_add, one_div_mul_one_div]
+    rw [hpow, ← ih, hinv2]
+    have hf3 : fibNat (2 * (k + 1) + 1) = fibNat (2 * k + 2) + fibNat (2 * k + 1) := by
+      have hidx : 2 * (k + 1) + 1 = (2 * k + 1) + 2 := by omega
+      rw [hidx]; rfl
+    have hf4 : fibNat (2 * (k + 1) + 2) = fibNat (2 * (k + 1) + 1) + fibNat (2 * k + 2) := by
+      have hidx : 2 * (k + 1) + 2 = (2 * k + 2) + 2 := by omega
+      rw [hidx]; rfl
+    rw [hf4, hf3]
+    push_cast
+    linear_combination (fibNat (2 * k + 1) : ℝ) * hsq
+
+/-- Exact Fibonacci expansion of the canonical extremal shifted deficit `E_j` at `k = 6 + 6 * j`:
+`E_j = -F_{12 + 6j} + F_{11 + 6j} * φ = 1 / φ ^ (11 + 6j) > 0`. -/
+theorem extremal_deficit_fib_closed_form (j : ℕ) :
+    (summarySharpE ((stepSummary^[6 + 6 * j]) extremalSeedSummary)).toReal =
+      -(fibNat (12 + 6 * j) : ℝ) + (fibNat (11 + 6 * j) : ℝ) * φ ∧
+    -(fibNat (12 + 6 * j) : ℝ) + (fibNat (11 + 6 * j) : ℝ) * φ =
+      1 / φ ^ (11 + 6 * j) ∧
+    0 < 1 / φ ^ (11 + 6 * j) := by
+  have h1 := extremal_deficit_closed_form j
+  have h2 := inv_phi_pow_odd_eq_fib (5 + 3 * j)
+  have hi1 : 2 * (5 + 3 * j) + 1 = 11 + 6 * j := by omega
+  have hi2 : 2 * (5 + 3 * j) + 2 = 12 + 6 * j := by omega
+  rw [hi1, hi2] at h2
+  exact ⟨h1.trans h2.symm, h2, by positivity [phi_pos]⟩
+
+/-- Explicit periodic factor family of `b_5` realizing the canonical extremal Fibonacci branch
+`k = 6 + 6 * j` (`j : ℕ`): `p ≥ φ^(6 + 6j)` and
+`2 * (φ * p - 2 * (|w| - p)) - (4 - φ) = -F_{12 + 6j} + F_{11 + 6j} * φ = 1 / φ ^ (11 + 6j) > 0`. -/
+theorem b5_extremal_fib_family (j : ℕ) :
+    ∃ w : List (Fin 5), ∃ p : ℕ,
+      w ≠ [] ∧ IsFactorInf w b5 ∧ 1 ≤ p ∧ φ ^ (6 + 6 * j) ≤ (p : ℝ) ∧ IsPeriod w p ∧
+      2 * (φ * (p : ℝ) - 2 * ((w.length : ℝ) - (p : ℝ))) - (4 - φ) =
+        -(fibNat (12 + 6 * j) : ℝ) + (fibNat (11 + 6 * j) : ℝ) * φ ∧
+      -(fibNat (12 + 6 * j) : ℝ) + (fibNat (11 + 6 * j) : ℝ) * φ =
+        1 / φ ^ (11 + 6 * j) ∧
+      0 < 1 / φ ^ (11 + 6 * j) := by
+  rcases extremalSeed_concreteRun with ⟨hrun0, hsum0⟩
+  let s (n : ℕ) := (stepSummary^[n]) extremalSeedSummary
+  have hpk_ge_pow : ∀ k : ℕ, φ ^ k ≤ ((s k).pu.sum : ℝ) := by
+    have hnn_all : ∀ k : ℕ, (s k).pu.Nonneg ∧ nuVec (s k).pu = φ ^ k * nuVec (s 0).pu := by
+      intro k
+      induction k with
+      | zero =>
+        have hs0_eq : s 0 = extremalSeedSummary := rfl
+        rw [hs0_eq, ← hsum0]
+        exact ⟨parikhSym_nonneg _, by simp⟩
+      | succ k ih =>
+        have hs1 : s (k + 1) = stepSummary (s k) := Function.iterate_succ_apply' _ _ _
+        rw [hs1]; dsimp only [stepSummary]
+        exact ⟨stepMZ_nonneg ih.1, by rw [nuVec_stepMZ, ih.2]; ring⟩
+    intro k
+    rcases hnn_all k with ⟨hnn, hnu_eq⟩
+    have hle_sum := (nuVec_bounds_of_nonneg hnn).2
+    have hnu0_ge1 : (1 : ℝ) ≤ nuVec (s 0).pu := by
+      have hs0 : (s 0).pu = ⟨1, 1, 0, 0, 0⟩ := rfl
+      rw [hs0]; simp only [nuVec]; push_cast
+      have : 0 ≤ 1 / φ := by positivity [phi_pos]
+      linarith
+    have hpow_le : φ ^ k * 1 ≤ φ ^ k * nuVec (s 0).pu :=
+      mul_le_mul_of_nonneg_left hnu0_ge1 (pow_nonneg (le_of_lt phi_pos) k)
+    linarith
+  let k₀ := 6 + 6 * j
+  rcases exists_concreteRun_iter_summary k₀ hrun0 with ⟨i_k, p_k, m_k, hr_k, hsum_k⟩
+  rw [hsum0] at hsum_k
+  have hsums := runSummary_sums i_k p_k m_k
+  have hp_eq : (p_k : ℤ) = (s k₀).pu.sum := by
+    rw [← hsums.1, hsum_k]
+  have hm_eq : (m_k : ℤ) = (s k₀).pz.sum := by
+    rw [← hsums.2, hsum_k]
+  have hpR : ((s k₀).pu.sum : ℝ) = (p_k : ℝ) := by exact_mod_cast hp_eq.symm
+  have hmR : ((s k₀).pz.sum : ℝ) = (m_k : ℝ) := by exact_mod_cast hm_eq.symm
+  have hpk_ge : φ ^ (6 + 6 * j) ≤ (p_k : ℝ) := by
+    have h := hpk_ge_pow k₀
+    rwa [hpR] at h
+  let w : List (Fin 5) := (symSlice i_k (p_k + m_k)).map Sym5.toFin
+  have hw_len : w.length = p_k + m_k := by
+    simp [w, symSlice_length]
+  have hw_ne : w ≠ [] := by
+    intro hnil
+    have h0 := congrArg List.length hnil
+    simp only [hw_len, List.length_nil] at h0
+    have hp1 := hr_k.2.1
+    omega
+  have hw_fac : IsFactorInf w b5 := by
+    refine ⟨i_k, fun t ht => ?_⟩
+    rw [hw_len] at ht
+    simp only [w, List.getElem_map, symSlice_getElem]
+    exact (Sym5.toFin_ofFin (b5 (i_k + t))).symm
+  have hw_per : IsPeriod w p_k := by
+    intro t ht
+    rw [hw_len] at ht
+    simp only [w, List.getElem_map, symSlice_getElem]
+    have hsym := hr_k.2.2.1 t (by omega)
+    have hfin := congrArg Sym5.toFin hsym
+    simp only [b5Sym, Sym5.toFin_ofFin] at hfin ⊢
+    have hidx : i_k + (t + p_k) = i_k + t + p_k := by omega
+    rw [hidx]
+    exact hfin
+  rcases extremal_deficit_fib_closed_form j with ⟨hf1, hf2, hf3⟩
+  have hD_val : 2 * (φ * (p_k : ℝ) - 2 * ((w.length : ℝ) - (p_k : ℝ))) - (4 - φ) =
+      (summarySharpE (s k₀)).toReal := by
+    rw [summarySharpE_toReal]
+    unfold summaryD ZPhi.toReal
+    dsimp only
+    rw [hw_len]
+    push_cast
+    rw [hpR, hmR]
+    ring
+  exact ⟨w, p_k, hw_ne, hw_fac, hr_k.2.1, hpk_ge, hw_per, hD_val.trans hf1, hf2, hf3⟩
+
+/-- Set of repetition exponents restricted to factor length `|w| ≥ L`. -/
+def AsympExponentLenSet (W : ℕ → Fin 5) (L : ℕ) : Set ℝ :=
+  { r : ℝ | ∃ w : List (Fin 5), ∃ p : ℕ,
+      IsFactorInf w W ∧ L ≤ w.length ∧ 1 ≤ p ∧ IsPeriod w p ∧ r = (w.length : ℝ) / (p : ℝ) }
+
+/-- **Exact Asymptotic Critical Exponent by Factor Length (`b5_asymp_critExp_len_eq`)**:
+For EVERY length lower bound `L : ℕ`, `sSup (AsympExponentLenSet b5 L) = (5 + √5) / 4`. -/
+theorem b5_asymp_critExp_len_eq (L : ℕ) :
+    sSup (AsympExponentLenSet b5 L) = (5 + Real.sqrt 5) / 4 := by
+  have hub : ∀ r ∈ AsympExponentLenSet b5 L, r ≤ (5 + Real.sqrt 5) / 4 := by
+    rintro r ⟨w, p, hfac, _, hp, hper, rfl⟩
+    exact le_of_lt (b5_exponent_lt_crit w p hfac hp hper)
+  have hlen_ge_p : ∀ w : List (Fin 5), ∀ p : ℕ, 2 ≤ p →
+      (5 + Real.sqrt 5) / 4 - (7 - Real.sqrt 5 + 1) / (8 * (p : ℝ)) < (w.length : ℝ) / (p : ℝ) →
+      p ≤ w.length := by
+    intro w p hp2 hgt
+    have hp_pos : (0 : ℝ) < (p : ℝ) := by positivity
+    have hp2R : (2 : ℝ) ≤ (p : ℝ) := by exact_mod_cast hp2
+    have h1 : (1 : ℝ) < (w.length : ℝ) / (p : ℝ) := by
+      have hterm : (7 - Real.sqrt 5 + 1) / (8 * (p : ℝ)) ≤ (8 - Real.sqrt 5) / 16 := by
+        rw [div_le_div_iff₀ (by positivity) (by norm_num)]
+        nlinarith [sqrt5_lt_three]
+      linarith [two_lt_sqrt5]
+    have hlt : (p : ℝ) < (w.length : ℝ) := by
+      rwa [one_lt_div hp_pos] at h1
+    exact le_of_lt (by exact_mod_cast hlt)
+  have hne : (AsympExponentLenSet b5 L).Nonempty := by
+    rcases b5_sharp_second_order_optimal 1 one_pos (max L 2) with
+      ⟨w, p, _, hfac, hp, hpM, hper, _, hexp_gt⟩
+    have hp2 : 2 ≤ p := le_trans (le_max_right L 2) hpM
+    have hpL : L ≤ p := le_trans (le_max_left L 2) hpM
+    have hwL : L ≤ w.length := le_trans hpL (hlen_ge_p w p hp2 hexp_gt)
+    exact ⟨(w.length : ℝ) / (p : ℝ), w, p, hfac, hwL, hp, hper, rfl⟩
+  apply le_antisymm
+  · exact csSup_le hne hub
+  · by_contra hlt
+    push Not at hlt
+    set δ := (5 + Real.sqrt 5) / 4 - sSup (AsympExponentLenSet b5 L) with hδ_def
+    have hδ : 0 < δ := sub_pos.mpr hlt
+    obtain ⟨M, hM⟩ := exists_nat_gt (1 / δ)
+    let P₀ := max (max L 2) (M + 1)
+    rcases b5_sharp_second_order_optimal 1 one_pos P₀ with
+      ⟨w, p, _, hfac, hp, hpP0, hper, _, hexp_gt⟩
+    have hp2 : 2 ≤ p := le_trans (le_trans (le_max_right L 2) (le_max_left _ _)) hpP0
+    have hpL : L ≤ p := le_trans (le_trans (le_max_left L 2) (le_max_left _ _)) hpP0
+    have hwL : L ≤ w.length := le_trans hpL (hlen_ge_p w p hp2 hexp_gt)
+    have hmem : (w.length : ℝ) / (p : ℝ) ∈ AsympExponentLenSet b5 L :=
+      ⟨w, p, hfac, hwL, hp, hper, rfl⟩
+    have hle := le_csSup ⟨(5 + Real.sqrt 5) / 4, hub⟩ hmem
+    have hp_gt : 1 / δ < (p : ℝ) := by
+      have h1 : (M + 1 : ℝ) ≤ (p : ℝ) := by
+        exact_mod_cast le_trans (le_max_right (max L 2) (M + 1)) hpP0
+      linarith
+    have hnum_lt8 : 7 - Real.sqrt 5 + 1 < 8 := by linarith [sqrt5_pos]
+    have hterm_lt : (7 - Real.sqrt 5 + 1) / (8 * (p : ℝ)) < δ := by
+      rw [div_lt_iff₀ (by positivity : (0 : ℝ) < 8 * (p : ℝ))]
+      have hmul : 1 < (p : ℝ) * δ := (div_lt_iff₀ hδ).mp hp_gt
+      nlinarith
+    linarith
+
 end BadkobehOchemB5

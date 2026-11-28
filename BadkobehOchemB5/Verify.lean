@@ -9,7 +9,7 @@ import BadkobehOchemB5
 /-!
 # Complete Axiom Audit for `BadkobehOchemB5`
 
-Prints `#print axioms` for 100% of all 514 public `theorem` and `lemma` declarations
+Prints `#print axioms` for 100% of all 523 public `theorem` and `lemma` declarations
 across `Defs.lean`, `ComplexityAndSturmian.lean`, `SeedsCert.lean`, `CriticalExponent.lean`,
 `XYXRelation.lean`, `RoteFibonacci.lean`, `SharpCriticalExponent.lean`, and
 `StructuralProperties.lean`.
@@ -464,7 +464,7 @@ across `Defs.lean`, `ComplexityAndSturmian.lean`, `SeedsCert.lean`, `CriticalExp
 #print axioms BadkobehOchemB5.gRfB5_factor_complexity
 #print axioms BadkobehOchemB5.gRfB5_factor_complexity_zero
 
--- SharpCriticalExponent.lean (26 declarations)
+-- SharpCriticalExponent.lean (30 declarations)
 #print axioms BadkobehOchemB5.summarySharpE_toReal
 #print axioms BadkobehOchemB5.sharp_const_eq
 #print axioms BadkobehOchemB5.sharp_exp_const_eq
@@ -491,13 +491,18 @@ across `Defs.lean`, `ComplexityAndSturmian.lean`, `SeedsCert.lean`, `CriticalExp
 #print axioms BadkobehOchemB5.b5_sharp_deficit_not_attained
 #print axioms BadkobehOchemB5.b5_asymp_critExp_eq
 #print axioms BadkobehOchemB5.b5_critExp_irrational
+#print axioms BadkobehOchemB5.inv_phi_pow_odd_eq_fib
+#print axioms BadkobehOchemB5.extremal_deficit_fib_closed_form
+#print axioms BadkobehOchemB5.b5_extremal_fib_family
+#print axioms BadkobehOchemB5.b5_asymp_critExp_len_eq
 
--- StructuralProperties.lean (51 declarations)
+-- StructuralProperties.lean (56 declarations)
 #print axioms BadkobehOchemB5.swap34_involutive
 #print axioms BadkobehOchemB5.revSwap34_involutive
 #print axioms BadkobehOchemB5.revSwap34_length
 #print axioms BadkobehOchemB5.ietT_of_inLetterInterval
 #print axioms BadkobehOchemB5.invS_ietT_inLetterInterval
+#print axioms BadkobehOchemB5.invS_ietT_image_eq
 #print axioms BadkobehOchemB5.inLetterInterval_subset_J
 #print axioms BadkobehOchemB5.exists_ball_inLetterInterval
 #print axioms BadkobehOchemB5.exists_ball_same_itinerary
@@ -544,3 +549,7 @@ across `Defs.lean`, `ComplexityAndSturmian.lean`, `SeedsCert.lean`, `CriticalExp
 #print axioms BadkobehOchemB5.iterSym5_length_eq_iterMorph_fB5
 #print axioms BadkobehOchemB5.fB5_iter_length_rec
 #print axioms BadkobehOchemB5.fB5_prefix_lengths_0_to_7
+#print axioms BadkobehOchemB5.a005252_mono_step
+#print axioms BadkobehOchemB5.a005252_rec
+#print axioms BadkobehOchemB5.fB5_iter_zero_length_rec4
+#print axioms BadkobehOchemB5.fB5_iter_zero_length_eq_a005252

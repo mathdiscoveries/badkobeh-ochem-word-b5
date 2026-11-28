@@ -4,38 +4,22 @@ version: "v0.4"
 project:
   name: "Badkobeh and Ochem's Word b5: Interval-Exchange Coding, Factor Complexity 4n + 1, Projections, and Critical Exponent"
   description: >-
-    Unconditional Lean 4 + Mathlib formalization (514 audited declarations,
-    zero sorry, zero native_decide, standard axioms only) resolving all four
-    questions and observations (Q1, Q2, O1, O2) from Badkobeh and Ochem
-    (Theoret. Comput. Sci. 588, 2015) for the 5-letter morphic fixed point b5
-    = f5^omega(0) (0 -> 01, 1 -> 23, 2 -> 4, 3 -> 21, 4 -> 0). The library
-    identifies b5 as the exact 5-interval coding of a golden-ratio 3-interval
-    exchange on (-phi^2/2, phi^3/2) via the -1/phi left eigenvector, proving
-    unconditionally that (Q1) b5 has exact factor complexity 4n + 1 for every
-    n >= 0, (O1) g_fib(b5) has the exact same factors as the Fibonacci word
-    with complexity n + 1, (O2) g_rf(b5) has the exact same factors as the
-    Rote-Fibonacci word with complexity 2n for n >= 1, and (Q2) the critical
-    exponent of b5 is exactly (5 + sqrt(5))/4 and is strictly unattained. It
-    also proves the sharp second-order bound |w|/p < (5 + sqrt(5))/4 - (7 -
-    sqrt(5))/(8p) with exact unattained deficit infimum (7 - sqrt(5))/4,
-    asymptotic critical exponent E*(b5) = (5 + sqrt(5))/4, irrationality of
-    E(b5), reversal-swap (3 <-> 4) language invariance, ternary 3-IET collapse
-    complexity 2n + 1, unbounded balance defect, and the exact 5th-order
-    length recurrence satisfied by f5-iterate lengths of every starting word
-    (for the seed [0] the lengths are OEIS A005252(k + 3), offset zero; that
-    single-seed identification is not stated in Lean). Companion manuscript
-    and verification archive:
-    https://mathdiscoveries.org/results/badkobeh-ochem-word-b5. Coverage by
-    this package's Palomar comparison: the four headline questions and
-    observations Q1, Q2, O1 and O2 are compared in Lean, 4 of 4 (100%); of the
-    companion paper's 10 theorem parts, 2 are compared in full (20%; parts
-    2(A) and 5(B)) and 6 in part (1(A), 2(B), 3(B), 4(A), 4(B) and 5(A); part
-    1(A) is compared through its coding statement, not its orbit equation
-    x_{p+1} = T(x_p)), and parts 1(B) and 3(A) are not compared. The
-    supporting library has declarations for each uncompared part and piece;
-    for Theorem 4(B) it proves the inverse-power formula E_j = phi^-(11 + 6j),
-    and the paper's expansion of E_j in Fibonacci numbers is a further
-    identity not stated in Lean.
+    Companion paper, verification archive, and prior-work search logs:
+    https://mathdiscoveries.org/results/badkobeh-ochem-word-b5. Main results:
+    4 of 4 headline questions and observations (Q1, Q2, O1, O2) and 10 of 10
+    theorem parts in pure-kernel Lean 4 (100%, all compared in Palomar; 0
+    certificate-only, 0 written-only). Unconditional Lean 4 + Mathlib proof
+    of Badkobeh and Ochem's (2015) four problems for b5 = f5^omega(0)
+    (0->01, 1->23, 2->4, 3->21, 4->0): 5-interval coding and 3-IET orbit
+    x_{p+1} = T(x_p); bipartite XYX sign law and odd-cycle avoidance;
+    complexities 4n+1 (Q1), 2n+1 under pi_3, and n+1 with L_n(g_fib(b5)) =
+    L_n(f) via g_fib = sigma_01 o pi_3 (O1); transducer identity T_0(f) = r,
+    g_rf(b5) = 0*complement(r), complement invariance, and complexity 2n (O2);
+    square-freeness, sharp critical exponent E(b5) = E*(b5) = (5+sqrt(5))/4
+    (Q2), unattained deficit infimum (7-sqrt(5))/4, Fibonacci closed form
+    E_j = -F_{12+6j} + F_{11+6j}*phi = phi^-(11+6j), and irrationality of
+    E(b5); reversal-swap (3<->4) symmetry, F5 avoidance, unbounded balance
+    defect, and the 5th-order and single-seed OEIS A005252(k+3) recurrences.
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -56,10 +40,12 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: >-
-      The companion paper. It states and proves in writing every compared
-      statement of this package (Theorems 1(A), 2(A), 2(B), 3(B), 4(A), 4(B),
-      5(A) and 5(B)), and the Lean work formalizes them; the formalization
-      presents no result that the paper does not. The finite check over the
+      The companion paper (Draft 4). It states and proves in writing every
+      compared statement of this package (all 4 headline questions and
+      observations Q1, Q2, O1, O2 and all 10 theorem parts: Theorems 1(A),
+      1(B), 2(A), 2(B), 3(A), 3(B), 4(A), 4(B), 5(A), and 5(B)), and the Lean
+      work formalizes them; the formalization presents no result that the paper
+      does not. The finite check over the
       338 short seeds in the proof of Theorem 4 is stated and explained in the
       paper and is evaluated in the Lean kernel here. The paper answers both
       questions (Q1, Q2) and both observations (O1, O2) of Badkobeh and Ochem
@@ -83,9 +69,12 @@ sources:
       16 forbidden factors F5 (Theorem 1), and poses the factor complexity
       4n + 1, critical exponent (5 + sqrt(5))/4, and Fibonacci / Rote-Fibonacci
       projection problems (Sections 3 and 5). Section 3 establishes that the
-      factor language of b5 is invariant under reversing a word and exchanging
-      3 and 4; the compared theorem b5_language_rev_swap34_invariant gives an
-      independent geometric proof (companion Theorem 5(A)). Read in full.
+      factor language of b5 and F5 are invariant under reversing a word and
+      exchanging 3 and 4; the compared theorems b5_language_rev_swap34_invariant,
+      b5_avoids_F5_and_invariant, and the square-freeness clause of
+      b5_sharp_deficit_gt_and_squarefree give independent proofs of reversal-swap
+      invariance, F5 invariance and avoidance, and square-freeness (companion
+      Theorems 4(A) and 5(A)). Read in full.
     author_endorsement: not-contacted
   - title: "More characterizations of morphic words"
     authors:
@@ -119,9 +108,13 @@ sources:
       Fibonacci word f, with its first symbol omitted.", and Theorem 7 (copy
       page 12): "The Rote-Fibonacci word has subword complexity 2n. Proof.
       Follows from Corollary 2 together with [26, Thm. 3].", [26] being Rote
-      (1994). The compared b5_rote_fibonacci_projection also gives this count
-      for r at positive lengths, while the equality of r's factor language with
-      that of g_rf(b5) is the companion paper's.
+      (1994). The compared b5_rote_fibonacci_projection,
+      b5_rote_fibonacci_pointwise_and_transducer, and
+      b5_rote_fibonacci_compl_invariant_and_complexity also give the
+      transducer-to-first-difference equivalence and this 2n count for r at
+      positive lengths, while the pointwise identity g_rf(b5) = 0 *
+      complement(r) and the equality of r's factor language with that of
+      g_rf(b5) are the companion paper's.
     author_endorsement: not-contacted
   - title: "Decision Algorithms for Fibonacci-Automatic Words, with Applications to Pattern Avoidance"
     authors:
@@ -131,19 +124,23 @@ sources:
       - "Jeffrey Shallit"
     id: "https://arxiv.org/abs/1406.0670"
     type: paper
-    location: "arXiv:1406.0670v4 (2014), Theorems 43 and 57"
+    location: "arXiv:1406.0670v4 (2014), Theorems 35, 43, and 57 and Corollary 36"
     relationship: independently-proves
     note: >-
-      Theorem 43 proves that the Rote-Fibonacci word has subword complexity 2n
-      and Theorem 57 reproves the classical theorem of Morse and Hedlund
-      (listed below) that the Fibonacci word has subword complexity n + 1. Du
-      et al. name and describe the Rote-Fibonacci word in Section 5; it
-      belongs to the family of words of complexity 2n characterized by
-      Gunter Rote (1994, Theorem 3). The compared theorems
-      b5_sturmian_projection and b5_rote_fibonacci_projection, by identifying
-      the factor sets and counting them, also give these two counts for the
-      reference words; the projection equalities for b5 are the companion
-      paper's. Read in full (arXiv v4).
+      Theorem 35 and Corollary 36 give the 2-state transducer and
+      first-difference characterization of the Rote-Fibonacci word, Theorem 43
+      proves that the Rote-Fibonacci word has subword complexity 2n, and
+      Theorem 57 reproves the classical theorem of Morse and Hedlund (listed
+      below) that the Fibonacci word has subword complexity n + 1. Du et al.
+      name and describe the Rote-Fibonacci word in Section 5; it belongs to the
+      family of words of complexity 2n characterized by Gunter Rote (1994,
+      Theorem 3). The compared theorems b5_sturmian_projection,
+      b5_gFib_factorization_and_fib_complexity, b5_rote_fibonacci_projection,
+      b5_rote_fibonacci_pointwise_and_transducer, and
+      b5_rote_fibonacci_compl_invariant_and_complexity also give the transducer
+      characterization and these two counts for the reference words; the
+      projection equalities for b5 are the companion paper's. Read in full
+      (arXiv v4).
     author_endorsement: not-contacted
   - title: "Decision Algorithms for Fibonacci-Automatic Words, III: Enumeration and Abelian Properties"
     authors:
@@ -381,7 +378,8 @@ sources:
     note: >-
       The numbers u(n; 2, 2) start 1, 1, 1, 1, 2 and satisfy
       u(n) - 2u(n - 1) + u(n - 2) = u(n - 4), which is OEIS A005252. The
-      lengths |f5^k([0])| are A005252(k + 3). The companion computes the
+      lengths |f5^k([0])| are A005252(k + 3), proved for all k >= 0 in the
+      compared fB5_iter_zero_length_eq_a005252. The companion computes the
       characteristic polynomial for f5; its all-seed length recurrence
       (fB5_iter_length_rec) is the f5 instance of the D0L growth recurrence
       in Ruohonen (1975), Theorem 1(iii). Read depth: Section
@@ -395,11 +393,12 @@ sources:
     location: "Sequence A005252, offset 0 (terms 1, 1, 1, 1, 2, 4, 7, 11, ...)"
     relationship: background
     note: >-
-      With offset zero, |f5^k([0])| = A005252(k + 3) for every k (checked for
-      k <= 13 against the b-file). The compared fB5_iter_length_rec states a
-      5th-order recurrence for every starting word; the OEIS 4th-order
-      polynomial x^4 - 2x^3 + x^2 - 1 times (x + 1) is the 5th-order
-      polynomial in that theorem.
+      With offset zero, |f5^k([0])| = A005252(k + 3) for every k (proved in the
+      compared fB5_iter_zero_length_eq_a005252 and checked for k <= 13 against
+      the b-file). The compared fB5_iter_length_rec states a 5th-order
+      recurrence for every starting word; the OEIS 4th-order polynomial
+      x^4 - 2x^3 + x^2 - 1 times (x + 1) is the 5th-order polynomial in that
+      theorem.
   - title: "Symbolic Dynamics II. Sturmian Trajectories"
     authors:
       - "Marston Morse"
@@ -592,7 +591,7 @@ sources:
   - title: "Sequences of low complexity: automatic and Sturmian sequences"
     authors:
       - "Valérie Berthé"
-    id: "https://doi.org/10.1017/CBO9780511758959.002"
+    id: "https://zbmath.org/?q=an:0976.11014"
     type: paper
     location: "Topics in Symbolic Dynamics and Applications, London Mathematical Society Lecture Note Series 279, Cambridge University Press (2000), 1-34, Section 2.1 and Section 6.1, Theorem 6.3"
     relationship: background
@@ -602,18 +601,19 @@ sources:
       census seat: Section 2.1 gives the n + 1 factor count of Sturmian
       sequences and Theorem 6.3 their equivalence with codings of irrational
       rotations, which with the slope and intercept description of g_fib(b5)
-      bears on the compared b5_sturmian_projection. Metadata checked against
-      Crossref and zbMATH.
+      bears on the compared b5_sturmian_projection. Indexed via zbMATH
+      0976.11014 (CUP's chapter DOI lists the volume editors rather than the
+      chapter author). Metadata checked against zbMATH.
     author_endorsement: not-contacted
   - title: "Sturmian Words"
     authors:
-      - "Jean Berstel"
-      - "Patrice Séébold"
+      - "M. Lothaire"
     id: "https://doi.org/10.1017/CBO9781107326019.003"
     type: paper
-    location: "M. Lothaire, Algebraic Combinatorics on Words, Cambridge University Press (2002), chapter 2, 45-110, Propositions 2.1.18 and 2.1.25"
+    location: "Chapter 2 (by Jean Berstel and Patrice Séébold) in M. Lothaire, Algebraic Combinatorics on Words, Cambridge University Press (2002), 45-110, Propositions 2.1.18 and 2.1.25"
     relationship: independently-proves
     note: >-
+      Chapter 2 of M. Lothaire (authored by Jean Berstel and Patrice Seebold).
       Read in the pre-publication manuscript of the book dated 30 May 2001
       (ii.uni.wroc.pl; chapter 2 on manuscript pages 40 to 97, not the printed
       45 to 110), Section 2.1. Proposition 2.1.18 (manuscript page 53, proof on
@@ -668,25 +668,34 @@ related_formalizations: []
 status:
   scope: >-
     Complete, unconditional Lean 4 + Mathlib proof of all 4 headline questions
-    and observations (Q1, Q2, O1, O2) from Badkobeh and Ochem (2015) with
-    supporting declarations for each of the companion manuscript's 10 theorem
-    parts (514 audited public declarations in BadkobehOchemB5, zero sorry,
-    zero native_decide, standard axioms only): 5-interval coding of b5 via the
-    golden-ratio 3-interval exchange on (-phi^2/2, phi^3/2), exact factor
-    complexity 4n + 1 for every n >= 0, exact language equality of g_fib(b5)
-    with the Fibonacci word (complexity n + 1), exact language equality of
-    g_rf(b5) with the Rote-Fibonacci word (complexity 2n for n >= 1), exact
-    unattained critical exponent (5 + sqrt(5))/4, with the 338 short seeds
-    covered by 336 distinct summaries checked in the Lean kernel, sharp
-    second-order bound |w|/p < (5 + sqrt(5))/4 - (7 - sqrt(5))/(8p) with exact
-    unattained deficit infimum (7 - sqrt(5))/4, asymptotic critical exponent
-    E*(b5) = (5 + sqrt(5))/4, irrationality of E(b5), reversal-swap (3 <-> 4)
-    invariance, ternary 3-IET collapse complexity 2n + 1, unbounded balance
-    defect, and the 5th-order prefix-length recurrence for every starting word
-    (A005252(k + 3) for the seed [0], an identification not stated in Lean).
-    The supporting library also proves square-freeness and F5 avoidance (both
-    contained in Theorem 1 of Badkobeh and Ochem 2015) as corollaries; these
-    are not among the compared statements.
+    and observations (Q1, Q2, O1, O2) from Badkobeh and Ochem (2015) and all
+    10 of 10 theorem parts (Theorems 1-5) of the companion manuscript (523
+    audited public declarations in BadkobehOchemB5, 23 compared theorems in
+    Challenge.lean/Solution.lean, zero sorry, zero native_decide, standard
+    axioms only): 5-interval coding of b5 via the golden-ratio 3-interval
+    exchange T on (-phi^2/2, phi^3/2) with orbit equation x_{p+1} = T(x_p),
+    opposite-sign law, bipartite XYX relation graph, and odd-cycle XYX
+    avoidance (including C3, TT_n, and K_n for n >= 3), exact factor
+    complexity 4n + 1 for every n >= 0, Lenz-Masakova-Pelantova factorization
+    g_fib = sigma_01 o pi_3, ternary 3-IET collapse complexity 2n + 1, exact
+    language equality of g_fib(b5) with the Fibonacci word f (complexity n +
+    1), 2-state transducer equivalence T_0(f) = r, exact pointwise identity
+    g_rf(b5) = 0 * complement(r) and complemented first-difference equality
+    with f, exact language equality of g_rf(b5) with the Rote-Fibonacci word
+    r, bitwise-complement invariance, and complexity 2n for n >= 1 (1 at n =
+    0), exact unattained critical exponent (5 + sqrt(5))/4, square-freeness,
+    with the 338 short seeds covered by 336 distinct summaries checked in the
+    Lean kernel, sharp second-order bound |w|/p < (5 + sqrt(5))/4 - (7 -
+    sqrt(5))/(8p) with exact unattained deficit infimum (7 - sqrt(5))/4,
+    exact Fibonacci closed form E_j = -F_{12+6j} + F_{11+6j}*phi =
+    phi^-(11+6j) > 0 realized by periodic factors of b5, optimality for
+    arbitrarily large periods, asymptotic critical exponent E*(b5) = (5 +
+    sqrt(5))/4 (both period-threshold and length-threshold forms),
+    irrationality of E(b5), geometric involution symmetry S(x) = phi/2 - x
+    and reversal-swap (3 <-> 4) language invariance, F5 invariance and
+    avoidance, unbounded balance defect, the 5th-order all-seed length
+    recurrence, and the single-seed OEIS A005252(k + 3) length identity for
+    seed [0].
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -713,11 +722,12 @@ automation:
 
 fidelity:
   divergences: >-
-    None for the compared statements. All 4 of 4 headline questions and
-    observations on mathdiscoveries.org/results/badkobeh-ochem-word-b5 are
-    compared; of the 10 theorem parts of the companion manuscript (Draft 3), 2
-    are compared in full and 6 in part; the supporting library has
-    declarations for the rest, with the limits stated in project.description.
+    None for the compared statements. Main results: 4 of 4 headline questions
+    and observations (Q1, Q2, O1, O2) and 10 of 10 theorem parts in
+    pure-kernel Lean 4 (100%, all compared in Palomar; 0 certificate-only, 0
+    written-only) across the 23 theorems in Challenge.lean/Solution.lean,
+    matching the companion manuscript (Draft 4) on
+    mathdiscoveries.org/results/badkobeh-ochem-word-b5.
     The companion manuscript's Lemma lem:cut-noconn(1) asks only that the
     letter readout jump across every cut; the Lean theorem
     factorsOfLen_eq_range_of_iet also requires h_sep (any two points
@@ -733,7 +743,7 @@ review:
     - "AI review agents directed by Tyler B. Hughes"
   notes: >-
     Audited by AI review agents for statement fidelity and checked via
-    BadkobehOchemB5/Verify.lean (514 audited declarations, zero sorry, zero
+    BadkobehOchemB5/Verify.lean (523 audited declarations, zero sorry, zero
     native_decide, standard axioms propext, Quot.sound, Classical.choice only).
     Independent kernel verification is recorded in Palomar's mechanical
     verification report. No human mathematician has yet refereed the proof.
@@ -742,24 +752,48 @@ alignment:
   namespace: "BadkobehOchemB5Challenge"
   theorems:
     - name: "b5_codes_interval_translation"
-      informal: "For every p >= 0, x_p = lambda'(b5[0..p)) lies strictly inside (-phi^2/2, phi^3/2) and b5(p) is uniquely determined by the 5 open subintervals P_2, P_0, P_4, P_1, P_3 of the golden-ratio 3-interval exchange."
+      informal: "Theorem 1(A): For every p >= 0, x_p = lambda'(b5[0..p)) lies strictly inside (-phi^2/2, phi^3/2) and b5(p) is uniquely determined by the 5 open subintervals P_2, P_0, P_4, P_1, P_3 of the golden-ratio 3-interval exchange."
     - name: "b5_factor_complexity"
-      informal: "Question (Q1): For every n >= 0, b5 has exact factor complexity p_{b5}(n) = 4n + 1."
+      informal: "Theorem 2(A), Question (Q1): For every n >= 0, b5 has exact factor complexity p_{b5}(n) = 4n + 1."
     - name: "b5_sturmian_projection"
-      informal: "Observation (O1): For every n >= 0, g_fib(b5) has the exact same length-n factors as the Fibonacci word f and exact factor complexity n + 1."
+      informal: "Theorem 2(B), Observation (O1): For every n >= 0, g_fib(b5) has the exact same length-n factors as the Fibonacci word f and exact factor complexity n + 1."
     - name: "b5_rote_fibonacci_projection"
-      informal: "Observation (O2): For every n >= 0, g_rf(b5) has the exact same length-n factors as the Rote-Fibonacci word r, and factor complexity 2n for n >= 1."
+      informal: "Theorem 3(B), Observation (O2): For every n >= 0, g_rf(b5) has the exact same length-n factors as the Rote-Fibonacci word r, and factor complexity 2n for n >= 1."
     - name: "b5_critical_exponent"
-      informal: "Question (Q2): The critical exponent of b5 is exactly (5 + sqrt(5))/4 and is never attained by any factor."
+      informal: "Theorem 4(A)-(B), Question (Q2): The critical exponent of b5 is exactly (5 + sqrt(5))/4 and is never attained by any factor."
     - name: "b5_sharp_second_order_and_deficit"
-      informal: "Every factor w of b5 with period p >= 1 satisfies |w|/p < (5 + sqrt(5))/4 - (7 - sqrt(5))/(8p), and the infimum of the deficit phi*p - 2(|w| - p) is exactly (7 - sqrt(5))/4 and is never attained."
+      informal: "Theorem 4(A)-(B): Every factor w of b5 with period p >= 1 satisfies |w|/p < (5 + sqrt(5))/4 - (7 - sqrt(5))/(8p), and the infimum of the deficit phi*p - 2(|w| - p) is exactly (7 - sqrt(5))/4 and is never attained."
     - name: "b5_asymp_critExp_and_irrational"
-      informal: "The asymptotic critical exponent E*(b5) equals (5 + sqrt(5))/4 for every period lower bound L, and E(b5) is irrational."
+      informal: "Theorem 4(B): The asymptotic critical exponent E*(b5) equals (5 + sqrt(5))/4 for every period lower bound L, and E(b5) is irrational."
     - name: "b5_language_rev_swap34_invariant"
-      informal: "The factor language of b5 is invariant under word reversal composed with the letter involution swapping 3 and 4."
+      informal: "Theorem 5(A): The factor language of b5 is invariant under word reversal composed with the letter involution swapping 3 and 4."
     - name: "pi3B5_factor_complexity"
-      informal: "The ternary 3-IET collapse pi_3(b5) has exact factor complexity 2n + 1 for every n >= 0."
+      informal: "Theorem 2(B): The ternary 3-IET collapse pi_3(b5) has exact factor complexity 2n + 1 for every n >= 0."
     - name: "b5_not_C_balanced"
-      informal: "The word b5 has unbounded balance defect: it is not C-balanced for any natural number C."
+      informal: "Theorem 5(B): The word b5 has unbounded balance defect: it is not C-balanced for any natural number C."
     - name: "fB5_iter_length_rec"
-      informal: "Iterated lengths of f5 satisfy the exact 5th-order A005252 recurrence |f5^{k+5}(w)| + |f5^{k+2}(w)| = |f5^{k+4}(w)| + |f5^{k+3}(w)| + |f5^{k+1}(w)| + |f5^k(w)|."
+      informal: "Theorem 5(A): Iterated lengths of f5 satisfy the exact 5th-order length recurrence |f5^{k+5}(w)| + |f5^{k+2}(w)| = |f5^{k+4}(w)| + |f5^{k+3}(w)| + |f5^{k+1}(w)| + |f5^k(w)| for every starting word w."
+    - name: "b5_orbit_iet_eq"
+      informal: "Theorem 1(A): The 3-interval exchange T maps J \\ {-1/2, (phi - 1)/2} into J and the prefix orbit satisfies x_{p+1} = T(x_p) for every p >= 0."
+    - name: "b5_uvu_opposite_signs_and_bipartite"
+      informal: "Theorem 1(B): Whenever uvu (u, v nonempty) is a factor of b5, lambda'(u) != 0, lambda'(v) != 0, lambda'(u)*lambda'(v) < 0, and |lambda'(uv)| < |lambda'(u)|; hence Rel(b5) is properly 2-colored by the sign indicator of lambda'."
+    - name: "b5_avoids_odd_cycle_xyx"
+      informal: "Theorem 1(B): The word b5 avoids the XYX-formula of every loopless digraph whose underlying undirected graph contains an odd cycle."
+    - name: "b5_avoids_C3_TT_Kn"
+      informal: "Theorem 1(B): The word b5 avoids the XYX-formulas of C3, every transitive tournament TT_n (n >= 3), and every complete loopless digraph K_n (n >= 3)."
+    - name: "b5_gFib_factorization_and_fib_complexity"
+      informal: "Theorem 2(B): g_fib = sigma_01 o pi_3 holds identically on finite words and on b5, and the Fibonacci word f has factor complexity n + 1 for every n >= 0."
+    - name: "b5_rote_fibonacci_pointwise_and_transducer"
+      informal: "Theorem 3(A): The 2-state transducer output T_0(f) equals the Rote-Fibonacci word r letter-for-letter, g_rf(b5)[0] = 0, g_rf(b5)[k + 1] = 1 - r[k], and the complemented first differences of g_rf(b5) equal f."
+    - name: "b5_rote_fibonacci_compl_invariant_and_complexity"
+      informal: "Theorem 3(B): Both g_rf(b5) and r have factor languages closed under bitwise complement, p_r(n) = 2n for all n >= 1, and p_{g_rf(b5)}(0) = 1."
+    - name: "b5_sharp_deficit_gt_and_squarefree"
+      informal: "Theorem 4(A): Every factor w of b5 with period p >= 1 satisfies phi*p - 2(|w| - p) > (7 - sqrt(5))/4 = 2 - phi/2, and b5 is unconditionally square-free."
+    - name: "b5_extremal_fib_closed_form_and_optimal"
+      informal: "Theorem 4(B): For every j >= 0, a periodic factor of b5 with period p >= phi^(6+6j) achieves the exact Fibonacci closed form E_j = -F_{12+6j} + F_{11+6j}*phi = phi^-(11+6j) > 0; the sharp constant is approached with arbitrarily large periods, and the length-threshold asymptotic critical exponent equals (5 + sqrt(5))/4 = 1 + phi/2."
+    - name: "b5_invS_symmetry"
+      informal: "Theorem 5(A): The involution S(x) = phi/2 - x on J satisfies S(T(P_a)) = P_{swap34(a)} and T(S(T(x))) = S(x) for every letter a and every x in P_a."
+    - name: "b5_avoids_F5_and_invariant"
+      informal: "Theorem 5(A): Badkobeh and Ochem's 16-element forbidden factor set F5 is revSwap34-invariant and avoided by b5."
+    - name: "fB5_iter_zero_length_eq_a005252"
+      informal: "Theorem 5(A): OEIS A005252 satisfies the exact 4th-order recurrence a(n+4) + a(n+2) = 2*a(n+3) + a(n), and |f5^k([0])| = A005252(k + 3) for every k >= 0."

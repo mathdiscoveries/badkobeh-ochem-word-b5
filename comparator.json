@@ -12,7 +12,19 @@
     "BadkobehOchemB5Challenge.b5_language_rev_swap34_invariant",
     "BadkobehOchemB5Challenge.pi3B5_factor_complexity",
     "BadkobehOchemB5Challenge.b5_not_C_balanced",
-    "BadkobehOchemB5Challenge.fB5_iter_length_rec"
+    "BadkobehOchemB5Challenge.fB5_iter_length_rec",
+    "BadkobehOchemB5Challenge.b5_orbit_iet_eq",
+    "BadkobehOchemB5Challenge.b5_uvu_opposite_signs_and_bipartite",
+    "BadkobehOchemB5Challenge.b5_avoids_odd_cycle_xyx",
+    "BadkobehOchemB5Challenge.b5_avoids_C3_TT_Kn",
+    "BadkobehOchemB5Challenge.b5_gFib_factorization_and_fib_complexity",
+    "BadkobehOchemB5Challenge.b5_rote_fibonacci_pointwise_and_transducer",
+    "BadkobehOchemB5Challenge.b5_rote_fibonacci_compl_invariant_and_complexity",
+    "BadkobehOchemB5Challenge.b5_sharp_deficit_gt_and_squarefree",
+    "BadkobehOchemB5Challenge.b5_extremal_fib_closed_form_and_optimal",
+    "BadkobehOchemB5Challenge.b5_invS_symmetry",
+    "BadkobehOchemB5Challenge.b5_avoids_F5_and_invariant",
+    "BadkobehOchemB5Challenge.fB5_iter_zero_length_eq_a005252"
   ],
   "definition_names": [],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
