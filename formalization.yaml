@@ -4,22 +4,23 @@ version: "v0.4"
 project:
   name: "Badkobeh and Ochem's Word b5: Interval-Exchange Coding, Factor Complexity 4n + 1, Projections, and Critical Exponent"
   description: >-
-    Companion paper, verification archive, and prior-work search logs:
-    https://mathdiscoveries.org/results/badkobeh-ochem-word-b5. Main results:
-    4 of 4 headline questions and observations (Q1, Q2, O1, O2) and 10 of 10
-    theorem parts in pure-kernel Lean 4 (100%, all compared in Palomar; 0
-    certificate-only, 0 written-only). Unconditional Lean 4 + Mathlib proof
-    of Badkobeh and Ochem's (2015) four problems for b5 = f5^omega(0)
-    (0->01, 1->23, 2->4, 3->21, 4->0): 5-interval coding and 3-IET orbit
-    x_{p+1} = T(x_p); bipartite XYX sign law and odd-cycle avoidance;
-    complexities 4n+1 (Q1), 2n+1 under pi_3, and n+1 with L_n(g_fib(b5)) =
-    L_n(f) via g_fib = sigma_01 o pi_3 (O1); transducer identity T_0(f) = r,
-    g_rf(b5) = 0*complement(r), complement invariance, and complexity 2n (O2);
-    square-freeness, sharp critical exponent E(b5) = E*(b5) = (5+sqrt(5))/4
-    (Q2), unattained deficit infimum (7-sqrt(5))/4, Fibonacci closed form
-    E_j = -F_{12+6j} + F_{11+6j}*phi = phi^-(11+6j), and irrationality of
-    E(b5); reversal-swap (3<->4) symmetry, F5 avoidance, unbounded balance
-    defect, and the 5th-order and single-seed OEIS A005252(k+3) recurrences.
+    Unconditional Lean 4 + Mathlib proof of Badkobeh and Ochem's (2015) four
+    problems for b5 = f5^omega(0) (0->01, 1->23, 2->4, 3->21, 4->0): 5-interval
+    coding and 3-IET orbit x_{p+1} = T(x_p); bipartite XYX sign law and
+    odd-cycle avoidance; factor complexities 4n+1 (Q1), 2n+1 under pi_3, and
+    n+1 with L_n(g_fib(b5)) = L_n(f) via g_fib = sigma_01 o pi_3 (O1);
+    transducer identity T_0(f) = r, g_rf(b5) = 0*complement(r), complement
+    invariance, and complexity 2n (O2); square-freeness, sharp critical
+    exponent E(b5) = E*(b5) = (5+sqrt(5))/4 (Q2), unattained deficit infimum
+    (7-sqrt(5))/4, Fibonacci form E_j = -F_{12+6j} + F_{11+6j}*phi =
+    phi^-(11+6j), and irrationality; reversal-swap symmetry, F5 avoidance,
+    unbounded balance defect, and the 5th-order and OEIS A005252(k+3)
+    recurrences. Main results: 4 of 4 headline Q/O and 10 of 10 theorem parts
+    in pure-kernel Lean 4 (100%, all compared in Palomar). Generated and
+    checked by AI research agents built and directed by Tyler B. Hughes. No
+    human mathematician has yet refereed the proof. The companion paper and
+    verification archive are available at
+    https://mathdiscoveries.org/results/badkobeh-ochem-word-b5.
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
