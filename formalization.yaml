@@ -281,15 +281,31 @@ sources:
       - "Luca Q. Zamboni"
     id: "https://doi.org/10.1007/BF02893083"
     type: paper
-    location: "Journal d'Analyse Mathématique 89 (2003), 239-276, Section 3"
+    location: "Journal d'Analyse Mathématique 89 (2003), 239-276, Section 3.1, Definitions 10 and 11 and Lemma 3.3 (pages 258 to 260); Section 4, Definition 14 and Propositions 4.4 and 4.5 (pages 268 to 270)"
     relationship: background
     note: >-
-      Reported by the blind cross-family editorial audit (GPT seat), not read
-      here: Section 3 gives the 2n + 1 complexity of codings of three-interval
-      exchanges, the count that the compared pi3B5_factor_complexity gives for
-      pi_3(b5). Part II is unread (paywalled) [to check]; Part I (Ann. Inst.
-      Fourier 2001) is the part the companion's references-checked.md records as
-      read. Metadata checked against Crossref.
+      Read in the publisher's scanned PDF (journal pagination): Section 1,
+      Section 2.1, Definition 5 with the note after it, Section 3.1 in full,
+      the statements of Lemma 3.4 and Proposition 3.5, and Sections 4.1 and
+      4.2; the passages below were checked against the page images. The proof
+      of Lemma 3.3 (page 260) concludes "Thus L(I) has complexity 2n + 1" for a
+      symmetric three-interval exchange (Definition 10: lengths alpha, beta, 1
+      - (alpha + beta), permutation (3, 2, 1)) satisfying the i.d.o.c.
+      condition (Definition 11) with 2 alpha < 1 and 2 alpha + beta > 1, the
+      privileged triangle D of Definition 14; the note after Definition 5 (page
+      245) gives 2n + 1 for every symmetric 3-hat language. The exchange coded
+      by pi_3(b5) (ietT of the supporting library, rescaled to [0, 1[, which
+      matches Definition 10) has alpha = beta = phi^-3 (computed here), so 2
+      alpha + beta = 3 phi^-3 < 1: it lies outside D, as does its mirror image,
+      and its words of length 2 (13, 23, 31, 32, 33 in the paper's labels, also
+      computed here) are not those of a symmetric 3-hat language. Section 4.2
+      (Propositions 4.4 and 4.5) reduces such exchanges to D by the
+      substitutions sigma_F and sigma_R and remarks that their languages are
+      not symmetric 3-hat languages, but states no complexity for them. The
+      paper's 2n + 1 statements therefore do not cover the compared
+      pi3B5_factor_complexity, and the relationship stays background. Part I
+      (Ann. Inst. Fourier 2001) is recorded separately in the companion's
+      references-checked.md. Metadata checked against Crossref.
     author_endorsement: not-contacted
   - title: "Note on powers in three interval exchange transformations"
     authors:
@@ -470,18 +486,32 @@ sources:
       - "Marie-Line Santini-Bouchard"
     id: "https://doi.org/10.1016/S0304-3975(96)00023-0"
     type: paper
-    location: "Theoretical Computer Science 174(1-2) (1997), 171-191"
+    location: "Theoretical Computer Science 174(1-2) (1997), 171-191, Section 1, the unnumbered property on page 172 and its proof on pages 172 and 173"
     relationship: independently-proves
     note: >-
-      Didier (J. Theor. Nombres Bordeaux 9 (1997), introduction, page 465, read
-      on Numdam) writes: "Dans [SAN], M. L. Santini [...] montre que, si E est
-      un echange regulier de trois intervalles, la fonction de complexite du
-      codage de l'orbite, sous l'action de E, de tout point de [0,1[ est egale a
-      2n + 1 pour tout entier naturel non nul n.", where [SAN] is this paper.
-      The compared pi3B5_factor_complexity gives this count for pi_3(b5). The
-      paper itself is unread: ScienceDirect refused every route with HTTP 403
-      [to check]; the theorem number is not known. Metadata checked against
-      Crossref and zbMATH.
+      Read in full in the publisher's scanned PDF (journal pagination; the
+      diagrams and tables of the 62 substitutions were not checked entry by
+      entry); Section 1 was checked against the page images of pages 172 and
+      173. Section 1 defines an exchange as regular when T^k a_i = a_j with i,
+      j in {2, ..., s} and k in Z implies k = 0 and i = j, cites Keane (1975)
+      for "Une suite (v(T^n x))_{n in N}, provenant d'un echange de trois
+      intervalles est minimale si, et seulement si, l'echange est regulier",
+      and states and proves (page 172, unnumbered): "Une suite minimale
+      provenant d'un echange de trois intervalles est de complexite p(n) = 2n +
+      1." The proof is an induction on n from p(1) = 3, in two cases drawn as
+      figures; the case n = 0 is not treated. The exchange is on [0, |l|[ with
+      intervals closed on the left, the setting of ietT in the supporting
+      library (permutation 1/2/3 -> 3/2/1 after a translation). The supporting
+      library proves that the backward orbits of the cut points are pairwise
+      distinct (ietTInv_iter_injective), which is this regularity, and
+      identifies pi_3(b5) with the coding of the orbit of 0 (b5_orbit_iet_props
+      with pi3_ietLetter_eq). By the equivalence the paper cites, the coding is
+      then minimal, and the property gives the 2n + 1 count of the compared
+      pi3B5_factor_complexity for every n >= 1; n = 0 is trivial. The paper
+      does not treat this exchange, and the credit is limited to that count.
+      The rest of the paper (word graphs and the 62 substitutions describing
+      n-segments) is not used here. Metadata checked against Crossref and
+      zbMATH.
     author_endorsement: not-contacted
   - title: "Languages of k-interval exchange transformations"
     authors:

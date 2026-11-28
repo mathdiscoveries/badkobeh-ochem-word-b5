@@ -4,7 +4,24 @@ Reads behind the relationships in `formalization.yaml`. Each copy was fetched th
 literature-search helper after checking the host's robots.txt (copies reused from earlier
 downloads of cs.uwaterloo.ca and numdam.org were not re-checked this round). No copy was taken
 from hosts that refuse automated clients, from academia.edu, ResearchGate or HAL, or from archive
-copies of such sites.
+copies of such sites. The two copies read on 2026-11-28 were supplied to the project as
+publisher PDFs, not fetched by an agent.
+
+## 2026-11-28
+
+Both copies are scans; the text layer was read and the passages that carry mathematics were
+checked against rendered page images.
+
+| Work | Copy read | Read | Finding |
+|---|---|---|---|
+| Santini-Bouchard, Theoret. Comput. Sci. 174 (1997) | publisher's scanned PDF, journal pagination 171 to 191 | in full (substitution diagrams and tables not checked entry by entry); pages 172 and 173 against the page images | Section 1, unnumbered property (page 172) with proof (pages 172 and 173): a minimal sequence coding a three-interval exchange has complexity 2n + 1 (induction from p(1) = 3); minimality is equivalent to regularity, cited from Keane (1975). With the library's distinct backward cut orbits and orbit coding it gives the 2n + 1 count of pi_3(b5). independently-proves, limited to that count. |
+| Ferenczi, Holton, Zamboni, J. Anal. Math. 89 (2003), Part II | publisher's scanned PDF, journal pagination 239 to 276 | Sections 1, 2.1 and 3.1, Definition 5 with its note, statements of Lemma 3.4 and Proposition 3.5, Sections 4.1 and 4.2; pages 245, 258, 260 and 268 to 270 against the page images | 2n + 1 is stated for symmetric 3-hat languages (page 245) and, in the proof of Lemma 3.3 (page 260), for i.d.o.c. symmetric exchanges with 2 alpha < 1 and 2 alpha + beta > 1. The exchange of pi_3(b5) has alpha = beta = phi^-3, so 2 alpha + beta < 1: outside those hypotheses (and its mirror image too); Section 4.2 states no complexity there. background. |
+
+Reads recorded before this log, not repeated here (named portions only, as the notes in
+`formalization.yaml` say): Arnoux, Berthe, Masakova and Pelantova, Integers 8 (2008), Lemma 4.3,
+Theorem A and Section 4.3 in the authors' revised copy (irif.fr/~berthe/Articles/BlueTheorem-Revised.pdf),
+recorded since commit d7282e5; Doucet, DAIMI PB 15 (1973), section 2, Lemma 1 and the note after
+it (page 86) on tidsskrift.dk, the rest not read, recorded since commit 8f41719.
 
 ## 2026-11-27
 
