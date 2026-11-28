@@ -519,19 +519,54 @@ sources:
       - "Luca Q. Zamboni"
     id: "https://doi.org/10.1112/blms/bdn051"
     type: paper
-    location: "Bulletin of the London Mathematical Society 40(4) (2008), 705-714, Theorem 1"
+    location: "Bulletin of the London Mathematical Society 40(4) (2008), 705-714"
     relationship: background
     note: >-
-      Not read: the Wiley and OUP copies answered HTTP 403, the authors' copy
-      host did not answer robots.txt, and no arXiv copy exists [to check].
-      Reported by others: the blind cross-family editorial audit and the GPT
-      prior-work census seat say that Theorem 1 characterizes the languages of
-      natural codings of k-interval exchanges with the infinite distinct orbit
-      condition and that the authors draw the complexity (k - 1)n + 1 just after
-      it, which gives 4n + 1 (compared b5_factor_complexity) and 2n + 1
-      (compared pi3B5_factor_complexity); Ferenczi, Hubert and Zamboni
-      (arXiv:2212.01024, page 2 and Theorem 15) credit it with the language
-      characterization. Metadata checked against Crossref and zbMATH.
+      The original source of the language characterization of interval
+      exchanges satisfying the i.d.o.c. condition. Not read: no copy could be
+      obtained (the Wiley and OUP copies refused access, no arXiv, HAL or open
+      journal copy was found) [to check]. Reported by others, not checked here:
+      the blind cross-family editorial audit and the GPT prior-work census seat
+      place the characterization in Theorem 1 and say the authors draw the
+      complexity (k - 1)n + 1 just after it, which would give 4n + 1 (compared
+      b5_factor_complexity) and 2n + 1 (compared pi3B5_factor_complexity);
+      Ferenczi, Hubert and Zamboni (arXiv:2212.01024v1, read, listed next) cite
+      it as "[17], Theorem 2" (page 15) and restate it as their Theorem 15. No
+      credit rests on this paper. Metadata checked against Crossref and zbMATH.
+    author_endorsement: not-contacted
+  - title: "Languages of general interval exchange transformations"
+    authors:
+      - "Sébastien Ferenczi"
+      - "Pascal Hubert"
+      - "Luca Q. Zamboni"
+    id: "https://arxiv.org/abs/2212.01024"
+    type: paper
+    location: "arXiv:2212.01024v1 (2022), Section 1.2, Definitions 1 and 2, Lemmas 1 to 3 and Corollary 4 (pages 4 to 6); Section 2, Definitions 4 and 6 and Proposition 8 (pages 8 to 10); Section 3, Theorems 14 and 15 (pages 15 and 16)"
+    relationship: background
+    note: >-
+      Read in arXiv v1 (2 December 2022), pages 1 to 16 (the introduction and
+      Sections 1 to 3 through Theorem 15); a journal version was not checked.
+      It extends the characterization of Ferenczi and Zamboni (2008, listed
+      above), the original source, which was not read. Proposition 8 (page 9):
+      the natural coding of an interval exchange with given defining intervals
+      (Definitions 4 and 6, which allow adjacent defining intervals that move
+      together, as in the five-interval coding of b5) satisfies an order
+      condition. Corollary 4 (page 6): "A language satisfying a local order
+      condition has complexity p(n) = kn + l for all n large enough and with 0
+      <= k <= #A - 1. Moreover, k = #A - 1 if and only if L has no connection,
+      and in that case l = 1"; its proof cites Theorem 4.5.4 of Cassaigne and
+      Nicolas (2010), not read here. Theorem 15 (page 15) restates the 2008
+      characterization: the languages of standard unflipped interval exchanges
+      satisfying the i.d.o.c. condition are those satisfying an unflipped order
+      condition that are aperiodic, uniformly recurrent and without connection;
+      the link between that i.d.o.c. condition and the absence of connections
+      is stated after it (page 16), not proved in detail. Together these give
+      (#A - 1)n + 1 only for n large enough, while the compared
+      b5_factor_complexity (4n + 1) and pi3B5_factor_complexity (2n + 1) hold
+      for every n and rest on the companion's count of cut preimages
+      (ietTInv_iter_injective in the supporting library); the paper does not
+      treat these codings. So the relationship is background. Metadata checked
+      against arXiv.
     author_endorsement: not-contacted
   - title: "Sequences with minimal block growth"
     authors:
@@ -542,13 +577,17 @@ sources:
     location: "Mathematical Systems Theory 7(2) (1973), 138-153"
     relationship: background
     note: >-
-      Not read: the publisher's robots.txt refuses this client and no open copy
-      was found [to check]. Reported by both prior-work census seats, through
-      Rote (1994) and Allouche (Fibonacci Quarterly 2017, Theorem 4.4), as
-      characterizing the binary sequences of block growth n + 1 as codings of
-      irrational rotations, the characterization behind the n + 1 count that the
-      compared b5_sturmian_projection gives for g_fib(b5). Metadata checked
-      against Crossref and zbMATH.
+      The original source of the characterization of binary sequences with n +
+      1 blocks of length n as Sturmian (rotation) codings. Not read: no copy
+      could be obtained (the publisher refuses this client and no open copy was
+      found) [to check]. Berthe (2009, listed below, read) states it as Theorem
+      1 with this attribution (page 3 of the 2006 deposit) without proving the
+      converse direction; both prior-work census seats report it through Rote
+      (1994) and Allouche (Fibonacci Quarterly 2017, Theorem 4.4). The compared
+      b5_sturmian_projection uses only the direction from rotation codings to
+      the n + 1 count and the shared language, which are credited to the read
+      sources Berthe (2009) and Berstel and Seebold (2002); no credit rests on
+      this paper. Metadata checked against Crossref and zbMATH.
     author_endorsement: not-contacted
   - title: "Sequences of low complexity: automatic and Sturmian sequences"
     authors:

@@ -4,12 +4,13 @@ Reads behind the relationships in `formalization.yaml`. Each copy was fetched th
 literature-search helper after checking the host's robots.txt (copies reused from earlier
 downloads of cs.uwaterloo.ca and numdam.org were not re-checked this round). No copy was taken
 from hosts that refuse automated clients, from academia.edu, ResearchGate or HAL, or from archive
-copies of such sites. The three copies read on 2026-11-28 were supplied to the project (two
-publisher PDFs and one author deposit), not fetched by an agent.
+copies of such sites. Of the copies read on 2026-11-28, three were supplied to the project (two
+publisher PDFs and one author deposit), not fetched by an agent; the arXiv copy was fetched directly (not through the helper) after
+checking arxiv.org/robots.txt.
 
 ## 2026-11-28
 
-The two publisher copies are scans; for all three the text layer was read and the passages that
+The two publisher copies are scans; for the three supplied copies the text layer was read and the passages that
 carry mathematics were checked against rendered page images.
 
 | Work | Copy read | Read | Finding |
@@ -17,6 +18,12 @@ carry mathematics were checked against rendered page images.
 | Santini-Bouchard, Theoret. Comput. Sci. 174 (1997) | publisher's scanned PDF, journal pagination 171 to 191 | in full (substitution diagrams and tables not checked entry by entry); pages 172 and 173 against the page images | Section 1, unnumbered property (page 172) with proof (pages 172 and 173): a minimal sequence coding a three-interval exchange has complexity 2n + 1 (induction from p(1) = 3); minimality is equivalent to regularity, cited from Keane (1975). With the library's distinct backward cut orbits and orbit coding it gives the 2n + 1 count of pi_3(b5). independently-proves, limited to that count. |
 | Ferenczi, Holton, Zamboni, J. Anal. Math. 89 (2003), Part II | publisher's scanned PDF, journal pagination 239 to 276 | Sections 1, 2.1 and 3.1, Definition 5 with its note, statements of Lemma 3.4 and Proposition 3.5, Sections 4.1 and 4.2; pages 245, 258, 260 and 268 to 270 against the page images | 2n + 1 is stated for symmetric 3-hat languages (page 245) and, in the proof of Lemma 3.3 (page 260), for i.d.o.c. symmetric exchanges with 2 alpha < 1 and 2 alpha + beta > 1. The exchange of pi_3(b5) has alpha = beta = phi^-3, so 2 alpha + beta < 1: outside those hypotheses (and its mirror image too); Section 4.2 states no complexity there. background. |
 | Berthe, Acta Univ. Upsaliensis 86 (2009) | author's HAL deposit lirmm-00106878v1, submitted 16 October 2006, own pagination (correspondence with the published 2009 text not checked) | Sections 1 and 2, Section 4.2 with Lemma 2 and Theorem 2; pages 2 to 4 against the page images | Section 2: Definition 2 (Sturmian words as rotation codings), Lemma 1 with proof, then "Sturmian words have exactly n + 1 factors of length n" (page 3) and "two Sturmian words coding the same rotation have the same set of factors" (page 4). g_fib(b5) and the Fibonacci word code the same rotation (alpha = phi^-2, from the library's rotR), so these give both conclusions of b5_sturmian_projection. Theorem 2 (page 11, m-cubes of discrete planes), the census seat's locator, is unrelated. independently-proves, limited. |
+| Ferenczi, Hubert, Zamboni, arXiv:2212.01024 (2022) | arXiv v1 PDF, arxiv.org/pdf/2212.01024v1 (SHA-256 34ad5be6...87369ff4) | pages 1 to 16 (introduction, Sections 1 to 3 through Theorem 15) | Proposition 8: natural codings of interval exchanges satisfy an order condition; Corollary 4: then p(n) = kn + l for n large enough, with k = #A - 1 and l = 1 exactly when there is no connection (proof cites Cassaigne and Nicolas, Theorem 4.5.4, not read); Theorem 15 restates Ferenczi and Zamboni (2008), cited as "[17], Theorem 2". Gives the count only eventually and does not treat b5's codings. background. |
+
+Not obtainable on 2026-11-28, so not read and not credited: Ferenczi and Zamboni, Bull. London Math.
+Soc. 40 (2008) (no Wiley access, no arXiv, HAL or open journal copy found), and Coven and Hedlund,
+Math. Systems Theory 7 (1973) (no Springer access, no open copy). Each stays background with a note
+that names the read sources covering what the package uses, if any.
 
 Reads recorded before this log, not repeated here (named portions only, as the notes in
 `formalization.yaml` say): Arnoux, Berthe, Masakova and Pelantova, Integers 8 (2008), Lemma 4.3,
