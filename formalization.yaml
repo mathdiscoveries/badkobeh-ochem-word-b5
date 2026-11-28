@@ -595,15 +595,33 @@ sources:
       - "Valérie Berthé"
     id: "https://zbmath.org/?q=an:1204.37011"
     type: paper
-    location: "Complex Analysis and Digital Geometry, Acta Universitatis Upsaliensis 86 (2009), 81-110, Theorem 2"
-    relationship: background
+    location: "Complex Analysis and Digital Geometry, Acta Universitatis Upsaliensis 86 (2009), 81-110; read in the HAL deposit lirmm-00106878v1 of 16 October 2006, Section 2, Definition 2, Lemma 1 and the two paragraphs after it (deposit pages 2 to 4)"
+    relationship: independently-proves
     note: >-
-      Not read: the author copy's host refuses this client in robots.txt, and
-      the only other copy found is on a host this search does not use [to
-      check]. Reported by the GPT prior-work census seat: the rotation-cylinder
-      argument before Theorem 2 concludes that two Sturmian words coding the
-      same rotation have the same factors, which covers the two Fibonacci-slope
-      intercepts of the compared b5_sturmian_projection. Metadata checked
+      Read in the author's HAL deposit lirmm-00106878v1 (submitted 16 October
+      2006, 23 pages with the HAL cover page, own pagination; correspondence
+      with the published 2009 text was not checked [to check]): Sections 1 and
+      2 in full, and Section 4.2 with Lemma 2 and Theorem 2 of Section 4.3;
+      pages 2 to 4 were checked against the page images. Definition 2 (page 2)
+      calls u Sturmian if u_n = i exactly when n alpha + x lies in I_i (mod 1),
+      alpha irrational, with I_0 = [0, 1 - alpha[, I_1 = [1 - alpha, 1[ or I_0
+      = ]0, 1 - alpha], I_1 = ]1 - alpha, 1]. Lemma 1 (page 3, proved by the
+      density of (n alpha)) characterizes the factors by nonempty intersections
+      of rotated intervals; the paragraph after it derives that "Sturmian words
+      have exactly n + 1 factors of length n, for every n in N", before Theorem
+      1, which cites Coven and Hedlund for the converse; page 4: "One deduces
+      from Lemma 1 that two Sturmian words coding the same rotation have the
+      same set of factors". The supporting library shows that g_fib(b5) and the
+      Fibonacci word are the itineraries of 0 and 1/2 under one rotation rotR
+      (gFibB5_orbit_props, fibWord_orbit_props); rescaled and reflected, rotR
+      is the rotation by alpha = phi^-2 with the second partition of Definition
+      2 (computed here), so both words are Sturmian in this sense with the same
+      alpha, and these two statements give the language equality and the n + 1
+      count of the compared b5_sturmian_projection. The credit is limited to
+      those statements; the identification of the two words as codings of the
+      same rotation is the companion paper's. Theorem 2 (page 11), the location
+      reported by a prior-work census seat, counts m-cubes of arithmetic
+      discrete planes and does not bear on this package. Metadata checked
       against zbMATH.
     author_endorsement: not-contacted
 related_formalizations: []
