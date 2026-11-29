@@ -10,7 +10,7 @@ project:
     odd-cycle avoidance; factor complexities 4n+1 (Q1), 2n+1 under pi_3, and
     n+1 with L_n(g_fib(b5)) = L_n(f) via g_fib = sigma_01 o pi_3 (O1);
     transducer identity T_0(f) = r, g_rf(b5) = 0*complement(r), complement
-    invariance, and complexity 2n (O2); square-freeness, sharp critical
+    invariance, and complexity 2n for n >= 1 (O2); square-freeness, sharp critical
     exponent E(b5) = E*(b5) = (5+sqrt(5))/4 (Q2), unattained deficit infimum
     (7-sqrt(5))/4, Fibonacci form E_j = -F_{12+6j} + F_{11+6j}*phi =
     phi^-(11+6j), and irrationality; reversal-swap symmetry, F5 avoidance,
@@ -215,19 +215,29 @@ sources:
       - "Edita Pelantová"
     id: "https://arxiv.org/abs/0710.5845"
     type: paper
-    location: "Integers 8(1) (2008), Article A14 (Zbl 1202.11021), Lemma 4.3, Theorem A and Section 4.3"
+    location: "Integers 8(1) (2008), Article A14 (Zbl 1202.11021), Lemma 4.3 (p. 7), Theorem A (pp. 3, 8), Section 4.3 (p. 9), and Proposition 6.2 (p. 11)"
     relationship: independently-proves
     note: >-
-      Section 4.3 proves the bound C(n) <= 2n + 1 for 3iet words by counting
-      preimages of the two discontinuity points, the argument the companion
-      uses for pi3B5_factor_complexity. Lemma 4.3 and Theorem A show that
-      the sigma image (A -> 0, B -> 01, C -> 1) of an aperiodic 3iet word is
-      Sturmian; the compared b5_sturmian_projection gives that conclusion
-      (complexity n + 1) for sigma_01(pi_3(b5)), which the supporting
-      library identifies with g_fib(b5). The identification of that
-      language with the Fibonacci language is the companion paper's. Read
-      depth: Lemma 4.3, Theorem A and Section 4.3 read in the authors'
-      revised copy (irif.fr/~berthe/Articles/BlueTheorem-Revised.pdf).
+      Read in full in the published Integers 8 (2008), #A14 PDF (17 pages,
+      math.colgate.edu/~integers/i14/i14.pdf) and in the authors' revised copy
+      (irif.fr/~berthe/Articles/BlueTheorem-Revised.pdf, 14 pages). Section 4.3
+      (published page 9) proves C(n) <= 2n + 1 for 3iet words by counting
+      preimages of the two discontinuity points and states that under Keane's
+      i.d.o.c. condition the partition has 2n cut points and 2n + 1 atoms,
+      covering pi3B5_factor_complexity. Lemma 4.3 (page 7) and Theorem A (pages
+      3 and 8) show that the sigma image (A -> 0, B -> 01, C -> 1) of an
+      aperiodic 3iet word is Sturmian; the compared b5_sturmian_projection gives
+      that conclusion (complexity n + 1) for sigma_01(pi_3(b5)), which the
+      supporting library identifies with g_fib(b5), while the identification of
+      that language with the Fibonacci language is the companion paper's.
+      Proposition 6.2 (page 11, stated without proof as a consequence of
+      Adamczewski 2002) states that a 3iet word has bounded balances if and only
+      if it is degenerate; since pi_3(b5) is a non-degenerate 3iet word and pi_3
+      is a letter-to-letter coding (which preserves bounded balances), this
+      implies unbounded balances for pi_3(b5) and hence for b5 (the conclusion
+      of the compared b5_not_C_balanced). Sections 5, 7 (Theorem B and
+      Corollaries 7.1 and 7.2 on substitution-invariant 3iet words), and 8
+      contain no further overlap with the 23 compared theorems.
     author_endorsement: not-contacted
   - title: "Codages de rotations et phénomènes d'autosimilarité"
     authors:
@@ -409,21 +419,26 @@ sources:
     location: "American Journal of Mathematics 62(1) (1940), 1-42, Theorem 3.7 and Section 7"
     relationship: independently-proves
     note: >-
-      Read in the OCR text of the public archive.org scan of volume 62 (item
-      sim_american-journal-of-mathematics_1940_62): Sections 1 and 2, Theorems
-      3.5 to 3.7 with proofs, Sections 7 and 8, and a search of the whole
-      article. Theorem 3.7 (page 12): "Two irrational Sturmian trajectories with
-      the same frequency contain the same n + 1 different n-chains for each
-      positive integer n.", and page 24: "It follows from Theorem 3.7 that Omega
-      and Omega' contain the same chains and hence the same blocks." Here an
-      n-chain is a block made of n cells, not a block of n letters, so the
-      paper's n + 1 counts chains; the count of n + 1 factors of length n that
-      Du et al. (arXiv:1406.0670v4, page 48) attribute to this paper is not
-      printed here in that form, and the paper does not single out the Fibonacci
-      word. With the companion's identification of g_fib(b5) as an irrational
-      Sturmian trajectory of the Fibonacci word's frequency, Theorem 3.7 gives
-      the shared factor language of the compared b5_sturmian_projection; the
-      credit is limited to that. No page image was checked, only the OCR.
+      Read in full (archive.org scan of volume 62, item
+      sim_american-journal-of-mathematics_1940_62, Sections 1 to 12 and
+      Bibliography, pages 1 to 42; quotations checked against the page images of
+      pages 12 and 24). Theorem 3.7 (page 12): "Two irrational Sturmian
+      trajectories with the same frequency contain the same n + 1 different
+      n-chains for each positive integer n.", and page 24: "It follows from
+      Theorem 3.7 that Omega and Omega' contain the same chains and hence the
+      same blocks." Here an n-chain is a block made of n cells, not a block of n
+      letters, so the paper's n + 1 counts chains; the count of n + 1 factors of
+      length n that Du et al. (arXiv:1406.0670v4, page 48) attribute to this
+      paper is not printed here in that form, and the paper does not single out
+      the Fibonacci word (Section 11, Theorems 11.3 and 11.4 evaluate the
+      recurrency function R(n, alpha) at the golden-ratio frequency (sqrt(5) +
+      1)/2, which does not overlap the compared theorems). With the companion's
+      identification of g_fib(b5) as an irrational Sturmian trajectory of the
+      Fibonacci word's frequency, Theorem 3.7 and page 24 give the shared factor
+      language of the compared b5_sturmian_projection; the credit is limited to
+      that. Sections 4 to 6 (mechanical sequences and continuations), 8 to 11
+      (derivation and recurrency functions), and 12 (differential equations)
+      contain no further overlap with the 23 compared theorems.
     author_endorsement: n/a
 
   - title: "The growth of word length in DoL-systems"
@@ -434,16 +449,25 @@ sources:
     location: "Open House in Unusual Automata Theory, January 1972, DAIMI Report Series (DAIMI PB) 15 (1973), 83-94, section 2, Lemma 1 and item 2 of the note after it, page 86"
     relationship: independently-proves
     note: >-
-      Departmental technical report, read in the DAIMI PB 15 volume on
-      tidsskrift.dk. Lemma 1 (page 86): "Let G = <Sigma,P,x0> be a DoL-system
-      with #Sigma = k. Then the Parikh-sequence [...] satisfies a difference
-      equation of order k which is the associated equation of Ap's
-      characteristic polynomial.", and item 2 of the note after it: "the
-      sequence |x0|,|x1|,|x2|,... of word lengths satisfies the same equation."
-      The production matrix of f5 has characteristic polynomial x^5 - x^4 - x^3
-      + x^2 - x - 1 (checked by computation), so Lemma 1 gives the recurrence of
-      the compared fB5_iter_length_rec for every nonempty seed; the empty seed
-      is trivial. The rest of the paper is not recorded as read.
+      Read in full in the DAIMI PB 15 volume on tidsskrift.dk (departmental
+      technical report, pages 83 to 94, inspected on all 12 scanned page
+      images). Section 1 (page 84) explicitly restricts the axiom x0 of a
+      DoL-system G = <Sigma, P, x0> to Sigma^+ (nonempty words; the empty seed
+      is excluded by definition and is trivial). Lemma 1 (page 86): "Let G =
+      <Sigma,P,x0> be a DoL-system with #Sigma = k. Then the Parikh-sequence
+      [...] satisfies a difference equation of order k which is the associated
+      equation of Ap's characteristic polynomial.", and item 2 of the note after
+      it: "the sequence |x0|,|x1|,|x2|,... of word lengths satisfies the same
+      equation." The production matrix of f5 has characteristic polynomial x^5 -
+      x^4 - x^3 + x^2 - x - 1 (checked by computation), so Lemma 1 gives the
+      recurrence of the compared fB5_iter_length_rec for every nonempty seed;
+      the empty seed is trivial. Section 3, Lemma 5 (page 88) characterizes
+      lower-order recurrences for the Parikh-sequence by requiring x0 to lie in
+      ker(psi(A)); for f5 with psi(x) = x^4 - 2x^3 + x^2 - 1 and seed [0],
+      psi(A) e_0 = (0, -1, 0, 1, 0) != 0 (computed here), so Lemma 5 does not
+      yield the 4th-order scalar length recurrence of A005252. Lemmas 2 to 4,
+      the inverse problems of Section 3, and the decision problems of Section 4
+      (pages 86 to 94) contain no further overlap with the 23 compared theorems.
     author_endorsement: not-contacted
   - title: "Integral sequential word functions and growth equivalence of Lindenmayer systems"
     authors:
@@ -615,20 +639,37 @@ sources:
     relationship: independently-proves
     note: >-
       Chapter 2 of M. Lothaire (authored by Jean Berstel and Patrice Seebold).
-      Read in the pre-publication manuscript of the book dated 30 May 2001
-      (ii.uni.wroc.pl; chapter 2 on manuscript pages 40 to 97, not the printed
-      45 to 110), Section 2.1. Proposition 2.1.18 (manuscript page 53, proof on
-      page 54): "Let s and t be Sturmian words. 1. If s and t have same slope,
-      then F(s) = F(t)."; Section 2.1.2 (page 50) gives the rotation argument
-      for mechanical words; Example 2.1.1 (pages 41 and 42) proves that the
-      Fibonacci word is Sturmian, that is, has n + 1 factors of each length n;
-      Proposition 2.1.25 (page 56) proves minimality. With the companion's
-      identification of g_fib(b5) as a Sturmian word of the Fibonacci word's
-      slope, Proposition 2.1.18(1) gives the language equality of the compared
-      b5_sturmian_projection and Example 2.1.1 its n + 1 count. The credit is
-      limited to those statements; the printed edition's numbering and pages for
-      them were not checked, and the rest of the chapter is not recorded as
-      read. Metadata checked against Crossref.
+      Chapter 2 read in full in the 2001 manuscript (ii.uni.wroc.pl, dated 30
+      May 2001; chapter 2 on manuscript pages 40 to 97, Sections 2.0 to 2.3,
+      Problems, and Notes, not the printed pages 45 to 110); full-text search of
+      the manuscript recorded; printed numbering not checked [to check].
+      Proposition 2.1.18 (manuscript page 53, proof on page 54): "Let s and t be
+      Sturmian words. 1. If s and t have same slope, then F(s) = F(t).";
+      Section 2.1.2 (page 50) gives the rotation argument for mechanical words;
+      Example 2.1.1 (pages 41 and 42) proves that the Fibonacci word is
+      Sturmian, that is, has n + 1 factors of each length n; Examples 2.1.9
+      (page 45), 2.1.24 (page 56), and 2.2.25 (page 67) compute its slope 1/tau^2
+      and show it is characteristic; Proposition 2.1.25 (page 56) proves
+      minimality. With the companion's identification of g_fib(b5) as a Sturmian
+      word of the Fibonacci word's slope, Proposition 2.1.18(1) gives the
+      language equality of the compared b5_sturmian_projection and Example 2.1.1
+      gives the n + 1 complexity of the Fibonacci word in b5_sturmian_projection
+      and b5_gFib_factorization_and_fib_complexity. Sections 2.2 and 2.3
+      (standard words, Sturmian morphisms, Sturm numbers), Problems, and Notes
+      contain no further overlap with the 23 compared theorems. Full-text search
+      across all 455 pages of the 2001 manuscript: "Fibonacci" hits 36 pages
+      (outside Chapter 2: Preface; Chapter 1 ms pp. 10, 20 defining f and F_n;
+      Chapter 4 ms p. 120; Chapter 7 ms pp. 219-226; Chapter 8 ms pp. 246-247,
+      258-260, 266, 268, 270-271 on squares and local periods in f;
+      Bibliography; Index); "complexity" / "n + 1" hits 28 pages (outside
+      Chapter 2: Chapter 1 ms pp. 18-19 defining P(x, n) and Theorem 1.3.13;
+      algorithmic complexity in Chapters 7 and 12; Bibliography including Rote
+      1994 and Arnoux-Rauzy 1991; Index); "slope" hits 23 pages (all 20 body
+      hits inside Chapter 2 plus 3 Index pages); "Rote", "interval exchange",
+      and "critical exponent" appear only as literature pointers in Chapter 2
+      Notes (ms p. 96) and the Bibliography (ms pp. 434, 436). The credit is
+      limited to the Chapter 2 statements above. Metadata checked against
+      Crossref.
     author_endorsement: not-contacted
   - title: "Discrete geometry and symbolic dynamics"
     authors:
@@ -638,31 +679,36 @@ sources:
     location: "Complex Analysis and Digital Geometry, Acta Universitatis Upsaliensis 86 (2009), 81-110; read in the HAL deposit lirmm-00106878v1 of 16 October 2006, Section 2, Definition 2, Lemma 1 and the two paragraphs after it (deposit pages 2 to 4)"
     relationship: independently-proves
     note: >-
-      Read in the author's HAL deposit lirmm-00106878v1 (submitted 16 October
-      2006, 23 pages with the HAL cover page, own pagination; correspondence
-      with the published 2009 text was not checked [to check]): Sections 1 and
-      2 in full, and Section 4.2 with Lemma 2 and Theorem 2 of Section 4.3;
-      pages 2 to 4 were checked against the page images. Definition 2 (page 2)
-      calls u Sturmian if u_n = i exactly when n alpha + x lies in I_i (mod 1),
-      alpha irrational, with I_0 = [0, 1 - alpha[, I_1 = [1 - alpha, 1[ or I_0
-      = ]0, 1 - alpha], I_1 = ]1 - alpha, 1]. Lemma 1 (page 3, proved by the
-      density of (n alpha)) characterizes the factors by nonempty intersections
-      of rotated intervals; the paragraph after it derives that "Sturmian words
-      have exactly n + 1 factors of length n, for every n in N", before Theorem
-      1, which cites Coven and Hedlund for the converse; page 4: "One deduces
-      from Lemma 1 that two Sturmian words coding the same rotation have the
-      same set of factors". The supporting library shows that g_fib(b5) and the
-      Fibonacci word are the itineraries of 0 and 1/2 under one rotation rotR
-      (gFibB5_orbit_props, fibWord_orbit_props); rescaled and reflected, rotR
-      is the rotation by alpha = phi^-2 with the second partition of Definition
-      2 (computed here), so both words are Sturmian in this sense with the same
-      alpha, and these two statements give the language equality and the n + 1
-      count of the compared b5_sturmian_projection. The credit is limited to
-      those statements; the identification of the two words as codings of the
-      same rotation is the companion paper's. Theorem 2 (page 11), the location
-      reported by a prior-work census seat, counts m-cubes of arithmetic
-      discrete planes and does not bear on this package. Metadata checked
-      against zbMATH.
+      Read in full in the author's HAL deposit lirmm-00106878v1 (submitted 16
+      October 2006, 23 pages with the HAL cover page, own pagination, Sections 1
+      to 7 and References; correspondence with the published 2009 text was not
+      checked [to check]); pages 2 to 4 were checked against the page images.
+      Definition 2 (page 2) calls u Sturmian if u_n = i exactly when n alpha + x
+      lies in I_i (mod 1), alpha irrational, with I_0 = [0, 1 - alpha[, I_1 =
+      [1 - alpha, 1[ or I_0 = ]0, 1 - alpha], I_1 = ]1 - alpha, 1]. Lemma 1
+      (page 3, proved by the density of (n alpha)) characterizes the factors by
+      nonempty intersections of rotated intervals; the paragraph after it
+      derives that "Sturmian words have exactly n + 1 factors of length n, for
+      every n in N", before Theorem 1, which cites Coven and Hedlund for the
+      converse; page 4: "One deduces from Lemma 1 that two Sturmian words coding
+      the same rotation have the same set of factors". The supporting library
+      shows that g_fib(b5) and the Fibonacci word are the itineraries of 0 and
+      1/2 under one rotation rotR (gFibB5_orbit_props, fibWord_orbit_props);
+      rescaled and reflected, rotR is the rotation by alpha = phi^-2 with the
+      second partition of Definition 2 (computed here), so both words are
+      Sturmian in this sense with the same alpha, and these two statements give
+      the language equality and the n + 1 count of the compared
+      b5_sturmian_projection (and the n + 1 count for the Fibonacci word in
+      b5_gFib_factorization_and_fib_complexity). The credit is limited to those
+      statements; the identification of the two words as codings of the same
+      rotation is the companion paper's. The remaining sections of the deposit
+      (Section 3 on 2D Sturmian words and discrete planes, Section 4 on
+      functionality, generalized 2D Rote words (Section 4.2 recalls Rote's 1994
+      definition of 1D Rote words without proof), Lemma 2, and Theorem 2 counting
+      m-cubes of arithmetic discrete planes, Section 5 on functional stepped
+      surfaces, Section 6 on the Tribonacci substitution and Rauzy fractal, and
+      Section 7) contain no further overlap with the 23 compared theorems.
+      Metadata checked against zbMATH.
     author_endorsement: not-contacted
 related_formalizations: []
 
@@ -728,15 +774,9 @@ fidelity:
     pure-kernel Lean 4 (100%, all compared in Palomar; 0 certificate-only, 0
     written-only) across the 23 theorems in Challenge.lean/Solution.lean,
     matching the companion manuscript (Draft 4) on
-    mathdiscoveries.org/results/badkobeh-ochem-word-b5.
-    The companion manuscript's Lemma lem:cut-noconn(1) asks only that the
-    letter readout jump across every cut; the Lean theorem
-    factorsOfLen_eq_range_of_iet also requires h_sep (any two points
-    separated by a cut read different letters, so distinct components of
-    the complement of the cuts carry distinct letters), without which the
-    lemma's count can fail. The
-    five-letter, ternary and binary codings to which the paper applies the
-    lemma satisfy h_sep, so the compared results are unaffected.
+    mathdiscoveries.org/results/badkobeh-ochem-word-b5. The library lemma
+    factorsOfLen_eq_range_of_iet states the distinct-letters hypothesis of
+    Lemma lem:cut-noconn(1) as h_sep.
 
 review:
   status: agent-reviewed
