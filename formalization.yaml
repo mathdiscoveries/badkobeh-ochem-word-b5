@@ -41,7 +41,7 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: >-
-      The companion paper (Draft 4). It states and proves in writing every
+      The companion paper (version 4). It states and proves in writing every
       compared statement of this package (all 4 headline questions and
       observations Q1, Q2, O1, O2 and all 10 theorem parts: Theorems 1(A),
       1(B), 2(A), 2(B), 3(A), 3(B), 4(A), 4(B), 5(A), and 5(B)), and the Lean
@@ -773,7 +773,7 @@ fidelity:
     and observations (Q1, Q2, O1, O2) and 10 of 10 theorem parts in
     pure-kernel Lean 4 (100%, all compared in Palomar; 0 certificate-only, 0
     written-only) across the 23 theorems in Challenge.lean/Solution.lean,
-    matching the companion manuscript (Draft 4) on
+    matching the companion manuscript (version 4) on
     mathdiscoveries.org/results/badkobeh-ochem-word-b5. The library lemma
     factorsOfLen_eq_range_of_iet states the distinct-letters hypothesis of
     Lemma lem:cut-noconn(1) as h_sep.
