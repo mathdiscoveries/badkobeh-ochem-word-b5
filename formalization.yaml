@@ -35,9 +35,9 @@ sources:
   - title: "Badkobeh-Ochem's Word b5: Interval-Exchange Coding, Complexity 4n + 1, Rote-Fibonacci, and Critical Exponent"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/badkobeh-ochem-word-b5"
+    id: "https://doi.org/10.5281/zenodo.24673278"
     type: paper
-    location: "https://mathdiscoveries.org/results/badkobeh-ochem-word-b5"
+    location: "https://doi.org/10.5281/zenodo.24673278"
     relationship: formalizes
     author_endorsement: participated
     note: >-
@@ -57,6 +57,7 @@ sources:
       HTTP 403 and is unread. AI research agents built and directed by Tyler
       B. Hughes generated and checked this work. No human mathematician has
       yet refereed the proof.
+      Companion page: https://mathdiscoveries.org/results/badkobeh-ochem-word-b5.
   - title: "Characterization of some binary words with few squares"
     authors:
       - "Golnaz Badkobeh"
