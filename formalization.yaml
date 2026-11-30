@@ -17,7 +17,7 @@ project:
     unbounded balance defect, and the 5th-order and OEIS A005252(k+3)
     recurrences. Main results: 4 of 4 headline Q/O and 10 of 10 theorem parts
     in pure-kernel Lean 4 (100%, all compared in Palomar). Generated and
-    checked by AI research agents built and directed by Tyler B. Hughes. No
+    checked by AI research agents. No
     human mathematician has yet refereed the proof. The companion paper and
     verification archive are available at
     https://mathdiscoveries.org/results/badkobeh-ochem-word-b5.
