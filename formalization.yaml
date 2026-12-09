@@ -17,7 +17,7 @@ project:
     unbounded balance defect, and the 5th-order and OEIS A005252(k+3)
     recurrences. Main results: 4 of 4 headline Q/O and 10 of 10 theorem parts
     in pure-kernel Lean 4 (100%, all compared in Palomar). Generated and
-    checked by AI research agents. No
+    checked by AI systems. No
     human mathematician has yet refereed the proof. The companion paper and
     verification archive are available at
     https://mathdiscoveries.org/results/badkobeh-ochem-word-b5.
@@ -54,7 +54,7 @@ sources:
       the searches logged; Badkobeh and Ochem (2015) and their sequel
       (arXiv:2312.10757v2, author copy of Theoret. Comput. Sci. 1072 (2026),
       115875) were read in full, and the publisher copy of the sequel returned
-      HTTP 403 and is unread. AI research agents built and directed by Tyler
+      HTTP 403 and is unread. AI systems built and directed by Tyler
       B. Hughes generated and checked this work. No human mathematician has
       yet refereed the proof.
       Companion page: https://mathdiscoveries.org/results/badkobeh-ochem-word-b5.
@@ -752,9 +752,9 @@ automation:
   methods:
     - method: agent
       models: []
-      framework: "AI research agents built and directed by Tyler B. Hughes"
+      framework: "AI systems built and directed by Tyler B. Hughes"
       tool_setup: >-
-        AI research agents built and directed by Tyler B. Hughes discovered the
+        AI systems built and directed by Tyler B. Hughes discovered the
         3-interval exchange coding, Cayley-Hamilton 338-seed reduction, and
         5-block Rote-Fibonacci factorization, and built and verified the Lean 4
         + Mathlib formalization.
@@ -765,7 +765,7 @@ automation:
       prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
   spend_usd: "not tracked"
   notes: >-
-    Generated and checked by AI research agents built and directed by Tyler B.
+    Generated and checked by AI systems built and directed by Tyler B.
     Hughes. No human mathematician has yet refereed the proof.
 
 fidelity:
@@ -838,3 +838,5 @@ alignment:
       informal: "Theorem 5(A): Badkobeh and Ochem's 16-element forbidden factor set F5 is revSwap34-invariant and avoided by b5."
     - name: "fB5_iter_zero_length_eq_a005252"
       informal: "Theorem 5(A): OEIS A005252 satisfies the exact 4th-order recurrence a(n+4) + a(n+2) = 2*a(n+3) + a(n), and |f5^k([0])| = A005252(k + 3) for every k >= 0."
+
+acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to Golnaz Badkobeh, Chen Fei Du, Günter Rote, and Pierre Arnoux and cited authors in sources."
