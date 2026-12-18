@@ -74,4 +74,4 @@ Our own deposits are excluded from classification: doi:10.5281/zenodo.24490747 (
 
 Relevant records read: q02 (`+Badkobeh`) also returned 1492391 (Crawford, Badkobeh and Lewis, 2018: music page-image search with minimal absent words) and 4716148 (DigiSpec case reports, 2022). Neither is about the word b5 or critical exponents. Irrelevant.
 
-Result: CLEAN. No Zenodo record other than our own deposits states the critical exponent of the Badkobeh-Ochem word b5.
+Result: CLEAN across the four logged Zenodo queries. Among the records returned by those four queries, none other than our own deposits states the critical exponent of the Badkobeh-Ochem word b5.

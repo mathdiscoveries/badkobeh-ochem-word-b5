@@ -13,7 +13,7 @@ avoidance, and the exact 5th-order `A005252` prefix-length recurrence.
   library), with **`523`** public `theorem`/`lemma` declarations (`353` baseline + `170`
   additive v2 declarations; `0` private theorems), every one listed in `Verify.lean`.
   `Sanity.lean` (definition tests and hypothesis-satisfiability witnesses for the compared statements)
-  imports `Solution` and is not imported by the library.
+  imports `Challenge` (testing the compared definitions and theorem hypotheses) and is not imported by the library.
 - **Axiom & hygiene receipt:** `0` `sorry`, `0` `admit`, `0` custom `axiom`, `0` `native_decide`,
   `0` `unsafe`/`implemented_by`/`@[extern]`; standard 3 axioms only. The per-declaration axiom
   output is `BadkobehOchemB5/axioms.out` and the kernel receipt is `BadkobehOchemB5/receipt.json`.
@@ -32,9 +32,9 @@ avoidance, and the exact 5th-order `A005252` prefix-length recurrence.
 | `BadkobehOchemB5/XYXRelation.lean` | 188 | 11 | Baseline: unconditional **`b5_uvu_opposite_signs`**, **`b5_relation_bipartite`**, **`b5_avoids_odd_cycle_xyx`**, **`b5_avoids_C3`**, **`b5_avoids_TT`**, and **`b5_avoids_Kn`**. |
 | `BadkobehOchemB5/RoteFibonacci.lean` | 1,550 | 84 | **v2 (additive):** Complete resolution of Badkobeh–Ochem (2015, Sec. 5) Observation **(O2)** — 5-block factorization `b_5 = decTau(tauB5^ω(0))`, 9-pair telescoping conjugacy with `fibMorph`, exact complemented first-difference identity `(gRfB5 k == gRfB5 (k + 1)) = fibWord k`, exact equivalence between Du–Mousavi–Schaeffer–Shallit's 2-state transducer `roteFibTransducer` and `roteFib`, exact pointwise identity `gRfB5 = 0 · complement(roteFib)`, exact factor-set equality `FactorsOfLen gRfB5 n = FactorsOfLen roteFib n`, complement invariance, and exact Rote factor complexity `2 * n` (`n ≥ 1`). |
 | `BadkobehOchemB5/SharpCriticalExponent.lean` | 1,256 | 30 | **v2 (additive):** Sharp second-order critical-exponent upper bound `|w| / p < (5 + √5) / 4 - (7 - √5) / (8 * p)` and strict deficit bound `(7 - √5) / 4 < φ * p - 2 * (|w| - p)` via pure-kernel `rfl` certification of `summarySharpE` on all 336 `seedBucket` summaries + `p_0 ≥ 41` analytic bound, exact Fibonacci closed form `1 / φ ^ (11 + 6 * j)` on `k = 6 + 6 * j` of `extremalSeedSummary`, exact deficit infimum `(7 - √5) / 4` (not attained), exact asymptotic critical exponent `E*(b_5) = (5 + √5) / 4`, and `Irrational (critExp b5)`. |
-| `BadkobehOchemB5/StructuralProperties.lean` | 1,000 | 56 | **v2 (additive):** Geometric reversal + `(3 ↔ 4)` symmetry via `invS(x) = φ / 2 - x` (`b5_language_rev_swap34_invariant`), Lenz–Masáková–Pelantová (2011, Thm. 3) factorization `g_fib = σ_{01} ∘ π_3` and ternary 3-IET factor complexity `factorComplexity pi3B5 n = 2 * n + 1`, unbounded balance defect (`b5_not_C_balanced` for every `C : ℕ` via integer `(-1)`-eigenvector `ψ`), Badkobeh–Ochem Theorem 1 `F_5` avoidance (`b5_avoids_F5`), and exact 5th-order `A005252` prefix-length recurrence (`fB5_iter_length_rec`). |
+| `BadkobehOchemB5/StructuralProperties.lean` | 1,000 | 56 | **v2 (additive):** Geometric reversal + `(3 ↔ 4)` symmetry via `invS(x) = φ / 2 - x` (`b5_language_rev_swap34_invariant`), word-specific five-letter factorization `g_fib = σ_{01} ∘ π_3` (which pairs with the general 3-IET Sturmian morphism theorem of Arnoux et al. 2008 and Lenz–Masáková–Pelantová 2011, Thm. 3) and ternary 3-IET factor complexity `factorComplexity pi3B5 n = 2 * n + 1`, unbounded balance defect (`b5_not_C_balanced` for every `C : ℕ` via integer `(-1)`-eigenvector `ψ`), Badkobeh–Ochem Theorem 1 `F_5` avoidance (`b5_avoids_F5`), and exact 5th-order `A005252` prefix-length recurrence (`fB5_iter_length_rec`). |
 | `BadkobehOchemB5/Verify.lean` | 555 | 0 | Imports `BadkobehOchemB5` and runs `#print axioms` on **100% (`523 / 523`)** of all `theorem` and `lemma` declarations across all 8 proof modules. |
-| `BadkobehOchemB5/Sanity.lean` | — | 0 | Imports `Solution`: affirmative and negative tests of the compared definitions and a hypothesis-satisfiability witness for every compared theorem with hypotheses. Not imported by the library. |
+| `BadkobehOchemB5/Sanity.lean` | — | 0 | Imports `Challenge`: affirmative and negative tests of the compared `Challenge` definitions and a hypothesis-satisfiability witness for every compared theorem with hypotheses. Not imported by the library. |
 
 ---
 
@@ -68,7 +68,7 @@ avoidance, and the exact 5th-order `A005252` prefix-length recurrence.
 | **Sharpness & non-attainment of deficit infimum `(7 - √5) / 4`** | `BadkobehOchemB5.b5_sharp_second_order_optimal`, `b5_sharp_deficit_inf_eq`, `b5_sharp_deficit_not_attained` | `sInf (DeficitSet b5) = (7 - Real.sqrt 5) / 4` (never attained), approached with arbitrarily large period `p ≥ max 1 P₀` |
 | **Exact asymptotic critical exponent `E*(b_5)` & irrationality** | `BadkobehOchemB5.b5_asymp_critExp_eq`, `b5_critExp_irrational` | `∀ L : ℕ, sSup (AsympExponentSet b5 L) = (5 + Real.sqrt 5) / 4` and `Irrational (critExp b5)` |
 | **Geometric reversal + `(3 ↔ 4)` symmetry** | `BadkobehOchemB5.invS_ietT_inLetterInterval`, `b5_language_rev_swap34_invariant` | `S(x) = φ / 2 - x` satisfies `S(T(P_a)) = P_{swap34(a)}` and `T(S(T(x))) = S(x)`, proving `IsFactorInf w b5 ↔ IsFactorInf (revSwap34 w) b5` |
-| **Lenz–Masáková–Pelantová factorization & ternary 3-IET complexity `2n + 1`** | `BadkobehOchemB5.gFib_eq_sigma01_comp_pi3`, `gFibB5_eq_sigma01_pi3B5`, `pi3B5_factor_complexity` | `applyMorph gFib w = applyMorph sigma01 (w.map pi3)`, `gFibB5 = σ_{01}(π_3(b_5))`, and `∀ n : ℕ, factorComplexity pi3B5 n = 2 * n + 1` |
+| **Five-letter factorization `g_fib = σ_{01} ∘ π_3` & ternary 3-IET complexity `2n + 1`** | `BadkobehOchemB5.gFib_eq_sigma01_comp_pi3`, `gFibB5_eq_sigma01_pi3B5`, `pi3B5_factor_complexity` | `applyMorph gFib w = applyMorph sigma01 (w.map pi3)`, `gFibB5 = σ_{01}(π_3(b_5))` (pairing with the general Sturmian morphism theorem of Arnoux et al. 2008 / Lenz–Masáková–Pelantová 2011), and `∀ n : ℕ, factorComplexity pi3B5 n = 2 * n + 1` |
 | **Unbounded balance defect (`b_5` is not `C`-balanced for any `C`)** | `BadkobehOchemB5.psiB5_applyMorph_fB5`, `unbalWord_isFactor`, `psiB5_unbalWord`, `b5_not_C_balanced`, `b5_not_balanced` | `ψ(f_5(w)) = -ψ(w)` yields `ψ(unbalWord k) = k`, proving `∀ C : ℕ, ∃ n u v a, u.length = n ∧ v.length = n ∧ IsFactorInf u b5 ∧ IsFactorInf v b5 ∧ (C : ℤ) < \|(u.count a : ℤ) - (v.count a : ℤ)\|` |
 | **Badkobeh–Ochem (2015) Theorem 1 `F_5` avoidance** | `BadkobehOchemB5.b5_avoids_F5`, `badkobehOchemF5_rev_swap34_invariant` | `∀ w ∈ badkobehOchemF5, ¬ IsFactorInf w b5` (all 16 forbidden factors) and `revSwap34` invariance of `F_5` |
 | **Exact 5th-order `A005252` prefix-length recurrence** | `BadkobehOchemB5.stepMZ_charpoly`, `fB5_iter_length_rec`, `fB5_prefix_lengths_0_to_7` | `\|f_5^{k+5}(w)\| + \|f_5^{k+2}(w)\| = \|f_5^{k+4}(w)\| + \|f_5^{k+3}(w)\| + \|f_5^{k+1}(w)\| + \|f_5^k(w)\|` for all `w` and `k` |
@@ -77,8 +77,9 @@ avoidance, and the exact 5th-order `A005252` prefix-length recurrence.
 
 ## Verification Commands
 
+Run from the package root:
+
 ```bash
-cd lean
 lake build BadkobehOchemB5 BadkobehOchemB5.Verify Challenge Solution
 lake env lean BadkobehOchemB5/Verify.lean
 lake env lean BadkobehOchemB5/Sanity.lean

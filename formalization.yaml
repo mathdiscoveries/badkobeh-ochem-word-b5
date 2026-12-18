@@ -809,11 +809,12 @@ status:
     Complete, unconditional Lean 4 + Mathlib proof of all 4 headline questions
     and observations (Q1, Q2, O1, O2) from Badkobeh and Ochem (2015) across the
     4 headline theorems (Theorems 1-4) and 18 supporting propositions and
-    corollaries (Propositions 5-22 and Corollaries 13, 17, 18; 22 numbered
-    statements mapped to all 23 compared theorems, with five supplementary
-    non-extremal residue-class plateau limits in Section 4 derived separately
-    in exact arithmetic outside Lean, and sealed Challenge.lean docstrings
-    retaining the equivalent version 4 Theorem 1(A)-5(B) grouping) of the
+    corollaries (numbered 5-22, comprising 15 propositions and Corollaries 13,
+    17, and 18; 22 numbered statements in total mapped to all 23 compared
+    theorems, with five supplementary non-extremal residue-class plateau limits
+    in Section 4 derived separately in exact arithmetic outside Lean, and sealed
+    Challenge.lean docstrings retaining the equivalent version 4 ten-part
+    Theorem 1(A)-5(B) grouping) of the
     version 5 companion manuscript (523 public theorems and lemmas explicitly
     listed in BadkobehOchemB5/Verify.lean, 23 compared theorems stated in
     Challenge.lean with intentional Palomar Comparator sorry placeholders and
@@ -823,8 +824,10 @@ status:
     golden-ratio 3-interval exchange T on (-phi^2/2, phi^3/2) with orbit
     equation x_{p+1} = T(x_p), opposite-sign law, bipartite XYX relation graph,
     and odd-cycle XYX avoidance (including C3, TT_n, and K_n for n >= 3), exact
-    factor complexity 4n + 1 for every n >= 0, Lenz-Masakova-Pelantova
-    factorization g_fib = sigma_01 o pi_3, ternary 3-IET collapse complexity
+    factor complexity 4n + 1 for every n >= 0, word-specific five-letter
+    factorization g_fib = sigma_01 o pi_3 (pairing with the general 3-IET
+    Sturmian morphism theorem of Arnoux et al. 2008 and Lenz-Masakova-Pelantova
+    2011), ternary 3-IET collapse complexity
     2n + 1, exact language equality of g_fib(b5) with the Fibonacci word f
     (complexity n + 1), 2-state transducer equivalence T_0(f) = r, exact
     pointwise identity g_rf(b5) = 0 * complement(r) and complemented
@@ -879,28 +882,27 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers:
-    - "Automated statement-fidelity assessment and back-translation by AI systems"
+    - "Automated statement-fidelity assessment by AI systems"
   notes: >-
-    Mechanically checked via lake build, the Lean 4.35 kernel,
+    Mechanically checked locally via lake build, the Lean 4.35 kernel, and
     BadkobehOchemB5/Verify.lean (523 public theorems and lemmas explicitly
     listed in BadkobehOchemB5/Verify.lean, zero sorry in Solution.lean and the
     audited library modules while Challenge.lean holds 23 intentional sorry
     placeholders, zero native_decide, standard axioms propext, Quot.sound,
-    Classical.choice only), and Palomar Comparator across all 23 compared
-    theorems. A blind
-    two-phase statement-fidelity assessment by AI systems from a model
-    family other than the one that wrote the claim list and the hypothesis-satisfiability
-    tests compared each of the 23 formal theorem statements in
-    Challenge.lean, the 50 definitions they use, and the 9 hypothesis-satisfiability
-    witnesses in BadkobehOchemB5/Sanity.lean for theorems with hypotheses
-    against the informal mathematical statements, checking quantifiers,
-    hypotheses, real-number and natural-number arithmetic, junk values of
-    sSup and Set.ncard, morphism and word conventions, and edge cases, with
-    an independent back-translation of the kernel statements; it graded all
-    23 exact with no blocking issues (BadkobehOchemB5/fidelity.json). The
-    model family that wrote the statements is not recorded, so the
-    assessment's independence from it is not established. No human
-    mathematician has yet refereed the proof.
+    Classical.choice only), recorded in BadkobehOchemB5/receipt.json;
+    independent Palomar Comparator verification across the 23 compared theorems
+    is pending submission (no Palomar Comparator report for this revision is
+    included). An automated statement-fidelity assessment recorded in
+    BadkobehOchemB5/fidelity.json maps all 23 formal theorem statements in
+    Challenge.lean, the 50 definitions they use, and the 9
+    hypothesis-satisfiability witnesses in BadkobehOchemB5/Sanity.lean for
+    theorems with hypotheses against their informal mathematical statements,
+    checking quantifiers, hypotheses, real-number and natural-number arithmetic,
+    junk values of sSup and Set.ncard, morphism and word conventions, and edge
+    cases; it grades all 23 claims exact with no blocking issues (no execution
+    transcript or pinned separation evidence establishing blindness,
+    cross-family separation, or independence is shipped in this repository). No
+    human mathematician has yet refereed the proof.
 
 alignment:
   namespace: "BadkobehOchemB5Challenge"
