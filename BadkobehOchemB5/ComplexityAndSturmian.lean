@@ -13,7 +13,7 @@ import Mathlib.Tactic
 /-!
 # Corollaries A & B: Factor Complexity `p_{b_5}(n) = 4n + 1` and Fibonacci Sturmian Projection
 
-This module proves Corollaries A and B of `R18-2-1` (answering two open questions of
+This module proves Corollaries A and B, companion Theorems 2(A) and 2(B) (answering two open questions of
 Badkobeh & Ochem, *Theoret. Comput. Sci.* 588, 2015, Sections 3 & 5) 100% unconditionally:
 
 1. **Fibonacci Sturmian Word & Morphic Projection `gFib` (`Corollary B`)**:

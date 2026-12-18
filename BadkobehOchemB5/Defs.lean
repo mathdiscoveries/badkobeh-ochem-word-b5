@@ -13,7 +13,7 @@ public import Mathlib.Data.List.OfFn
 public import Mathlib.Tactic
 
 /-!
-# Fixed Point `b_5`, Exact `ℚ(√5)` / `ℤ[φ]` Arithmetic, and 5-Interval Coding (`R18-2-1`)
+# Fixed Point `b_5`, Exact `ℚ(√5)` / `ℤ[φ]` Arithmetic, and 5-Interval Coding (Companion Theorem 1(A))
 
 This module formalizes the foundational objects for Badkobeh & Ochem's (*Theoret. Comput. Sci.*
 588, 2015) infinite 5-letter morphic word `b_5 = f_5^ω(0)` (`0 ↦ 01, 1 ↦ 23, 2 ↦ 4, 3 ↦ 21,
@@ -30,7 +30,7 @@ This module formalizes the foundational objects for Badkobeh & Ochem's (*Theoret
    non-vanishing `lambdaPrime_ne_zero_of_ne_nil` for every non-empty word `w : List (Fin 5)` and
    the exact left-eigenvector scaling law `lambdaPrime_applyMorph_fB5`:
    `lambda' (applyMorph fB5 w) = (-1 / φ) * lambda' w`.
-4. **Theorem `R18-2-1` Part (1) (`b5_codes_interval_translation`)**: proved 100% unconditionally
+4. **Companion Theorem 1(A) (`b5_codes_interval_translation`)**: proved 100% unconditionally
    by strong induction on `p : ℕ` — `x_p = lambda' (prefixOf b5 p)` always lies in
    `(-φ^2 / 2, φ^3 / 2)` and determines `b5 p` via the five open intervals
    `P_2, P_0, P_4, P_1, P_3`.
@@ -1030,7 +1030,7 @@ theorem exists_block_decomp (q : ℕ) :
       omega
   exact ⟨p, o, ho, hq_eq, hb5_q, hpref_q, hp_lt_q⟩
 
-/-! ## Section 3: Conjugate Lengths `l'`, `lambda'`, and Theorem `R18-2-1` Part (1) -/
+/-! ## Section 3: Conjugate Lengths `l'`, `lambda'`, and Companion Theorem 1(A) -/
 
 /-- Exact `QSqrt5` conjugate letter lengths:
 `lQ(0) = 1`, `lQ(1) = lQ(3) = lQ(4) = -φ`, `lQ(2) = 1 + φ`. -/
@@ -1166,7 +1166,7 @@ noncomputable def intervalHi (a : Fin 5) : ℝ :=
   | 1 => φ
   | 3 => φ ^ 3 / 2
 
-/-- Real open interval predicate `InLetterInterval a x` matching `R18-2-1` Part (1). -/
+/-- Real open interval predicate `InLetterInterval a x` matching companion Theorem 1(A). -/
 def InLetterInterval (a : Fin 5) (x : ℝ) : Prop :=
   intervalLo a < x ∧ x < intervalHi a
 
@@ -1191,7 +1191,7 @@ theorem inLetterInterval_unique {a b : Fin 5} {x : ℝ}
     | rfl
     | (exfalso; simp only [InLetterInterval, intervalLo, intervalHi] at ha hb; linarith)
 
-/-- All eight affine sub-interval inclusions of the induction step of `R18-2-1` Part (1):
+/-- All eight affine sub-interval inclusions of the induction step of companion Theorem 1(A):
 if `x ∈ P_a`, then `(-1 / φ) * x + lambda' ((fB5 a).take o) ∈ P_{(fB5 a)[o]}`. -/
 theorem coding_step_inclusion (a : Fin 5) (o : ℕ) (ho : o < (fB5 a).length)
     {x : ℝ} (hx : InLetterInterval a x) :
@@ -1259,7 +1259,7 @@ theorem b5_prefix_in_letter_interval (p : ℕ) :
       rw [hb5_q, hpref_q, lambdaPrime_append, lambdaPrime_applyMorph_fB5]
       exact coding_step_inclusion (b5 p) o ho ihp
 
-/-- **Theorem `R18-2-1` Part (1) (`b5_codes_interval_translation`)**:
+/-- **Companion Theorem 1(A) (`b5_codes_interval_translation`)**:
 Unconditional 5-interval coding of `b_5`: for every position `p : ℕ`, with
 `x_p := lambda' (prefixOf b5 p)`, `x_p` lies strictly in `(-φ^2 / 2, φ^3 / 2)` (never hitting
 any endpoint or cut point) and `b5 p` is uniquely characterized by the five open intervals
@@ -1349,7 +1349,7 @@ theorem occ_b5_of_between {u : List (Fin 5)} {p₁ p₂ q : ℕ}
         exact ⟨by linarith [hx2.1, hbet.1], by linarith [hx1.2, hbet.2]⟩
     exact inLetterInterval_unique (b5_prefix_in_letter_interval (q + k)) hxq
 
-/-- **General Interval-Coding Convexity Sign Law (`R18-2-1` general form)**:
+/-- **General Interval-Coding Convexity Sign Law (general form behind companion Theorem 1(B))**:
 For ANY non-empty words `u, v` where `u ++ u` is NOT a factor of `b5` and `u ++ v ++ u` IS a
 factor of `b5`, `lambda' u` and `lambda' v` are non-zero with strictly opposite signs, and
 `|lambda' (u ++ v)| < |lambda' u|`. -/

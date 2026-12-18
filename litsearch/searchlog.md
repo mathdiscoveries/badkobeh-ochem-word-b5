@@ -50,3 +50,28 @@ Coven and Hedlund, Math. Systems Theory 7 (1973); Santini-Bouchard, Theoret. Com
 Ferenczi, Holton and Zamboni, J. Anal. Math. 89 (2003); Ferenczi and Zamboni, Bull. London Math. Soc. 40
 (2008); Berthe, LMS Lecture Note Series 279 (2000) (lending-only copy); Berthe, Acta Univ. Upsaliensis 86
 (2009).
+
+## Zenodo follow-up search (2026-12-10 UTC, required-term queries)
+
+Run 2026-12-10 (UTC). Earlier automated Zenodo queries sent bare free text,
+which Zenodo parses with implicit OR rather than as required terms, so
+they did not check Zenodo. This section re-runs only the Zenodo search,
+directly against the open Zenodo REST API
+(`https://zenodo.org/api/records?q=Q&size=10`; `size=25` with a page
+number where a row says so), using Lucene required terms (`+term`) and
+quoted phrases, with robots.txt compliance and rate limiting. The top
+records of each query were read (title and description) unless a note
+below says more was read.
+
+| time_utc | engine | query | total | top records read (Zenodo id) |
+|---|---|---|---|---|
+| 2026-12-10T04:26:42Z | zenodo | `+Badkobeh +Ochem` | 1 | 24490747 |
+| 2026-12-10T04:26:47Z | zenodo | `+Badkobeh` | 4 | 1492391, 4716148, 24681181, 24490747 |
+| 2026-12-10T04:26:57Z | zenodo | `+"critical exponent" +"interval exchange"` | 2 | 24681181, 24490747 |
+| 2026-12-10T04:27:10Z | zenodo | `+"critical exponent" +"complexity 4n+1"` | 2 | 24681181, 24490747 |
+
+Our own deposits are excluded from classification: doi:10.5281/zenodo.24490747 (concept 24490746) and doi:10.5281/zenodo.24681181 (concept 24673278), both ours, were the only critical-exponent records returned (q01, q03, q04).
+
+Relevant records read: q02 (`+Badkobeh`) also returned 1492391 (Crawford, Badkobeh and Lewis, 2018: music page-image search with minimal absent words) and 4716148 (DigiSpec case reports, 2022). Neither is about the word b5 or critical exponents. Irrelevant.
+
+Result: CLEAN. No Zenodo record other than our own deposits states the critical exponent of the Badkobeh-Ochem word b5.

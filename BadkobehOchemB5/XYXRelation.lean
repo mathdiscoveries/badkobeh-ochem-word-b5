@@ -9,7 +9,7 @@ public import BadkobehOchemB5.CriticalExponent
 import Mathlib.Tactic
 
 /-!
-# Theorem `R18-2-1` Part (2): Opposite-Sign Law, Bipartite XYX Graph, and Odd-Cycle Avoidance
+# Companion Theorem 1(B): Opposite-Sign Law, Bipartite XYX Graph, and Odd-Cycle Avoidance
 
 Combining the 5-interval coding convexity theorem `b5_uvu_opposite_signs_of_not_square` from
 `Defs.lean` with unconditional square-freeness `b5_squarefree` from `CriticalExponent.lean`
@@ -29,7 +29,7 @@ Combining the 5-interval coding convexity theorem `b5_uvu_opposite_signs_of_not_
 
 namespace BadkobehOchemB5
 
-/-- **Theorem `R18-2-1` Part (2) (`b5_uvu_opposite_signs`)**:
+/-- **Companion Theorem 1(B) (`b5_uvu_opposite_signs`)**:
 Whenever `u ++ v ++ u` (`u ≠ []`, `v ≠ []`) is a factor of `b_5`:
 1. `lambda' u ≠ 0` and `lambda' v ≠ 0`;
 2. `lambda' u` and `lambda' v` have strictly opposite signs (`lambda' u * lambda' v < 0`);

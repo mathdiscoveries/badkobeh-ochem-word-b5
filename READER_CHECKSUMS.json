@@ -1,0 +1,46 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, the dossier-era `dossier_code_sha256` equals the shipped `per_file_code_signatures[path].code_sha256`.",
+  "files": [
+    {
+      "path": ".zenodo.json",
+      "source_sha256": "06d9cd53dcb22a6740d1c880e89d861619c7877346afb6db434a46f0c65e0f39",
+      "source_lines": 119,
+      "reader_sha256": "a48b236e4a56e8da55d69ab8c4b364244b4f0fa0a47d57f647d298660eec971e",
+      "reader_lines": 229,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "BadkobehOchemB5/fidelity.json",
+      "source_sha256": "91fd2fbb8ad17d9582e3eb26bbc814f89eb7485913680951697b72b996277564",
+      "source_lines": 484,
+      "reader_sha256": "2ee1a6d103208a5aa57aa7bf2c5c1271766bcd8b64bdb6e20fd5cacccf1249af",
+      "reader_lines": 433,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "BadkobehOchemB5/receipt.json",
+      "source_sha256": "2607e9da369c17692ecc24ee3bbd1a224e55c5582c167c26a2a9f65a1ed68e15",
+      "source_lines": 5382,
+      "reader_sha256": "205459caad55d229b440686a9ead485111e165e334c7f402928fa2e793212c1f",
+      "reader_lines": 5362,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "0ac2ad96279b6fd4b8773a67388e13dd1621e1f55dc6fe3f15a3d4ead3ebc9c7",
+      "source_lines": 95,
+      "reader_sha256": "a93e7dc16679ccf02fe111c5105c875b9985c1217fd810d784337acb7f4cfd9a",
+      "reader_lines": 97,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "e167f6eea494fd26cc58a0c77a2ea1189a5cd0e0595603b5b740be51ea5c8688",
+      "source_lines": 969,
+      "reader_sha256": "0943c2d42678701fc17cfaf04fd2236c34c86d746adcd518298f223eb363bf4d",
+      "reader_lines": 955,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}

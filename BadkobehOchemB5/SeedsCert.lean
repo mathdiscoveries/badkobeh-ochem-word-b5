@@ -8,7 +8,7 @@ public import BadkobehOchemB5.Defs
 import Mathlib.Tactic
 
 /-!
-# Fast Pure-Kernel Certificates for `R18-2-ce-1` (`SeedsCert`)
+# Fast Pure-Kernel Certificates for Companion Theorem 4 (`SeedsCert`)
 
 Uses constructor-tag alphabet `Sym5` (isomorphic to `Fin 5` via `Sym5.toFin` / `Sym5.ofFin`),
 two-stage pre-evaluated `g5Val` / `g10Val` (`= iterSym5 10 [x]`), and tail-recursive scanners

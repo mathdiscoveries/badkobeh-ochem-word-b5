@@ -6,7 +6,7 @@
     }
   ],
   "title": "Badkobeh and Ochem's Word b5: Interval-Exchange Coding, Factor Complexity 4n + 1, Projections, and Critical Exponent",
-  "description": "Companion paper, verification archive, and prior-work search logs: Main results: 4 of 4 headline questions and observations (Q1, Q2, O1, O2) and 10 of 10 theorem parts in pure-kernel Lean 4 (100%, all compared in Palomar; 0 certificate-only, 0 written-only). Unconditional Lean 4 + Mathlib formalization (523 audited declarations in BadkobehOchemB5, 23 compared theorems in Challenge.lean/Solution.lean, zero sorry, zero native_decide, standard axioms only) resolving all four questions and observations (Q1, Q2, O1, O2) from Badkobeh and Ochem (Theoret. Comput. Sci. 588, 2015) and all ten theorem parts (Theorems 1-5) of the companion paper for the 5-letter morphic fixed point b5 = f5^omega(0) (0 -> 01, 1 -> 23, 2 -> 4, 3 -> 21, 4 -> 0). The compared theorems identify b5 as the exact 5-interval coding of a golden-ratio 3-interval exchange T on (-phi^2/2, phi^3/2) via the -1/phi left eigenvector with orbit equation x_{p+1} = T(x_p), establish the opposite-sign law, bipartite XYX relation graph, and odd-cycle XYX avoidance, prove (Q1) exact factor complexity 4n + 1, prove g_fib = sigma_01 o pi_3, ternary 3-IET complexity 2n + 1, and (O1) exact language equality of g_fib(b5) with the Fibonacci word (complexity n + 1), prove (O2) the 2-state transducer equivalence T_0(f) = r, exact pointwise identity g_rf(b5) = 0 * complement(r), factor-set equality with the Rote-Fibonacci word, complement invariance, and complexity 2n for n >= 1, prove (Q2) the exact unattained critical exponent (5 + sqrt(5))/4, square-freeness, sharp second-order bound |w|/p < (5 + sqrt(5))/4 - (7 - sqrt(5))/(8p) with exact unattained deficit infimum (7 - sqrt(5))/4, Fibonacci closed form E_j = -F_{12+6j} + F_{11+6j}*phi = phi^-(11+6j) > 0, asymptotic critical exponent E*(b5) = (5 + sqrt(5))/4, and irrationality of E(b5), and prove geometric involution symmetry S(x) = phi/2 - x, reversal-swap (3 <-> 4) invariance, F5 avoidance, unbounded balance defect, the 5th-order all-seed length recurrence, and the single-seed OEIS A005252(k + 3) identity. AI-assisted proof and Lean 4 formalization. No human mathematician has yet refereed the proof. Companion page and verification archive: https://mathdiscoveries.org/results/badkobeh-ochem-word-b5",
+  "description": "Companion paper, verification archive, and prior-work search logs: https://mathdiscoveries.org/results/badkobeh-ochem-word-b5. Main results: 4 of 4 headline questions and observations (Q1, Q2, O1, O2) and 10 of 10 theorem parts in pure-kernel Lean 4 (100%, all staged in comparator.json; 0 certificate-only, 0 written-only). Unconditional Lean 4 + Mathlib formalization (523 public theorems and lemmas explicitly listed in BadkobehOchemB5/Verify.lean, 23 compared theorems stated in Challenge.lean with intentional Palomar Comparator sorry placeholders and proved in Solution.lean, prepared for Palomar Comparator verification on submission; zero sorry in Solution.lean and the audited library modules, zero native_decide, standard axioms only) resolving all four questions and observations (Q1, Q2, O1, O2) from Badkobeh and Ochem (Theoret. Comput. Sci. 588, 2015) and all ten theorem parts (Theorems 1-5) of the companion paper for the 5-letter morphic fixed point b5 = f5^omega(0) (0 -> 01, 1 -> 23, 2 -> 4, 3 -> 21, 4 -> 0). The compared theorems identify b5 as the exact 5-interval coding of a golden-ratio 3-interval exchange T on (-phi^2/2, phi^3/2) via the -1/phi left eigenvector with orbit equation x_{p+1} = T(x_p), establish the opposite-sign law, bipartite XYX relation graph, and odd-cycle XYX avoidance, prove (Q1) exact factor complexity 4n + 1, prove g_fib = sigma_01 o pi_3, ternary 3-IET complexity 2n + 1, and (O1) exact language equality of g_fib(b5) with the Fibonacci word (complexity n + 1), prove (O2) the 2-state transducer equivalence T_0(f) = r, exact pointwise identity g_rf(b5) = 0 * complement(r), factor-set equality with the Rote-Fibonacci word, complement invariance, and complexity 2n for n >= 1, prove (Q2) the exact unattained critical exponent (5 + sqrt(5))/4, square-freeness, sharp second-order bound |w|/p < (5 + sqrt(5))/4 - (7 - sqrt(5))/(8p) with exact unattained deficit infimum (7 - sqrt(5))/4, Fibonacci closed form E_j = -F_{12+6j} + F_{11+6j}*phi = phi^-(11+6j) > 0, asymptotic critical exponent E*(b5) = (5 + sqrt(5))/4, and irrationality of E(b5), and prove geometric involution symmetry S(x) = phi/2 - x, reversal-swap (3 <-> 4) invariance, F5 avoidance, unbounded balance defect, the 5th-order all-seed length recurrence, and the single-seed OEIS A005252(k + 3) identity. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -105,22 +105,7 @@
       "resource_type": "publication-article"
     },
     {
-      "identifier": "https://doi.org/10.1016/1385-7258(73)90017-6",
-      "relation": "references",
-      "resource_type": "publication-article"
-    },
-    {
       "identifier": "https://doi.org/10.1016/S0304-3975(96)00023-0",
-      "relation": "references",
-      "resource_type": "publication-article"
-    },
-    {
-      "identifier": "https://doi.org/10.1112/blms/bdn051",
-      "relation": "references",
-      "resource_type": "publication-article"
-    },
-    {
-      "identifier": "https://doi.org/10.1007/BF01762232",
       "relation": "references",
       "resource_type": "publication-article"
     },
@@ -128,7 +113,117 @@
       "identifier": "https://doi.org/10.1017/CBO9781107326019.003",
       "relation": "references",
       "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.7146/dpb.v2i15.6434",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.70675/272f012azad42z47eaz8164z402994ee38cc",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1090/S0025-5718-2010-02407-X",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1051/ita/2022010",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.37236/14527",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/0097-3165(72)90011-8",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.tcs.2022.10.014",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.23638/DMTCS-22-1-20",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1090/mcom/3816",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.5802/aif.1839",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.37236/1196",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.tcs.2012.05.007",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.tcs.2007.01.020",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.ejc.2017.01.003",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1051/ita/1992260301991",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.2307/2371264",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.37236/6536",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.37236/9593",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/0304-3975(89)90071-6",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.tcs.2018.10.017",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.70675/34d6b04az89d0z4c8fz9bbazc0e8448c0213",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1142/S0129054112400655",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
-  "notes": "Unrefereed AI-assisted Lean 4 formalization. No human mathematician has yet refereed the proof."
+  "notes": "Unrefereed. Generated and checked by AI systems."
 }

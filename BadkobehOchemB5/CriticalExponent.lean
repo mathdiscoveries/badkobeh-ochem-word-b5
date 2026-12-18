@@ -10,7 +10,7 @@ public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 import Mathlib.Tactic
 
 /-!
-# Exact Critical Exponent `E(b_5) = (5 + √5) / 4` (Not Attained, `R18-2-ce-1`)
+# Exact Critical Exponent `E(b_5) = (5 + √5) / 4` (Not Attained, Companion Theorem 4)
 
 Resolves Badkobeh & Ochem's (*Theoret. Comput. Sci.* 588, 2015, Section 5) open problem on the
 exact critical exponent of `b_5 = f_5^ω(0)` **100% unconditionally**:
@@ -2640,7 +2640,7 @@ theorem b5_sup_exponent_ge_crit (ε : ℝ) (hε : 0 < ε) :
     nlinarith
   linarith
 
-/-- **Main Theorem `R18-2-ce-1` (`b5_critical_exponent_eq`)**:
+/-- **Companion Theorem 4 (`b5_critical_exponent_eq`)**:
 The exact critical exponent of `b_5` is `(5 + Real.sqrt 5) / 4`. -/
 theorem b5_critical_exponent_eq :
     critExp b5 = (5 + Real.sqrt 5) / 4 := by
