@@ -204,11 +204,17 @@ sources:
     relationship: independently-proves
     note: >-
       Remarque 3 states that the natural coding of an interval exchange on s
-      intervals, irrational in Keane's sense, has complexity (s - 1)n + 1.
-      The compared theorem pi3B5_factor_complexity gives the case s = 3 for
-      the ternary coding pi_3(b5): complexity 2n + 1 for every n. The
-      identification of this projection of b5 and the check of its cut
-      orbits are the companion paper's. Read depth: full text read (Numdam
+      intervals, irrational in Keane's sense (i.d.o.c. / no connections), has
+      complexity (s - 1)n + 1. The compared theorem pi3B5_factor_complexity
+      gives the s = 3 case (2n + 1) for the ternary 3-IET coding pi_3(b5).
+      Viewing b5 as a 5-interval labeled partition of the same 3-interval exchange
+      by adding two marked cuts between adjacent intervals that share the same
+      translation (four defining cuts in total, proved to have no forward
+      connections in ietT_no_connections and pairwise disjoint backward orbits
+      in ietTInv_iter_injective), the same s = 5 cut-counting formula governs
+      the 4n + 1 complexity of b5_factor_complexity (Q1). The identification of
+      both codings of b5 and the proof of the no-connection condition for all
+      four cuts are the companion paper's. Read depth: full text read (Numdam
       open-access PDF), as recorded in the companion's references-checked.md
       row arnoux1991.
     author_endorsement: not-contacted
