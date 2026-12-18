@@ -899,10 +899,9 @@ review:
     theorems with hypotheses against their informal mathematical statements,
     checking quantifiers, hypotheses, real-number and natural-number arithmetic,
     junk values of sSup and Set.ncard, morphism and word conventions, and edge
-    cases; it grades all 23 claims exact with no blocking issues (no execution
-    transcript or pinned separation evidence establishing blindness,
-    cross-family separation, or independence is shipped in this repository). No
-    human mathematician has yet refereed the proof.
+    cases; it grades all 23 claims exact with no blocking issues (sanitized
+    reader copies omit model, harness, and session provenance). No human
+    mathematician has yet refereed the proof.
 
 alignment:
   namespace: "BadkobehOchemB5Challenge"
