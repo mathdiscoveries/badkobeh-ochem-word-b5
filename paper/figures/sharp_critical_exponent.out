@@ -1,0 +1,12 @@
+FIGURE: sharp_critical_exponent.png
+DPI: 300
+CENSUS_RECORDS_COUNT: 19
+CENSUS_MAX_RECORD: p=14328 m=11591 w=25919 exp=1.808975
+FIBONACCI_EXTREMAL_BRANCH:
+j=0 k= 6 p=       44 m=       35 E_j=(-144,89) excess=2.512499e-03
+j=1 k=12 p=      798 m=      645 E_j=(-2584,1597) excess=1.400168e-04
+j=2 k=18 p=    14328 m=    11591 E_j=(-46368,28657) excess=7.802868e-06
+j=3 k=24 p=   257114 m=   208009 E_j=(-832040,514229) excess=4.348389e-07
+j=4 k=30 p=  4613732 m=  3732587 E_j=(-14930352,9227465) excess=2.423274e-08
+j=5 k=36 p= 82790070 m= 66978573 E_j=(-267914296,165580141) excess=1.350445e-09
+STATUS: PASS

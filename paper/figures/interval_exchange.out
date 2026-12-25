@@ -1,0 +1,22 @@
+FIGURE: interval_exchange.png
+DPI: 300
+PREFIX_17: 01234210423010421
+SYMMETRY_CENTER: phi/4 = 0.404508
+p= 0 ch=0 zphi=( 0, 0) x=+0.000000
+p= 1 ch=1 zphi=( 1, 0) x=+1.000000
+p= 2 ch=2 zphi=( 1,-1) x=-0.618034
+p= 3 ch=3 zphi=( 2, 0) x=+2.000000
+p= 4 ch=4 zphi=( 2,-1) x=+0.381966
+p= 5 ch=2 zphi=( 2,-2) x=-1.236068
+p= 6 ch=1 zphi=( 3,-1) x=+1.381966
+p= 7 ch=0 zphi=( 3,-2) x=-0.236068
+p= 8 ch=4 zphi=( 4,-2) x=+0.763932
+p= 9 ch=2 zphi=( 4,-3) x=-0.854102
+p=10 ch=3 zphi=( 5,-2) x=+1.763932
+p=11 ch=0 zphi=( 5,-3) x=+0.145898
+p=12 ch=1 zphi=( 6,-3) x=+1.145898
+p=13 ch=0 zphi=( 6,-4) x=-0.472136
+p=14 ch=4 zphi=( 7,-4) x=+0.527864
+p=15 ch=2 zphi=( 7,-5) x=-1.090170
+p=16 ch=1 zphi=( 8,-4) x=+1.527864
+STATUS: PASS
