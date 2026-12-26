@@ -5,9 +5,6 @@ These are the programs of the paper, with the files they read and write. The Lea
 | Program | What it does | Named in | Time |
 | --- | --- | --- | --- |
 | `paper/compute.py` | Hermetic zero-float exact verifier and value emitter for badkobeh-ochem-word-b5. | Sections 4, 6, 7 | 3 s |
-| `paper/figures/make_complexity_and_rote.py` | Generate Figure 2: Four-Tier Complexity Hierarchy and Pullback Cuts. | not named in the text | 19 s |
-| `paper/figures/make_hero.py` | Generate 1:1 print-scale 300-DPI Page-1 Hero Graphic for Badkobeh--Ochem b_5 draft3. | not named in the text | 3 s |
-| `paper/figures/make_interval_exchange.py` | Generate Figure 2: 5-Interval Coding, 3-IET T, Involution S, and Orbit. | not named in the text | 5 s |
 | `paper/figures/make_sharp_critical_exponent.py` | Generate Figure 3: Sharp 2nd-Order Critical Exponent & Fibonacci Decay. | not named in the text | 62 s |
 
 ## What rests on a program
