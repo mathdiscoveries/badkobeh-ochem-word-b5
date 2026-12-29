@@ -8,7 +8,14 @@ public import BadkobehOchemB5.Defs
 public import BadkobehOchemB5.SeedsCert
 public import BadkobehOchemB5.CriticalExponent
 public import Mathlib.NumberTheory.Real.Irrational
-import Mathlib.Tactic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Push
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Set
 
 /-!
 # Sharp Second-Order Critical Exponent, Exact Deficit Infimum, Asymptotic Critical Exponent, and Irrationality
@@ -965,7 +972,7 @@ theorem b5_sharp_second_order_optimal (ε : ℝ) (hε : 0 < ε) (P₀ : ℕ) :
     linarith
   exact ⟨w, p_k, hw_ne, hw_fac, hr_k.2.1, hpk_ge_P0, hw_per, hdef_lt, hexp_gt⟩
 
-/-- Set of all repetition deficits `φ * p - 2 * (|w| - p)` over factors `w` of `b_5` and periods `p ≥ 1`. -/
+/-- Set of deficits `φ * p - 2 * (|w| - p)` over factors `w` of `W` and periods `p ≥ 1`. -/
 def DeficitSet (W : ℕ → Fin 5) : Set ℝ :=
   { d : ℝ | ∃ w : List (Fin 5), ∃ p : ℕ,
       IsFactorInf w W ∧ 1 ≤ p ∧ IsPeriod w p ∧

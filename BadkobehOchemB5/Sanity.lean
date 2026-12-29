@@ -7,21 +7,25 @@ module
 
 public import Challenge
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
 
 /-!
 # Sanity Checks for the `BadkobehOchemB5` Challenge
 
-Literal-mode tests against `Challenge.lean`: affirmative and negative tests for every
-definition, and a non-vacuity witness (hypotheses satisfiable) for every compared
-theorem that takes binders.
+Literal-mode tests against `Challenge.lean` include affirmative and negative tests for every
+definition, eight binder-inhabitation checks, and a hypothesis-satisfiability witness
+using `C3` for the odd-cycle hypothesis of `b5_avoids_odd_cycle_xyx`.
 -/
 
 @[expose] public section
 
 namespace BadkobehOchemB5Challenge
 
-/-! ## Non-vacuity witnesses -/
+/-! ## Binder-inhabitation checks and the odd-cycle hypothesis-satisfiability witness -/
 
 theorem b5_codes_interval_translation_nonvacuous : ∃ _p : ℕ, True := ⟨0, trivial⟩
 theorem b5_factor_complexity_nonvacuous : ∃ _n : ℕ, True := ⟨0, trivial⟩

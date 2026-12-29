@@ -8,7 +8,17 @@ public import BadkobehOchemB5.Defs
 public import Mathlib.Data.Finset.Sort
 public import Mathlib.Data.Set.Card
 public import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Tactic
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Finset.Prod
+public import Mathlib.Data.Fintype.Pigeonhole
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Set
+public import Mathlib.Tactic.SplitIfs
 
 /-!
 # Corollaries A & B: Factor Complexity `p_{b_5}(n) = 4n + 1` and Fibonacci Sturmian Projection
@@ -46,7 +56,7 @@ namespace BadkobehOchemB5
 def FactorsOfLen {α : Type*} (W : ℕ → α) (n : ℕ) : Set (List α) :=
   { w : List α | w.length = n ∧ IsFactorInf w W }
 
-/-- Factor complexity `p_W(n)` of an infinite word `W : ℕ → α`. -/
+/-- `Set.ncard` of the length-`n` factor set, giving the factor count when finite and 0 otherwise. -/
 noncomputable def factorComplexity {α : Type*} (W : ℕ → α) (n : ℕ) : ℕ :=
   (FactorsOfLen W n).ncard
 
@@ -255,8 +265,8 @@ Given an interval `(J_lo, J_hi)` cut at `S` (`S.card = M`) where `x ∈ S ↔ �
 and where `step` is a translation into the interval with constant readout `letOf` on each piece
 between cuts in `C` (`h_trans`), and any two points separated by a cut read different letters, so
 distinct components of the complement of `C` carry distinct letters (`h_sep`),
-the `M + 1` interval-midpoint itineraries `itin(mid_m)` are **pairwise distinct** AND equal the
-exact set `FactorsOfLen W n` of ANY infinite word `W` coded by a dense `step`-orbit in `(J_lo, J_hi)`. -/
+the `M + 1` midpoint itineraries are pairwise distinct and their range is `FactorsOfLen W n`
+for any `W` coded by a dense `step`-orbit in `(J_lo, J_hi)` that avoids `C` at every step. -/
 theorem factorsOfLen_eq_range_of_iet {α : Type*} {J_lo J_hi : ℝ}
     (step : ℝ → ℝ) (letOf : ℝ → α) (C S : Finset ℝ) {n M : ℕ}
     (hJ : J_lo < J_hi)
@@ -965,7 +975,7 @@ theorem toUnit_rotR_iter (k : ℕ) {x : ℝ} (hx1 : -φ ^ 3 / 2 ≤ x) (hx2 : x 
     congr 1
     push_cast; ring
 
-/-- Non-rationality of positive integer multiples of `1 / φ = φ - 1`. -/
+/-- Every positive integer multiple of `1 / φ = φ - 1` has nonzero fractional part. -/
 theorem fract_nat_mul_inv_phi_ne_zero {d : ℕ} (hd : 1 ≤ d) :
     Int.fract ((d : ℝ) * (1 / φ)) ≠ 0 := by
   intro h0

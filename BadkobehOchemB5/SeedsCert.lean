@@ -5,14 +5,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import BadkobehOchemB5.Defs
-import Mathlib.Tactic
+public import Mathlib.Tactic.FinCases
 
 /-!
 # Fast Pure-Kernel Certificates for Companion Theorem 4 (`SeedsCert`)
 
 Uses constructor-tag alphabet `Sym5` (isomorphic to `Fin 5` via `Sym5.toFin` / `Sym5.ofFin`),
-two-stage pre-evaluated `g5Val` / `g10Val` (`= iterSym5 10 [x]`), and tail-recursive scanners
-`allTR` / `scanDrops256` / `hasLenAtLeast` so every finite certificate checks in the Lean 4 kernel
+pre-evaluated blocks `g5Val` and `g10Val`, tail-recursive `allTR` and `hasLenAtLeast`, and the binary
+range scan `scanDrops256` so every finite certificate checks in the Lean 4 kernel
 via `rfl` / `decide` well within default `maxHeartbeats` and `maxRecDepth` (zero `native_decide`).
 -/
 

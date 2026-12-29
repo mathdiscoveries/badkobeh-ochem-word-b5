@@ -122,7 +122,7 @@
     {
       "identifier": "https://doi.org/10.70675/272f012azad42z47eaz8164z402994ee38cc",
       "relation": "references",
-      "resource_type": "publication-article"
+      "resource_type": "publication-thesis"
     },
     {
       "identifier": "https://doi.org/10.1090/S0025-5718-2010-02407-X",
@@ -151,6 +151,11 @@
     },
     {
       "identifier": "https://doi.org/10.23638/DMTCS-22-1-20",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1080/00150517.1964.12431470",
       "relation": "references",
       "resource_type": "publication-article"
     },
@@ -217,7 +222,7 @@
     {
       "identifier": "https://doi.org/10.70675/34d6b04az89d0z4c8fz9bbazc0e8448c0213",
       "relation": "references",
-      "resource_type": "publication-article"
+      "resource_type": "publication-thesis"
     },
     {
       "identifier": "https://doi.org/10.1142/S0129054112400655",

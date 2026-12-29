@@ -1,433 +1,467 @@
 {
   "schema_version": 2,
-  "target": "BadkobehOchemB5",
-  "sources_sha256": "ab2884fa3a531f90c9ef9433e5bf069bae6219cbde7b20755d93f95190caa8d2",
-  "external_hypotheses": [],
-  "open_problems": [],
+  "discipline": "pure-math",
+  "sources_sha256": "f47b157484834b2a706b0441c450bab876b2c33d426bc99ab3ad9e0828941706",
+  "scope": {
+    "axiom_reports": 523,
+    "specification_definitions": 77,
+    "compared_theorems": 23,
+    "supporting": 19,
+    "note": "BadkobehOchemB5/Verify.lean runs #print axioms on 523 declarations; the 23 statements compared in Challenge.lean have names of their own, and no query names one. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit. The query list comes from #print axioms in BadkobehOchemB5/Verify.lean. specification_definitions and compared_theorems follow the kernel comparator. supporting counts the supporting claims in the ledger."
+  },
   "claims": [
     {
+      "id": "q1_factor_complexity",
       "claim_id": "q1_factor_complexity",
       "is_main": true,
-      "lean_theorem": "BadkobehOchemB5Challenge.b5_factor_complexity",
       "informal_statement": "For every n, b₅ has exactly 4n + 1 distinct factors of length n: `factorComplexity b5 n = 4n + 1`.",
+      "lean_theorem": "BadkobehOchemB5Challenge.b5_factor_complexity",
       "lean_statement_sha256": "5aacee3b5fcb3467fcd391efa3b7e671923f42dea8019d0bff006c82f5a95af5",
-      "nonvacuous_witness": "BadkobehOchemB5Challenge.b5_factor_complexity_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "IsFactorInf allows every natural start, and FactorsOfLen collects distinct lists. The solution transports b5_factor_complexity along b5_eq. The cut count gives 4n + 1 for arbitrary n, including the singleton empty factor at zero."
     },
     {
+      "id": "o1_sturmian_projection",
       "claim_id": "o1_sturmian_projection",
       "is_main": true,
-      "lean_theorem": "BadkobehOchemB5Challenge.b5_sturmian_projection",
       "informal_statement": "For every n, the binary word g_fib(b₅) has exactly the same set of length-n factors as the Fibonacci word f, and it has exactly n + 1 distinct factors of length n.",
+      "lean_theorem": "BadkobehOchemB5Challenge.b5_sturmian_projection",
       "lean_statement_sha256": "19b5781aade2c9b043b6af1cfa8ac6ccd8dd444394a52689b754c5786736c773",
-      "nonvacuous_witness": "BadkobehOchemB5Challenge.b5_sturmian_projection_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The conjunction equates the full factor sets of gFibB5 and fibWord at every n and gives n + 1 for gFibB5. The proof uses the two corresponding parts of the library's b5_sturmian_projection. Occurrence positions need not agree."
     },
     {
+      "id": "o2_rote_fibonacci_projection",
       "claim_id": "o2_rote_fibonacci_projection",
       "is_main": true,
-      "lean_theorem": "BadkobehOchemB5Challenge.b5_rote_fibonacci_projection",
       "informal_statement": "For every n, the binary word g_rf(b₅) has exactly the same set of length-n factors as the Rote–Fibonacci word r, and, when n ≥ 1, it has exactly 2n distinct factors of length n.",
+      "lean_theorem": "BadkobehOchemB5Challenge.b5_rote_fibonacci_projection",
       "lean_statement_sha256": "fec1bb23a6a81780cfb74c0c13239f29800becfc250a5ed59b2f1e93cc241128",
-      "nonvacuous_witness": "BadkobehOchemB5Challenge.b5_rote_fibonacci_projection_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The equivalence of length-n languages includes zero. Only the count for gRfB5 has the premise 1 ≤ n. The solution combines b5_rote_fibonacci_projection with gRfB5_factor_complexity. The bound gRfStart_two_mul_ge justifies reading the erasing image at every index."
     },
     {
+      "id": "q2_critical_exponent",
       "claim_id": "q2_critical_exponent",
       "is_main": true,
-      "lean_theorem": "BadkobehOchemB5Challenge.b5_critical_exponent",
       "informal_statement": "The critical exponent E(b₅) equals (5 + √5)/4, and it is not attained: there is no factor w of b₅ with a period p ≥ 1 such that |w|/p = (5 + √5)/4.",
+      "lean_theorem": "BadkobehOchemB5Challenge.b5_critical_exponent",
       "lean_statement_sha256": "94cd886948eef17ba39ac7d74156b3e8531fe98344da4b5649804bc4e52b515a",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The solution combines b5_critical_exponent_eq and b5_critical_exponent_not_attained. ExponentSet includes every positive period of every factor, even when the comparison range is empty. The same domain appears in the negated existence assertion, with the real ratio and the same constant."
     },
     {
+      "id": "codes_interval_translation",
       "claim_id": "codes_interval_translation",
       "is_main": false,
-      "lean_theorem": "BadkobehOchemB5Challenge.b5_codes_interval_translation",
       "informal_statement": "For every p, the orbit point x_p = λ'(b₅[0..p)) lies strictly between −φ²/2 and φ³/2, and the letter b₅(p) is determined by the open interval containing x_p: b₅(p) = 2 if and only if −φ²/2 < x_p < −1/2; b₅(p) = 0 if and only if −1/2 < x_p < (φ − 1)/2; b₅(p) = 4 if and only if (φ − 1)/2 < x_p < φ/2; b₅(p) = 1 if and only if φ/2 < x_p < φ; and b₅(p) = 3 if and only if φ < x_p < φ³/2.",
+      "lean_theorem": "BadkobehOchemB5Challenge.b5_codes_interval_translation",
       "lean_statement_sha256": "462ffcb3ee16755eb65a71e516daac746ddbc9c684dcbfbdd2f83ab7ef01cb3e",
-      "nonvacuous_witness": "BadkobehOchemB5Challenge.b5_codes_interval_translation_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The prefix sum uses exactly the letters before p. The statement bounds it strictly in J and gives both implications for each open piece, in spatial order 2, 0, 4, 1, 3. All six endpoints agree with the ledger, including the two cuts inside the right translation branch."
     },
     {
+      "id": "sharp_second_order_and_deficit",
       "claim_id": "sharp_second_order_and_deficit",
       "is_main": false,
-      "lean_theorem": "BadkobehOchemB5Challenge.b5_sharp_second_order_and_deficit",
       "informal_statement": "The infimum (`sInf`) of the deficit set of b₅ is (7 − √5)/4. Every factor w of b₅ with a period p ≥ 1 satisfies |w|/p < (5 + √5)/4 − (7 − √5)/(8p). No factor w of b₅ with a period p ≥ 1 has deficit φ·p − 2(|w| − p) exactly equal to (7 − √5)/4.",
+      "lean_theorem": "BadkobehOchemB5Challenge.b5_sharp_second_order_and_deficit",
       "lean_statement_sha256": "0cfd47b7819ee6edb53f3c3fc4e5577a242784365b74c05fa428cce9946b99f0",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "b5_sharp_deficit_inf_eq gives the stated infimum. b5_exponent_lt_sharp_second_order gives the strict correction with denominator 8p, and b5_sharp_deficit_not_attained rules out equality for every admissible pair. Both deficit differences are real."
     },
     {
+      "id": "asymp_critExp_and_irrational",
       "claim_id": "asymp_critExp_and_irrational",
       "is_main": false,
-      "lean_theorem": "BadkobehOchemB5Challenge.b5_asymp_critExp_and_irrational",
       "informal_statement": "For every L, the supremum (`sSup`) of the exponents |w|/p over factors w of b₅ with a period p ≥ 1 and p ≥ L equals (5 + √5)/4; and the critical exponent E(b₅) is irrational.",
+      "lean_theorem": "BadkobehOchemB5Challenge.b5_asymp_critExp_and_irrational",
       "lean_statement_sha256": "f8a2e2f97f0e871bb6ad38ddd1d358fa02240d5128ce3599b9398cc2158528da",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "AsympExponentSet imposes p ≥ L together with p ≥ 1, for every natural L including zero. The second conjunct applies Irrational to the unrestricted critExp b5. The solution invokes b5_asymp_critExp_eq and b5_critExp_irrational respectively."
     },
     {
+      "id": "language_rev_swap34_invariant",
       "claim_id": "language_rev_swap34_invariant",
       "is_main": false,
-      "lean_theorem": "BadkobehOchemB5Challenge.b5_language_rev_swap34_invariant",
       "informal_statement": "For every finite word w over {0, ..., 4}, w is a factor of b₅ if and only if `revSwap34 w` (w reversed, with 3 and 4 exchanged) is a factor of b₅.",
+      "lean_theorem": "BadkobehOchemB5Challenge.b5_language_rev_swap34_invariant",
       "lean_statement_sha256": "1998724294e5754c773f289280932717231ed300726eff484f96338b9f91710c",
-      "nonvacuous_witness": "BadkobehOchemB5Challenge.b5_language_rev_swap34_invariant_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The biconditional ranges over all lists on Fin 5, including the empty list. revSwap34 reverses the list and exchanges just 3 and 4. The library proves the converse by revSwap34_involutive."
     },
     {
+      "id": "pi3_factor_complexity",
       "claim_id": "pi3_factor_complexity",
       "is_main": false,
-      "lean_theorem": "BadkobehOchemB5Challenge.pi3B5_factor_complexity",
       "informal_statement": "For every n, the ternary word π₃(b₅) has exactly 2n + 1 distinct factors of length n.",
+      "lean_theorem": "BadkobehOchemB5Challenge.pi3B5_factor_complexity",
       "lean_statement_sha256": "47d71d2daeedfb06a8ed61a947cf349d3b3bf31baddfb08a70018de6024ffcf5",
-      "nonvacuous_witness": "BadkobehOchemB5Challenge.pi3B5_factor_complexity_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "pi3B5_eq identifies the sequence with the pointwise image under (1,0,2,0,0). The two retained cuts give the 2n + 1 count in pi3B5_factor_complexity with no lower bound on n."
     },
     {
+      "id": "not_C_balanced",
       "claim_id": "not_C_balanced",
       "is_main": false,
-      "lean_theorem": "BadkobehOchemB5Challenge.b5_not_C_balanced",
       "informal_statement": "For every C there are a length n, two factors u and v of b₅ that both have length n, and a letter a such that the numbers of occurrences of a in u and in v differ by more than C (as integers, |count_a(u) − count_a(v)| > C).",
+      "lean_theorem": "BadkobehOchemB5Challenge.b5_not_C_balanced",
       "lean_statement_sha256": "ee263e44cc5506c75d051209a913ac74a526593fd1871aaf665dc36bf3421a65",
-      "nonvacuous_witness": "BadkobehOchemB5Challenge.b5_not_C_balanced_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "For each natural C the witnesses include a common n, both factors and a single letter counted in both. Lean casts each count to ℤ before subtraction and takes the absolute value. The comparison with C is strict."
     },
     {
+      "id": "iter_length_rec",
       "claim_id": "iter_length_rec",
       "is_main": false,
-      "lean_theorem": "BadkobehOchemB5Challenge.fB5_iter_length_rec",
       "informal_statement": "For every finite word w over {0, ..., 4} and every k, the lengths of the iterates of f₅ satisfy |f₅^{k+5}(w)| + |f₅^{k+2}(w)| = |f₅^{k+4}(w)| + |f₅^{k+3}(w)| + |f₅^{k+1}(w)| + |f₅^k(w)|.",
+      "lean_theorem": "BadkobehOchemB5Challenge.fB5_iter_length_rec",
       "lean_statement_sha256": "d265cecd5edcdc39c00e00801a040fc573e884dbce13541bfc20e9e1f485233d",
-      "nonvacuous_witness": "BadkobehOchemB5Challenge.fB5_iter_length_rec_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The input list and starting index are arbitrary. The iterate starts at the identity, and the two sides use precisely the offsets 5 and 2 versus 4, 3, 1 and 0. The proof via letter counts allows the empty word and k = 0."
     },
     {
+      "id": "orbit_iet_eq",
       "claim_id": "orbit_iet_eq",
       "is_main": false,
-      "lean_theorem": "BadkobehOchemB5Challenge.b5_orbit_iet_eq",
       "informal_statement": "For every real x with −φ²/2 < x < φ³/2, x ≠ −1/2 and x ≠ (φ − 1)/2, the image T(x) also satisfies −φ²/2 < T(x) < φ³/2. For every p, the orbit point x_p = λ'(b₅[0..p)) is different from −1/2 and from (φ − 1)/2, and x_{p+1} = T(x_p).",
+      "lean_theorem": "BadkobehOchemB5Challenge.b5_orbit_iet_eq",
       "lean_statement_sha256": "2f2f32ceedbbaa623414e0bb9d0b00887c0473fddb571d9138bfab11cb52ab84",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "ietTInv_ietT supplies the image bounds for all x in J off the two specified cuts. b5_orbit_iet_props supplies the exclusions and the prefix step at every p. The bridge ietT_eq identifies the left translation using φ² = 1 + φ."
     },
     {
+      "id": "uvu_opposite_signs_and_bipartite",
       "claim_id": "uvu_opposite_signs_and_bipartite",
       "is_main": false,
-      "lean_theorem": "BadkobehOchemB5Challenge.b5_uvu_opposite_signs_and_bipartite",
       "informal_statement": "For all nonempty words u and v over {0, ..., 4} such that u v u is a factor of b₅: λ'(u) ≠ 0, λ'(v) ≠ 0, λ'(u)·λ'(v) < 0, and |λ'(u v)| < |λ'(u)|. Moreover there is a 2-coloring col of the finite words over {0, ..., 4} such that col(u) is true exactly when λ'(u) > 0, and col(u) ≠ col(v) whenever `RelB5 u v` holds.",
+      "lean_theorem": "BadkobehOchemB5Challenge.b5_uvu_opposite_signs_and_bipartite",
       "lean_statement_sha256": "e4b39a86230db07473b5e66bfe128c46ec5b1b8abcfb42875669e2f61be34f9e",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The first part retains both nonemptiness hypotheses, both nonzero weights, the negative product and the strict bound on the weight of uv. The solution chooses b5SignCol on all lists, verifies its strict positivity test and uses b5SignCol_ne_of_rel for either orientation."
     },
     {
+      "id": "avoids_odd_cycle_xyx",
       "claim_id": "avoids_odd_cycle_xyx",
       "is_main": false,
-      "lean_theorem": "BadkobehOchemB5Challenge.b5_avoids_odd_cycle_xyx",
       "informal_statement": "For every vertex type V and every loopless digraph G on V whose underlying undirected graph has an odd closed walk (`HasOddCycle G`), b₅ avoids the XYX formula of G: there is no assignment of nonempty words h(v) to the vertices with h(u) h(v) h(u) a factor of b₅ for every arc u → v.",
+      "lean_theorem": "BadkobehOchemB5Challenge.b5_avoids_odd_cycle_xyx",
       "lean_statement_sha256": "3ebf159fc31675a6292d54d4d302afd36f719ffa4fdb89854431f845d27e4201",
-      "nonvacuous_witness": "BadkobehOchemB5Challenge.b5_avoids_odd_cycle_xyx_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "BadkobehOchemB5Challenge.b5_avoids_odd_cycle_xyx_nonvacuous",
+      "justification": "The graph has an arbitrary vertex type. HasOddCycle permits repeated vertices and either arc direction at each step. Avoidance negates one common assignment of nonempty lists with a factor for every arc. The triangle on Fin 3 witnesses the walk hypothesis with k = 1."
     },
     {
+      "id": "avoids_C3_TT_Kn",
       "claim_id": "avoids_C3_TT_Kn",
       "is_main": false,
-      "lean_theorem": "BadkobehOchemB5Challenge.b5_avoids_C3_TT_Kn",
       "informal_statement": "The word b₅ avoids the XYX formula of the cyclic tournament C₃, of the transitive tournament TT_n for every n ≥ 3, and of the complete loopless digraph K_n for every n ≥ 3.",
+      "lean_theorem": "BadkobehOchemB5Challenge.b5_avoids_C3_TT_Kn",
       "lean_statement_sha256": "0f6705337eb589772a27745e7af6463bcda6bb1b66fa4ef6a9d4fb3ce135bccc",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The proof applies b5_avoids_C3, b5_avoids_TT and b5_avoids_Kn to the cyclic successor, strict order and inequality relations respectively. Each variable-size family starts at 3, and Kn includes both directed arcs on every distinct pair."
     },
     {
+      "id": "gFib_factorization_and_fib_complexity",
       "claim_id": "gFib_factorization_and_fib_complexity",
       "is_main": false,
-      "lean_theorem": "BadkobehOchemB5Challenge.b5_gFib_factorization_and_fib_complexity",
       "informal_statement": "For every finite word w over {0, ..., 4}, g_fib(w) = σ₀₁(π₃(w)); for every position k, the letter of g_fib(b₅) at k equals the letter of σ₀₁(π₃(b₅)) at k; and for every n, the Fibonacci word f has exactly n + 1 distinct factors of length n.",
+      "lean_theorem": "BadkobehOchemB5Challenge.b5_gFib_factorization_and_fib_complexity",
       "lean_statement_sha256": "d6d1e0baa8b5bb9e7af7b24001d3aa7e1678920e88fcfc8ce83ecc91ac5e6885",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The first equality compares concatenated images on every finite input after mapping pi3. The second holds at every output index on b₅. The final count is for fibWord itself at all n, supplied by fibWord_factor_complexity."
     },
     {
+      "id": "rote_fibonacci_pointwise_and_transducer",
       "claim_id": "rote_fibonacci_pointwise_and_transducer",
       "is_main": false,
-      "lean_theorem": "BadkobehOchemB5Challenge.b5_rote_fibonacci_pointwise_and_transducer",
       "informal_statement": "For every k, the transducer output T₀(f) has letter r(k) at position k. The letter of g_rf(b₅) at position 0 is 0, and for every k the letter of g_rf(b₅) at position k + 1 is the complement of r(k). For every k, f(k) = 1 exactly when g_rf(b₅) has equal letters at positions k and k + 1. For every k, f(k + 1) = 1 exactly when r(k) = r(k + 1).",
+      "lean_theorem": "BadkobehOchemB5Challenge.b5_rote_fibonacci_pointwise_and_transducer",
       "lean_statement_sha256": "4aa31fa906efe0c9d275dd30bdbb200d38cb886e25a3b0233828f6c8577de300",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The transducer starts at false, emits the current state once or twice and flips. Lean proves pointwise agreement with r, initial bit false for gRfB5 and the complemented shift by one. Boolean equality gives f(k) for the image and f(k + 1) for r, exactly the two indicator identities."
     },
     {
+      "id": "rote_fibonacci_compl_invariant_and_complexity",
       "claim_id": "rote_fibonacci_compl_invariant_and_complexity",
       "is_main": false,
-      "lean_theorem": "BadkobehOchemB5Challenge.b5_rote_fibonacci_compl_invariant_and_complexity",
       "informal_statement": "For every binary word w, w is a factor of g_rf(b₅) if and only if its bitwise complement is; for every binary word w, w is a factor of r if and only if its bitwise complement is; for every n ≥ 1, r has exactly 2n distinct factors of length n; and g_rf(b₅) has exactly one factor of length 0.",
+      "lean_theorem": "BadkobehOchemB5Challenge.b5_rote_fibonacci_compl_invariant_and_complexity",
       "lean_statement_sha256": "a7a6bb177dc81dcbb17e1e57f037432cb741b0437afd9e355cf0be9d16651b7c",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Each factor equivalence uses List.map Bool.not on an arbitrary finite binary word. The two counts have different domains as stated. roteFib_factor_complexity gives 2n for n ≥ 1 and gRfB5_factor_complexity_zero gives one at length zero."
     },
     {
+      "id": "sharp_deficit_gt_and_squarefree",
       "claim_id": "sharp_deficit_gt_and_squarefree",
       "is_main": false,
-      "lean_theorem": "BadkobehOchemB5Challenge.b5_sharp_deficit_gt_and_squarefree",
       "informal_statement": "(7 − √5)/4 = 2 − φ/2. Every factor w of b₅ with a period p ≥ 1 satisfies φ·p − 2(|w| − p) > (7 − √5)/4. For every nonempty word u over {0, ..., 4}, the square u u is not a factor of b₅.",
+      "lean_theorem": "BadkobehOchemB5Challenge.b5_sharp_deficit_gt_and_squarefree",
       "lean_statement_sha256": "36b5214057a3db0082056a150a4269f9721d3adc9d097686666bd62ee8f39266",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The first conjunct identifies the two expressions for the constant. b5_sharp_deficit_gt proves the strict lower bound for every factor and positive period. b5_squarefree excludes the double of every nonempty list, with no further assumption on that list."
     },
     {
+      "id": "extremal_fib_closed_form_and_optimal",
       "claim_id": "extremal_fib_closed_form_and_optimal",
       "is_main": false,
-      "lean_theorem": "BadkobehOchemB5Challenge.b5_extremal_fib_closed_form_and_optimal",
       "informal_statement": "For every j there are a nonempty factor w of b₅ and a period p ≥ 1 of w with p ≥ φ^{6+6j} such that 2(φ·p − 2(|w| − p)) − (4 − φ) = −F_{12+6j} + F_{11+6j}·φ, and moreover −F_{12+6j} + F_{11+6j}·φ = 1/φ^{11+6j} > 0. For every real ε > 0 and every P₀ there are a nonempty factor w of b₅ and a period p ≥ 1 of w with p ≥ P₀ such that φ·p − 2(|w| − p) < (7 − √5)/4 + ε and (5 + √5)/4 − (7 − √5 + ε)/(8p) < |w|/p. For every L, the supremum (`sSup`) of the exponents |w|/p over factors w of b₅ with a period p ≥ 1 and |w| ≥ L equals (5 + √5)/4. Finally (5 + √5)/4 = 1 + φ/2.",
+      "lean_theorem": "BadkobehOchemB5Challenge.b5_extremal_fib_closed_form_and_optimal",
       "lean_statement_sha256": "9187ea9b79cc6779c193ccbaca95b453a6e7f526388f2bcd81e0d6506692e312",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "b5_extremal_fib_family supplies nonempty factors for all j, the period bound φ^(6+6j), the signed Fibonacci terms at 12+6j and 11+6j, and the positive reciprocal. b5_sharp_second_order_optimal gives one pair meeting both strict inequalities for each ε > 0 and P₀, with ε inside the numerator of the correction. b5_asymp_critExp_len_eq filters length for every L. The final equality follows by expanding φ."
     },
     {
+      "id": "invS_symmetry",
       "claim_id": "invS_symmetry",
       "is_main": false,
-      "lean_theorem": "BadkobehOchemB5Challenge.b5_invS_symmetry",
       "informal_statement": "For every letter a and every x ∈ P_a, the point S(T(x)) lies in P_{swap34(a)} and T(S(T(x))) = S(x). For every letter a and every real y, y ∈ P_{swap34(a)} if and only if y = S(T(x)) for some x ∈ P_a.",
+      "lean_theorem": "BadkobehOchemB5Challenge.b5_invS_symmetry",
       "lean_statement_sha256": "6a48dc3db30234944f33d754678d73ec8fa1c371100eeaf13f6eff3bd50b5295",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The first conjunct gives membership in the swapped open interval and T(S(T(x))) = S(x) for every point of the original piece. invS_ietT_image_eq supplies the equivalence for arbitrary real y, including existence of a preimage for every point of the swapped piece."
     },
     {
+      "id": "avoids_F5_and_invariant",
       "claim_id": "avoids_F5_and_invariant",
       "is_main": false,
-      "lean_theorem": "BadkobehOchemB5Challenge.b5_avoids_F5_and_invariant",
       "informal_statement": "For every word w in Badkobeh and Ochem's list F₅, `revSwap34 w` is also in F₅, and no word of F₅ is a factor of b₅.",
+      "lean_theorem": "BadkobehOchemB5Challenge.b5_avoids_F5_and_invariant",
       "lean_statement_sha256": "71206d6b6b64fa4ff20137c7f6a7ace3cca73f9087f4472585224baaa9dfec61",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The literal list agrees word for word with F₅. The two universal clauses give closure under reversal with the letter swap and exclusion of every listed word as a contiguous factor of b₅."
     },
     {
+      "id": "iter_zero_length_eq_a005252",
       "claim_id": "iter_zero_length_eq_a005252",
       "is_main": false,
-      "lean_theorem": "BadkobehOchemB5Challenge.fB5_iter_zero_length_eq_a005252",
       "informal_statement": "For every n, a(n + 4) + a(n + 2) = 2·a(n + 3) + a(n) for the sequence a = `a005252`; and for every k, the word f₅^k(0) has length a(k + 3).",
+      "lean_theorem": "BadkobehOchemB5Challenge.fB5_iter_zero_length_eq_a005252",
       "lean_statement_sha256": "3ff8a8b390f88fd1de2b4984640857d94e19d1a6480e3321dda418e76d2846c4",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The definition starts with four ones. a005252_rec proves the additive identity for every n despite natural subtraction in the definition. fB5_iter_zero_length_eq_a005252 identifies the lengths from the one-letter seed [0] with offset k + 3, including k = 0."
     }
   ],
   "footgun_signoffs": [
     {
-      "kind": "division_operator",
       "declaration": "BadkobehOchemB5Challenge.AsympExponentLenSet",
-      "justification": "Both naturals are cast to ℝ before division. The length cutoff permits L = 0, but 1 ≤ p always prevents a zero denominator.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "Membership requires 1 ≤ p separately from L ≤ w.length. The quotient is real with strictly positive divisor, even at L = 0."
     },
     {
-      "kind": "division_operator",
       "declaration": "BadkobehOchemB5Challenge.AsympExponentSet",
-      "justification": "The cutoff L ≤ p is independent of 1 ≤ p. Even at L = 0 the real quotient has a positive denominator.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "The cutoff L ≤ p supplements 1 ≤ p. Casting p to ℝ therefore gives a positive divisor for every member."
     },
     {
-      "kind": "modulo_operator",
       "declaration": "BadkobehOchemB5Challenge.C3",
-      "justification": "The natural remainder modulo 3 sends successor of vertex 2 to 0 and produces precisely the three cyclic arcs. Its modulus is positive.",
-      "blocking": false
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "BadkobehOchemB5Challenge.DeficitSet",
-      "justification": "False positive for natural subtraction. The length and p are separately cast to ℝ before subtraction. For [] and p = 1 the inner difference is −1, giving deficit φ+2.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "BadkobehOchemB5Challenge.ExponentSet",
-      "justification": "The real ratio admits fractional exponents. Positivity of the period is a separate membership condition, including for [].",
-      "blocking": false
-    },
-    {
       "kind": "modulo_operator",
+      "justification": "The natural modulus is the constant 3. Successors of 0, 1 and 2 are respectively 1, 2 and 0, giving exactly the cyclic orientation."
+    },
+    {
+      "declaration": "BadkobehOchemB5Challenge.DeficitSet",
+      "kind": "nat_truncating_sub",
+      "justification": "Both length and period are cast to ℝ before subtraction. For p greater than the length the inner difference stays negative, so the empty factor at p = 1 contributes φ + 2."
+    },
+    {
+      "declaration": "BadkobehOchemB5Challenge.ExponentSet",
+      "kind": "division_operator",
+      "justification": "Every pair requires 1 ≤ p. The length and the positive period are cast to ℝ for division, so an empty factor contributes zero."
+    },
+    {
       "declaration": "BadkobehOchemB5Challenge.HasOddCycle",
-      "justification": "The natural modulus 2k+1 is always positive. Remainder closes the final edge. At k = 0 that edge would be a loop, excluded by the structure.",
-      "blocking": false
+      "kind": "modulo_operator",
+      "justification": "The modulus 2k + 1 is positive for every natural k. The last index wraps to zero, and k = 0 would require a forbidden loop."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "BadkobehOchemB5Challenge.a005252",
-      "justification": "This is true natural subtraction with the stated convention. The proved additive identity ensures a(n+2) ≤ 2a(n+3)+a(n); the library also proves a005252_mono_step. All four initial values are 1.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction is in ℕ. a005252_mono_step bounds a(n+2) by a(n+3), hence by the minuend 2a(n+3) + a(n). a005252_rec proves the additive identity."
     },
     {
-      "kind": "division_operator",
       "declaration": "BadkobehOchemB5Challenge.b5_asymp_critExp_and_irrational",
-      "justification": "The claimed value divides by real 4. Members divide by real p with 1 ≤ p, at every cutoff including zero.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "The claimed supremum divides 5 + √5 by the nonzero real constant 4. The defining period filter also requires p ≥ 1."
     },
     {
-      "kind": "junk_value_api",
       "declaration": "BadkobehOchemB5Challenge.b5_asymp_critExp_and_irrational",
-      "justification": "The radicand is positive. At each period cutoff the proof supplies a member and the global exponent bound. The stated supremum is positive. Q2 identifies the unrestricted exponent in the irrationality clause.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "BadkobehOchemB5Challenge.b5_codes_interval_translation",
-      "justification": "The halved endpoints are exact real quotients by 2, including −1/2 and −φ²/2. All interval tests use strict comparisons.",
-      "blocking": false
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "BadkobehOchemB5Challenge.b5_codes_interval_translation",
-      "justification": "False positive for natural subtraction. The cut (φ−1)/2 is computed in ℝ and the negative signs at the other endpoints are real negations.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "BadkobehOchemB5Challenge.b5_critical_exponent",
-      "justification": "The supremum value divides by real 4. The excluded ratios divide real length by real p under the explicit premise p ≥ 1.",
-      "blocking": false
-    },
-    {
       "kind": "junk_value_api",
-      "declaration": "BadkobehOchemB5Challenge.b5_critical_exponent",
-      "justification": "√5 uses positive input. The supremum defining critExp is non-junk: [] with p=1 supplies 0, every ratio is strictly below the stated value, and realized ratios approach it. Nonattainment is explicitly quantified.",
-      "blocking": false
+      "justification": "The radicand is 5. For every L, b5_asymp_critExp_eq obtains an admissible pair from b5_sharp_second_order_optimal and an upper bound from b5_exponent_lt_crit. Thus the period-filtered sSup is a least upper bound."
     },
     {
+      "declaration": "BadkobehOchemB5Challenge.b5_codes_interval_translation",
       "kind": "division_operator",
-      "declaration": "BadkobehOchemB5Challenge.b5_extremal_fib_closed_form_and_optimal",
-      "justification": "All quotients are real. The constant divisors 2 and 4, the positive power of φ, and both p and 8p for a witnessed positive period are nonzero.",
-      "blocking": false
+      "justification": "The orbit bounds and the partition endpoints use division by 2 in ℝ, preserving the exact half values."
     },
     {
+      "declaration": "BadkobehOchemB5Challenge.b5_codes_interval_translation",
+      "kind": "nat_truncating_sub",
+      "justification": "The middle endpoint uses φ − 1 in ℝ. No natural subtraction occurs in the prefix index or the endpoint."
+    },
+    {
+      "declaration": "BadkobehOchemB5Challenge.b5_critical_exponent",
+      "kind": "division_operator",
+      "justification": "The constant has real denominator 4. The pair excluded by the second conjunct explicitly requires 1 ≤ p before the ratio with real divisor p."
+    },
+    {
+      "declaration": "BadkobehOchemB5Challenge.b5_critical_exponent",
       "kind": "junk_value_api",
-      "declaration": "BadkobehOchemB5Challenge.b5_extremal_fib_closed_form_and_optimal",
-      "justification": "√5 is in domain. Every length-cutoff set has an upper bound and an actual member. The library uses near-optimal factors with p ≥ max(L,2) and ratio > 1 to achieve length ≥ L. The stated positive supremum is genuine.",
-      "blocking": false
+      "justification": "Real.sqrt is applied to the positive number 5. The identities sqrt5_pos and sqrt5_sq give the positive root used for the critical value."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "BadkobehOchemB5Challenge.b5_extremal_fib_closed_form_and_optimal",
-      "justification": "False positive for natural subtraction. Deficits, shifts, perturbations and the negated Fibonacci value are in ℝ; indices 6+6j, 11+6j and 12+6j use natural addition.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "phi_pos makes each power in the reciprocal positive. The approximating pair requires p ≥ 1, so p and 8p are nonzero in ℝ. The other divisors are 2 and 4."
     },
     {
+      "declaration": "BadkobehOchemB5Challenge.b5_extremal_fib_closed_form_and_optimal",
+      "kind": "junk_value_api",
+      "justification": "The square root has argument 5. In b5_asymp_critExp_len_eq the local estimate hlen_ge_p turns near-optimal pairs with p ≥ max L 2 into length-qualified witnesses. b5_exponent_lt_crit bounds the set above."
+    },
+    {
+      "declaration": "BadkobehOchemB5Challenge.b5_extremal_fib_closed_form_and_optimal",
       "kind": "nat_truncating_sub",
+      "justification": "The deficit, its shift and the correction use real subtraction. Each Fibonacci value is cast to ℝ before negation or multiplication. The natural indices use addition and multiplication."
+    },
+    {
       "declaration": "BadkobehOchemB5Challenge.b5_not_C_balanced",
-      "justification": "False positive for natural subtraction. The counts and threshold are cast to ℤ. The signed count difference is formed before taking its integer absolute value.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "BadkobehOchemB5Challenge.b5_orbit_iet_eq",
-      "justification": "All cutoffs are real halves with denominator 2; the two excluded values are exactly the internal thresholds of the three branches.",
-      "blocking": false
-    },
-    {
       "kind": "nat_truncating_sub",
+      "justification": "The two counts enter ℤ before subtraction, preserving either sign. Lean compares the integer absolute value strictly with the integer cast of C."
+    },
+    {
       "declaration": "BadkobehOchemB5Challenge.b5_orbit_iet_eq",
-      "justification": "False positive for natural subtraction. The term φ−1 is real and the endpoint signs are real negations. Prefix lengths use p and p+1.",
-      "blocking": false
-    },
-    {
       "kind": "division_operator",
-      "declaration": "BadkobehOchemB5Challenge.b5_sharp_deficit_gt_and_squarefree",
-      "justification": "Both displayed constant quotients divide by nonzero reals 4 and 2. There is no division by the word length.",
-      "blocking": false
+      "justification": "The two cuts and outer bounds use the nonzero real divisor 2. The image bounds use the same denominators."
     },
     {
-      "kind": "junk_value_api",
-      "declaration": "BadkobehOchemB5Challenge.b5_sharp_deficit_gt_and_squarefree",
-      "justification": "The only directly flagged junk API here is Real.sqrt with positive input 5. The inequality and square exclusion have their indicated period and word guards.",
-      "blocking": false
-    },
-    {
+      "declaration": "BadkobehOchemB5Challenge.b5_orbit_iet_eq",
       "kind": "nat_truncating_sub",
+      "justification": "The cut (φ − 1)/2 and the signed endpoints are real. Prefix lengths in the step are p and p + 1, with no subtraction."
+    },
+    {
       "declaration": "BadkobehOchemB5Challenge.b5_sharp_deficit_gt_and_squarefree",
-      "justification": "False positive for natural subtraction. The constant, φ/2 difference and full deficit are real, in particular |w|−p can be negative.",
-      "blocking": false
-    },
-    {
       "kind": "division_operator",
-      "declaration": "BadkobehOchemB5Challenge.b5_sharp_second_order_and_deficit",
-      "justification": "The ratio and correction use real p and 8p under 1 ≤ p. The denominator 4 of each displayed constant is nonzero.",
-      "blocking": false
+      "justification": "The two forms of the sharp lower bound use positive real denominators 4 and 2 respectively."
     },
     {
+      "declaration": "BadkobehOchemB5Challenge.b5_sharp_deficit_gt_and_squarefree",
       "kind": "junk_value_api",
-      "declaration": "BadkobehOchemB5Challenge.b5_sharp_second_order_and_deficit",
-      "justification": "√5 is positive and less than 7. DeficitSet contains φ+2 ([],1), is bounded below by (7−√5)/4 and contains values arbitrarily close above it. The nonattainment clause explicitly excludes membership of the infimum.",
-      "blocking": false
+      "justification": "The expression uses Real.sqrt 5 with positive argument. The equality to 2 − φ/2 follows by unfolding the same real root in φ."
     },
     {
+      "declaration": "BadkobehOchemB5Challenge.b5_sharp_deficit_gt_and_squarefree",
+      "kind": "nat_truncating_sub",
+      "justification": "Lean subtracts in ℝ on both sides of the constant identity and inside the deficit. In particular the length minus the period retains its sign for short factors."
+    },
+    {
+      "declaration": "BadkobehOchemB5Challenge.b5_sharp_second_order_and_deficit",
+      "kind": "division_operator",
+      "justification": "The real denominators are 4, p and 8p. The universal bound assumes 1 ≤ p, so each quotient has a nonzero denominator."
+    },
+    {
+      "declaration": "BadkobehOchemB5Challenge.b5_sharp_second_order_and_deficit",
       "kind": "junk_value_api",
+      "justification": "The radicand is 5. b5_sharp_deficit_inf_eq exhibits the empty word with period 1, bounds all deficits below by the stated constant and uses b5_sharp_second_order_optimal to approach it from above."
+    },
+    {
       "declaration": "BadkobehOchemB5Challenge.critExp",
-      "justification": "For general W, real sSup can give 0 on unbounded sets, as the constant-word Sanity example proves. For b₅ the exponent set contains 0, is bounded above by (5+√5)/4, and has exponents arbitrarily near that bound.",
-      "blocking": false
+      "kind": "junk_value_api",
+      "justification": "Real sSup is total even for unbounded sets. For b₅, b5_critical_exponent_eq exhibits zero from the empty factor and period 1, proves boundedness via b5_exponent_lt_crit and uses b5_sup_exponent_ge_crit for approximation."
     },
     {
-      "kind": "junk_value_api",
       "declaration": "BadkobehOchemB5Challenge.factorComplexity",
-      "justification": "For abstract infinite alphabets ncard can return 0. Every compared count is on Fin 5, Fin 3 or Bool and the n-letter lists embed into a finite function space. At n=0 the set is {[]}.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "BadkobehOchemB5Challenge.ietT",
-      "justification": "The branch cuts are real quotients by 2. Equality goes to the branch on the right at both cuts.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "BadkobehOchemB5Challenge.intervalHi",
-      "justification": "The upper bounds for letters 0,2,3,4 are exact real halves with nonzero denominator. The upper bound for 1 is φ.",
-      "blocking": false
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "BadkobehOchemB5Challenge.intervalHi",
-      "justification": "False positive for natural subtraction. In the letter-0 case φ−1 is evaluated in ℝ before division. The sign in −1/2 is real negation.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "BadkobehOchemB5Challenge.intervalLo",
-      "justification": "The divided lower endpoints are exact real halves, including the negative of φ squared divided by 2. The divisor is nonzero.",
-      "blocking": false
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "BadkobehOchemB5Challenge.intervalLo",
-      "justification": "False positive for natural subtraction. The lower endpoint for 4 uses the real difference φ−1. Negative lower endpoints are real numbers.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "BadkobehOchemB5Challenge.invS",
-      "justification": "The offset φ/2 is an exact real half with nonzero denominator. Subtracting x yields the stated reflection.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "BadkobehOchemB5Challenge.φ",
-      "justification": "(1+√5)/2 is a real quotient by the positive constant 2.",
-      "blocking": false
-    },
-    {
       "kind": "junk_value_api",
+      "justification": "Set.ncard gives zero on an infinite set. In each claimed count the alphabet is finite, so the length-n factors lie among finitely many lists indexed by functions on Fin n. At length zero the sole factor is []."
+    },
+    {
+      "declaration": "BadkobehOchemB5Challenge.ietT",
+      "kind": "division_operator",
+      "justification": "Both comparisons are against real halves with divisor 2. The strict comparisons select the middle and right branches at the respective cuts."
+    },
+    {
+      "declaration": "BadkobehOchemB5Challenge.intervalHi",
+      "kind": "division_operator",
+      "justification": "The fractional upper endpoints divide real quantities by the positive constant 2, including the negative half for letter 2."
+    },
+    {
+      "declaration": "BadkobehOchemB5Challenge.intervalHi",
+      "kind": "nat_truncating_sub",
+      "justification": "The upper endpoint for letter 0 subtracts 1 from the real φ before division. This is a real difference."
+    },
+    {
+      "declaration": "BadkobehOchemB5Challenge.intervalLo",
+      "kind": "division_operator",
+      "justification": "The fractional lower endpoints use real division by 2, including the negative lower bound −φ²/2 for letter 2."
+    },
+    {
+      "declaration": "BadkobehOchemB5Challenge.intervalLo",
+      "kind": "nat_truncating_sub",
+      "justification": "The lower endpoint for letter 4 is (φ − 1)/2 with φ in ℝ. This preserves the shared boundary with the interval for letter 0."
+    },
+    {
+      "declaration": "BadkobehOchemB5Challenge.invS",
+      "kind": "division_operator",
+      "justification": "The map halves the real φ using the nonzero divisor 2 and then subtracts x. Its value is defined for every real x."
+    },
+    {
       "declaration": "BadkobehOchemB5Challenge.φ",
-      "justification": "Real.sqrt is applied to 5 > 0. It denotes the nonnegative root and its negative-input default is unreachable.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "The defining expression is real division by the nonzero constant 2, so the golden ratio has its usual value."
+    },
+    {
+      "declaration": "BadkobehOchemB5Challenge.φ",
+      "kind": "junk_value_api",
+      "justification": "The argument of Real.sqrt is 5. It is positive, so the nonnegative square root is strictly positive and squares to 5."
     }
   ],
   "verdict": "PASS",
-  "blocking_reds": 0
+  "blocking_reds": 0,
+  "external_hypotheses": [],
+  "open_problems": []
 }

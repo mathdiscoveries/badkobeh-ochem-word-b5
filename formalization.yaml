@@ -19,8 +19,8 @@ project:
     statements in version 5 (mapped to 23 compared theorems, 100% pure-kernel
     Lean 4; 5 supplementary Section 4 residue limits are derived outside Lean).
     Generated and checked by AI systems. No
-    human mathematician has yet refereed the proof. The companion paper and
-    verification archive are available at
+    human mathematician has yet refereed the proof. The companion paper is
+    available at
     https://mathdiscoveries.org/results/badkobeh-ochem-word-b5.
   authors:
     - "Tyler B. Hughes"
@@ -383,9 +383,28 @@ sources:
       automaton of f5^6 with psi-weight -1; hence A is nonzero (a numerical
       evaluation over all 55093 elementary loops gives A = 3.236 to three
       places), and Theorem 13(iv) gives a balance function of order log N,
-      unbounded. That is the conclusion of the compared b5_not_C_balanced, which
-      proves it directly through an explicit factor family. The paper does not
-      treat f5; the instance is the computation above.
+      unbounded. The compared theorem b5_not_C_balanced proves unboundedness
+      directly through an explicit family of factors. The logarithmic growth
+      rate comes from the separate application of Theorem 13(iv) above.
+      The paper does not treat f5; the instance is the computation above.
+    author_endorsement: not-contacted
+  - title: "A Generalization of Fibonacci Numbers"
+    authors:
+      - "V. C. Harris"
+      - "Carolyn C. Styles"
+    id: "https://doi.org/10.1080/00150517.1964.12431470"
+    type: paper
+    location: "The Fibonacci Quarterly 2(4) (1964), 277-289, Section 2, equations (2.3) and (2.6), pages 279-280"
+    relationship: formalizes
+    note: >-
+      The first conjunct of fB5_iter_zero_length_eq_a005252 formalizes the p =
+      q = 2 case of equation (2.6) with the initial values in (2.3). For a(0) =
+      a(1) = a(2) = a(3) = 1, the recurrence is a(n+4) + a(n+2) = 2a(n+3) +
+      a(n) for every n >= 0. Lean defines a005252 by recursion with truncated
+      subtraction on natural numbers. The proof of a005252_rec uses
+      a005252_mono_step to recover the exact additive identity. This
+      formalization covers the recurrence for this sequence only and does not
+      derive it from the binomial sum in (2.1).
     author_endorsement: not-contacted
   - title: "OEIS A005252"
     authors:
@@ -393,14 +412,12 @@ sources:
     id: "https://oeis.org/A005252"
     type: other
     location: "Sequence A005252, offset 0 (terms 1, 1, 1, 1, 2, 4, 7, 11, ...)"
-    relationship: background
+    relationship: other
     note: >-
-      With offset zero, |f5^k([0])| = A005252(k + 3) for every k (proved in the
-      compared fB5_iter_zero_length_eq_a005252 and checked for k <= 13 against
-      the b-file). The compared fB5_iter_length_rec states a 5th-order
-      recurrence for every starting word; the OEIS 4th-order polynomial
-      x^4 - 2x^3 + x^2 - 1 times (x + 1) is the 5th-order polynomial in that
-      theorem.
+      OEIS A005252 supplies the sequence identifier, offset zero and b-file.
+      The b-file was used to check the companion paper's identity |f5^k([0])| =
+      a(k+3) for 0 <= k <= 13. The second conjunct of
+      fB5_iter_zero_length_eq_a005252 proves that identity for every natural k.
   - title: "Symbolic Dynamics II. Sturmian Trajectories"
     authors:
       - "Marston Morse"
@@ -467,17 +484,18 @@ sources:
     id: "https://doi.org/10.1016/S0019-9958(73)80002-6"
     type: paper
     location: "Information and Control 23(4) (1973), 313-343, Section 3a, Theorems 28 and 30"
-    relationship: background
+    relationship: adapts
     note: >-
       Read in the report version of the same paper, DAIMI PB 15 (Aarhus, 1973),
       Section 3a, pages 155 and 156; the journal copy was unreachable
       (ScienceDirect HTTP 403). Theorem 28: "For any DOL-system S, its growth
       function can be expressed in the form f_S(n) = pi A^n eta"; Theorem 30
-      gives the generating function pi(I - Ax)^{-1} eta. The order-five
-      recurrence of the compared fB5_iter_length_rec follows from Theorem 28 by
-      the Cayley-Hamilton theorem for the f5 matrix, a step the paper does not
-      print, so the credit is background. The rest of the paper is not recorded
-      as read.
+      gives the generating function pi(I - Ax)^{-1} eta. Specializing Theorem
+      28 to f5 and applying Cayley–Hamilton to its incidence matrix gives the
+      order-five recurrence of fB5_iter_length_rec for every finite starting
+      word. Lean proves the identity for coordinate sums directly in
+      stepMZ_charpoly and applies it to iterated Parikh vectors.
+      The rest of the paper is not recorded as read.
     author_endorsement: not-contacted
   - title: "Échanges de trois intervalles et suites minimales"
     authors:
@@ -519,7 +537,7 @@ sources:
     id: "https://arxiv.org/abs/2212.01024"
     type: paper
     location: "arXiv:2212.01024v1 (2022), Section 1.2, Definitions 1 and 2, Lemmas 1 to 3 and Corollary 4 (pages 4 to 6); Section 2, Definitions 4 and 6 and Proposition 8 (pages 8 to 10); Section 3, Theorems 14 and 15 (pages 15 and 16)"
-    relationship: background
+    relationship: adapts
     note: >-
       Read in arXiv v1 (2 December 2022), pages 1 to 16 (the introduction and
       Sections 1 to 3 through Theorem 15); a journal version was not checked.
@@ -537,23 +555,26 @@ sources:
       satisfying the i.d.o.c. condition are those satisfying an unflipped order
       condition that are aperiodic, uniformly recurrent and without connection;
       the link between that i.d.o.c. condition and the absence of connections
-      is stated after it (page 16), not proved in detail. Together these give
-      (#A - 1)n + 1 only for n large enough, while the compared
-      b5_factor_complexity (4n + 1) and pi3B5_factor_complexity (2n + 1) hold
-      for every n and rest on the companion's count of cut preimages
-      (ietTInv_iter_injective in the supporting library); the paper does not
-      treat these codings. So the relationship is background. Metadata checked
-      against arXiv.
+      is stated after it (page 16), not proved in detail. Together these
+      results give complexity (#A - 1)n + 1 for all sufficiently large n for
+      natural codings of standard unflipped interval exchanges satisfying
+      i.d.o.c. For the five- and three-letter codings here,
+      b5_factor_complexity and pi3B5_factor_complexity extend the respective
+      counts 4n + 1 and 2n + 1 to every n >= 0. Lean counts cut preimages
+      directly, using ietTInv_iter_injective to show they are distinct.
+      Metadata checked against arXiv.
     author_endorsement: not-contacted
   - title: "Sturmian Words"
     authors:
-      - "M. Lothaire"
+      - "Jean Berstel"
+      - "Patrice Séébold"
     id: "https://doi.org/10.1017/CBO9781107326019.003"
     type: paper
     location: "Chapter 2 (by Jean Berstel and Patrice Séébold) in M. Lothaire, Algebraic Combinatorics on Words, Cambridge University Press (2002), 45-110, Propositions 2.1.18 and 2.1.25"
     relationship: independently-proves
     note: >-
-      Chapter 2 of M. Lothaire (authored by Jean Berstel and Patrice Seebold).
+      Jean Berstel and Patrice Séébold wrote Chapter 2 of Algebraic
+      Combinatorics on Words, published under the collective name M. Lothaire.
       Chapter 2 read in full in the 2001 manuscript (ii.uni.wroc.pl, dated 30
       May 2001; chapter 2 on manuscript pages 40 to 97, Sections 2.0 to 2.3,
       Problems, and Notes; full-text search of the manuscript recorded, and all
@@ -625,7 +646,7 @@ sources:
       Metadata checked against zbMATH.
     author_endorsement: not-contacted
   - title: "Algorithmique et combinatoire des mots par les représentations S-adiques"
-    authors: ["Paul Béaur"]
+    authors: ["Pierre Béaur"]
     id: "https://doi.org/10.70675/272f012azad42z47eaz8164z402994ee38cc"
     type: other
     location: "PhD thesis, Université Paris-Saclay, 2024 (HAL tel-04661982)"
@@ -686,7 +707,7 @@ sources:
     type: paper
     location: "Mathematics of Computation 92 (2023), 1403-1429; arXiv:2208.00366"
     relationship: background
-    note: "Background context on asymptotic critical exponents and RTB(5) = (7 + sqrt(5))/6 (arXiv:2208.00366). Read in full."
+    note: "Background context on asymptotic critical exponents and RTB(5) = 3/2 (arXiv:2208.00366). Read in full."
     author_endorsement: not-contacted
   - title: "Structure of three interval exchange transformations I: an arithmetic study"
     authors: ["Sébastien Ferenczi", "Charles Holton", "Luca Q. Zamboni"]
@@ -806,7 +827,7 @@ sources:
     type: paper
     location: "International Journal of Foundations of Computer Science 23(8) (2012), 1611-1626; arXiv:1104.2303"
     relationship: background
-    note: "Background context showing critical exponents of k-automatic sequences are rational, contrasting with irrational E(b5) (arXiv:1104.2303). Read in full."
+    note: "Background context showing critical exponents of k-automatic sequences are rational or infinite, contrasting with irrational E(b5) (arXiv:1104.2303). Read in full."
     author_endorsement: not-contacted
 related_formalizations: []
 
@@ -861,14 +882,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: >-

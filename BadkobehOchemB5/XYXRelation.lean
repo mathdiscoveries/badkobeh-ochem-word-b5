@@ -6,7 +6,8 @@ module
 
 public import BadkobehOchemB5.Defs
 public import BadkobehOchemB5.CriticalExponent
-import Mathlib.Tactic
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Linarith
 
 /-!
 # Companion Theorem 1(B): Opposite-Sign Law, Bipartite XYX Graph, and Odd-Cycle Avoidance

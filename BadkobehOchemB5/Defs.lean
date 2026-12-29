@@ -10,7 +10,15 @@ public import Mathlib.Data.Rat.Lemmas
 public import Mathlib.Data.Fin.Basic
 public import Mathlib.Data.List.Infix
 public import Mathlib.Data.List.OfFn
-public import Mathlib.Tactic
+public import Mathlib.Algebra.BigOperators.Group.List.Basic
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Set
+public import Mathlib.Tactic.SplitIfs
 
 /-!
 # Fixed Point `b_5`, Exact `ℚ(√5)` / `ℤ[φ]` Arithmetic, and 5-Interval Coding (Companion Theorem 1(A))
@@ -24,8 +32,8 @@ This module formalizes the foundational objects for Badkobeh & Ochem's (*Theoret
    decidable positivity (`QSqrt5.isPos_iff_toReal_pos`, `ZPhi.isPos_iff_toReal_pos`) and
    injectivity into `ℝ` via elementary irrationality of `√5` (`rat_add_rat_mul_phi_eq_zero`).
 2. **Prolongable morphism framework and fixed point `b5 : ℕ → Fin 5`**, together with the
-   monotone block-boundary sequence `blockStart` and exact unique decomposition
-   `exists_block_decomp` of every position `q` in `b5 = fB5(b5)`.
+   monotone block-boundary sequence `blockStart` and a block decomposition of every position
+   `q` in `b5 = fB5(b5)` given by `exists_block_decomp`.
 3. **Conjugate letter lengths `l'` and word sum `lambda'`**, proving unconditional
    non-vanishing `lambdaPrime_ne_zero_of_ne_nil` for every non-empty word `w : List (Fin 5)` and
    the exact left-eigenvector scaling law `lambdaPrime_applyMorph_fB5`:
@@ -973,7 +981,7 @@ theorem b5_prefix_blockStart (p : ℕ) :
   rw [heq] at h
   exact h.symm
 
-/-- Exact unique block decomposition of every position `q : ℕ` in `b5 = fB5(b5)`. -/
+/-- Every position `q : ℕ` in `b5 = fB5(b5)` admits a block index and an in-block offset. -/
 theorem exists_block_decomp (q : ℕ) :
     ∃ p o : ℕ, ∃ ho : o < (fB5 (b5 p)).length,
       q = blockStart p + o ∧

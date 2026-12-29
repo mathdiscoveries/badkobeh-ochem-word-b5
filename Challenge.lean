@@ -21,7 +21,7 @@ the fixed point `b₅ = f₅^ω(0)` of `0 ↦ 01, 1 ↦ 23, 2 ↦ 4, 3 ↦ 21, 4
 5-interval exchange coding and orbit map, bipartite XYX sign law and odd-cycle
 avoidance, factor complexity hierarchy (`4n + 1`, `2n + 1`, `n + 1`) and
 `σ₀₁ ∘ π₃` factorization, exact Rote–Fibonacci pointwise/transducer identity
-and `2n` complexity, sharp second-order critical-exponent bounds, square-freeness,
+and `2n` complexity for `n ≥ 1`, sharp second-order critical-exponent bounds, square-freeness,
 Fibonacci closed form of the extremal branch, asymptotic critical exponent,
 irrationality, geometric reversal-swap symmetry, `F₅` avoidance, unbounded
 balance defect, and the 5th-order and single-seed `A005252` length recurrences.
@@ -81,7 +81,7 @@ noncomputable def lambda' (w : List (Fin 5)) : ℝ :=
 def FactorsOfLen {α : Type*} (W : ℕ → α) (n : ℕ) : Set (List α) :=
   { w : List α | w.length = n ∧ IsFactorInf w W }
 
-/-- Factor complexity `p_W(n) = |L_n(W)|`. -/
+/-- `Set.ncard` of the length-`n` factor set, giving the factor count when finite and 0 otherwise. -/
 noncomputable def factorComplexity {α : Type*} (W : ℕ → α) (n : ℕ) : ℕ :=
   (FactorsOfLen W n).ncard
 
@@ -133,7 +133,7 @@ def IsPeriod {α : Type*} (w : List α) (p : ℕ) : Prop :=
 def ExponentSet {α : Type*} (W : ℕ → α) : Set ℝ :=
   { e : ℝ | ∃ w p, IsFactorInf w W ∧ 1 ≤ p ∧ IsPeriod w p ∧ e = (w.length : ℝ) / (p : ℝ) }
 
-/-- Critical exponent `E(W) = sup {|w| / p}`. -/
+/-- Real `sSup` of the repetition exponents, giving their supremum when bounded above and 0 otherwise. -/
 noncomputable def critExp {α : Type*} (W : ℕ → α) : ℝ :=
   sSup (ExponentSet W)
 

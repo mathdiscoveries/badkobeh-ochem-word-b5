@@ -7,7 +7,13 @@ module
 public import BadkobehOchemB5.Defs
 public import BadkobehOchemB5.SeedsCert
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
-import Mathlib.Tactic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
 
 /-!
 # Exact Critical Exponent `E(b_5) = (5 + √5) / 4` (Not Attained, Companion Theorem 4)
@@ -49,7 +55,7 @@ def ExponentSet {α : Type*} (W : ℕ → α) : Set ℝ :=
 def NonemptyExponentSet {α : Type*} (W : ℕ → α) : Set ℝ :=
   { e : ℝ | ∃ w p, w ≠ [] ∧ IsFactorInf w W ∧ 1 ≤ p ∧ IsPeriod w p ∧ e = exponent w p }
 
-/-- Critical exponent `E(W) = sup { |w| / p }` of an infinite word `W : ℕ → α`. -/
+/-- Real `sSup` of the repetition exponents, giving their supremum when bounded above and 0 otherwise. -/
 noncomputable def critExp {α : Type*} (W : ℕ → α) : ℝ :=
   sSup (ExponentSet W)
 
@@ -1888,7 +1894,7 @@ theorem residueInc_sound {D : ℕ → ZPhi}
       exact ⟨by linarith, by linarith⟩
   exact fun j => (hD_pos j).1
 
-/-- Soundness of Branch 2 (`checkResidueBdd`) on a `ZPhi` sequence satisfying the 4th-order recurrence. -/
+/-- Constancy of `Λ D(j+1) − D(j)` supplies the invariant used in `residueBdd_sound`. -/
 theorem residueBdd_inv {D : ℕ → ZPhi}
     (hrec : ∀ j : ℕ, D (j + 4) - ⟨20, 0⟩ * D (j + 3) + ⟨38, 0⟩ * D (j + 2) -
       ⟨20, 0⟩ * D (j + 1) + D j = 0)
@@ -2315,8 +2321,8 @@ theorem b5_squarefree {u : List (Fin 5)} (hu : u ≠ []) :
   rw [hexp2] at hlt
   linarith [critVal_lt_two]
 
-/-- Explicit occurrence of the extremal seed `123010421` (`p₀ = 2, m₀ = 1`) at index `i₀ = 38`
-in `b5Sym`, matching `extremalSeedSummary`. -/
+/-- The word `123010421` starts at index `35` in `b5Sym`. Its central run `010` starts at
+`i₀ = 38` with `p₀ = 2`, `m₀ = 1` and summary `extremalSeedSummary`. -/
 theorem extremalSeed_concreteRun :
     ConcreteRun 38 2 1 ∧ runSummary 38 2 1 = extremalSeedSummary := by
   have hslice8 : symSlice 0 (iterSym5 8 [.s0]).length = iterSym5 8 [.s0] := by

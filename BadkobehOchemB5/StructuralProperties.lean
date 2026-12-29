@@ -8,7 +8,11 @@ public import BadkobehOchemB5.Defs
 public import BadkobehOchemB5.ComplexityAndSturmian
 public import BadkobehOchemB5.SeedsCert
 public import BadkobehOchemB5.CriticalExponent
-import Mathlib.Tactic
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Push
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.SplitIfs
 
 /-!
 # Structural Properties of `b_5`: Reversal–Swap Symmetry, 3-IET Collapse (`2n + 1`),
@@ -17,8 +21,8 @@ import Mathlib.Tactic
 This module establishes five structural theorems for `b_5 = f_5^ω(0)` beyond the baseline library:
 
 1. **Geometric Reversal + `(3 ↔ 4)` Symmetry (`b5_language_rev_swap34_invariant`)**:
-   Using the exact affine involution `S(x) = φ / 2 - x` on `J = (-φ^2 / 2, φ^3 / 2)` satisfying
-   `S(T(P_a)) = P_{swap34(a)}` and `T(S(T(x))) = S(x)`, we prove
+   Using the affine involution `S(x) = φ / 2 - x` on `J = (-φ^2 / 2, φ^3 / 2)`, with
+   `S(T(P_a)) = P_{swap34(a)}` for every letter `a` and `T(S(T(x))) = S(x)` for `x ∈ P_a`, we prove
    `IsFactorInf w b5 ↔ IsFactorInf (revSwap34 w) b5` for every finite word `w : List (Fin 5)`.
 2. **Ternary 3-IET Collapse & Factorization of `g_fib` through `σ_{01}` (`gFib_eq_sigma01_comp_pi3`,
    `pi3B5_factor_complexity`)**:
@@ -656,8 +660,8 @@ theorem psiB5_unbalWord (k : ℕ) : psiB5 (unbalWord k) = (k : ℤ) := by
     rw [h423, h4, ih]
     push_cast; ring
 
-/-- Splitting a list into consecutive blocks of length `L ≥ 1` gives `psiB5` ≥ `q` if every
-length-`L` factor has `psiB5 ≥ 1`. -/
+/-- If every length-`L` factor of `w` has `psiB5 ≥ 1` and `L ≥ 1`, then
+`psiB5 w ≥ ⌊|w|/L⌋ − 2L`, allowing for the final incomplete block. -/
 theorem psiB5_ge_div_of_all_blocks_pos {L : ℕ} (hL : 1 ≤ L) (w : List (Fin 5))
     (hblock : ∀ u : List (Fin 5), u.length = L → IsFactor u w → 1 ≤ psiB5 u) :
     ((w.length / L : ℕ) : ℤ) - 2 * (L : ℤ) ≤ psiB5 w := by
@@ -741,7 +745,7 @@ theorem b5_not_C_balanced (C : ℕ) :
   have hdivZ : (2 * (L : ℤ) + 2) ≤ ((pref.length / L : ℕ) : ℤ) := by exact_mod_cast hdiv_ge
   omega
 
-/-- Immediate explicit witness (`010` vs `123` of length `3`) that `b_5` is not 1-balanced. -/
+/-- Specializing `b5_not_C_balanced` to `C = 1` shows that `b_5` is not 1-balanced. -/
 theorem b5_not_balanced :
     ∃ n : ℕ, ∃ u v : List (Fin 5), ∃ a : Fin 5,
       u.length = n ∧ v.length = n ∧ IsFactorInf u b5 ∧ IsFactorInf v b5 ∧

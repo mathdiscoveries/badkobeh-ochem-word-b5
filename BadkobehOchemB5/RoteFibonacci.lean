@@ -6,7 +6,8 @@ module
 
 public import BadkobehOchemB5.Defs
 public import BadkobehOchemB5.ComplexityAndSturmian
-import Mathlib.Tactic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Set
 
 /-!
 # Complete Resolution of Badkobeh–Ochem (2015) Observation (O2): The Rote–Fibonacci Projection
@@ -1078,7 +1079,7 @@ theorem gRfB5_succ_eq_not_roteFib (k : ℕ) :
     cases h1 : roteFib k <;> cases h2 : gRfB5 (k + 2) <;> cases h3 : fibWord (k + 1) <;>
       simp_all
 
-/-! ## Section 5: Factor-Set Equivalence, Complement Invariance, and Exact Complexity `2n` -/
+/-! ## Section 5: Factor-Set Equivalence, Complement Invariance, and Exact Complexity `2n` for `n ≥ 1` -/
 
 /-- Count of `false` (`0`) bits in a binary word. -/
 def countFalse (w : List Bool) : ℕ :=
