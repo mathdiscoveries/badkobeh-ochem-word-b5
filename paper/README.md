@@ -18,11 +18,11 @@ They need Python 3 and no other package.
 
 ## Files that the paper promises
 
-"prior-work search logs"
+Files named in the paper or its accompanying notes:
 
 - `searchlog.md`: a copy; how we work together is taken out of two sentences. SHA-256 of the original: `136ef147d55401f80a7af25251327074deb12a5885c6a75db4d2d6522ea14241`; of this copy: `3aca9e640fbd179d7f4854377b6cccebc6c423550a5bcd984348bc3e1f648395`.
 
-These files belong to the edition 2026-12-28-v8 of the paper.
+These files belong to the edition 2026-12-28-v9 of the paper.
 
 ## Checksums
 
