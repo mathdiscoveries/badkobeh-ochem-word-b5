@@ -16,7 +16,7 @@ project:
     phi^-(11+6j), and irrationality; reversal-swap symmetry, F5 avoidance,
     unbounded balance defect, and the 5th-order and OEIS A005252(k+3)
     recurrences. Main results: 4 of 4 headline Q/O and 22 of 22 numbered
-    statements in version 7 (edition 2026-12-28-v9) of the companion paper (mapped
+    statements in version 7 (edition 2026-12-30-v10) of the companion paper (mapped
     to 23 compared theorems, 100% pure-kernel Lean 4; 5 supplementary Section 4
     residue limits are derived outside Lean). Generated and checked by AI
     systems. No human mathematician has yet refereed the proof. The companion
@@ -46,8 +46,12 @@ sources:
       2026-12-07 and preserved unchanged through the corrected version 6 of
       2026-12-26 and version 7 of 2026-12-28). These version numbers count the
       manuscript's drafts; the website numbers its editions separately, so
-      version 6 is the edition 2026-12-26-v7 there and version 7 is the
-      edition 2026-12-28-v9. The 22-statement crosswalk follows version 7. The
+      version 6 is the edition 2026-12-26-v7 there and version 7 has appeared
+      as three editions: 2026-12-28-v8, 2026-12-28-v9, and the current
+      2026-12-30-v10. Edition v9 changed only the digest printed in the
+      verification summary, and edition v10 changed only the paper's title and
+      that digest, so the 22 numbered statements are the same in all three. The
+      22-statement crosswalk follows version 7. The
       paper states and proves in writing
       every compared statement of this package across 4 headline theorems
       (Theorems 1-4 resolving Q1, O1, O2, Q2) and 18 supporting propositions
@@ -57,12 +61,12 @@ sources:
       sealed docstrings in Challenge.lean retain the equivalent version 4
       Theorem 1(A)-5(B) grouping, crosswalked in README.md), and the Lean work
       formalizes them; the formalization presents no result that the paper does
-      not. Versions 6 and 7 corrected only prose, citations, and repository
-      pointers: all 22 numbered statements, tables, figures, Lean files, and
+      not. Versions 6 and 7 changed only the title, prose, citations, and
+      repository pointers: all 22 numbered statements, tables, figures, Lean files, and
       the Section 4 computation script and its emitted exact values are
       unchanged from version 5 through version 7, so the script and values
       shipped under paper/ in the public repository for the edition
-      2026-12-28-v9 are those of version 5. The prior-work reading log
+      2026-12-30-v10 are those of version 5. The prior-work reading log
       (litsearch/searchlog.md, mirrored under paper/ in the public repository)
       gained its last search on 2026-12-10 and its last edits on 2026-12-18,
       both after version 5 first appeared and before version 6, and its entries
@@ -858,7 +862,7 @@ sources:
 related_formalizations: []
 
 status:
-  scope: "Complete, unconditional Lean 4 + Mathlib proof of all 4 headline questions and observations (Q1, Q2, O1, O2) from Badkobeh and Ochem (2015) across the 4 headline theorems (Theorems 1-4) and 18 supporting propositions and corollaries (numbered 5-22, comprising 15 propositions and Corollaries 13, 17, and 18; 22 numbered statements in total mapped to all 23 compared theorems, with five supplementary non-extremal residue-class plateau limits in Section 4 derived separately in exact arithmetic outside Lean, and sealed Challenge.lean docstrings retaining the equivalent version 4 ten-part Theorem 1(A)-5(B) grouping) of the companion manuscript (22-statement numbering and Section 4 computation checks introduced in version 5 of 2026-12-07 and preserved unchanged through version 6 of 2026-12-26 and version 7 of 2026-12-28, the edition 2026-12-28-v9; 523 public theorems and lemmas explicitly listed in BadkobehOchemB5/Verify.lean, 23 compared theorems stated in Challenge.lean with intentional Palomar Comparator sorry placeholders and proved in Solution.lean, prepared for Palomar Comparator verification on submission; zero sorry in Solution.lean and the audited library modules, zero native_decide, standard axioms only): 5-interval coding of b5 via the golden-ratio 3-interval exchange T on (-phi^2/2, phi^3/2) with orbit equation x_{p+1} = T(x_p), opposite-sign law, bipartite XYX relation graph, and odd-cycle XYX avoidance (including C3, TT_n, and K_n for n >= 3), exact factor complexity 4n + 1 for every n >= 0, word-specific five-letter factorization g_fib = sigma_01 o pi_3 (pairing with the general 3-IET Sturmian morphism theorem of Arnoux et al. 2008 and Lenz-Masakova-Pelantova 2011), ternary 3-IET collapse complexity 2n + 1, exact language equality of g_fib(b5) with the Fibonacci word f (complexity n + 1), 2-state transducer equivalence T_0(f) = r, exact pointwise identity g_rf(b5) = 0 * complement(r) and complemented first-difference equality with f, exact language equality of g_rf(b5) with the Rote-Fibonacci word r, bitwise-complement invariance, and complexity 2n for n >= 1 (1 at n = 0), exact unattained critical exponent (5 + sqrt(5))/4, square-freeness, with the 338 short seeds covered by 336 distinct summaries checked in the Lean kernel, sharp second-order bound |w|/p < (5 + sqrt(5))/4 - (7 - sqrt(5))/(8p) with exact unattained deficit infimum (7 - sqrt(5))/4, exact Fibonacci closed form E_j = -F_{12+6j} + F_{11+6j}*phi = phi^-(11+6j) > 0 realized by periodic factors of b5, optimality for arbitrarily large periods, asymptotic critical exponent E*(b5) = (5 + sqrt(5))/4 (both period-threshold and length-threshold forms), irrationality of E(b5), geometric involution symmetry S(x) = phi/2 - x and reversal-swap (3 <-> 4) language invariance, F5 invariance and avoidance, unbounded balance defect, the 5th-order all-seed length recurrence, and the 4th-order and single-seed OEIS A005252(k + 3) length identity for seed [0]. BadkobehOchemB5/Verify.lean lists the axioms of 523 declarations; 114 theorems in BadkobehOchemB5/Sanity.lean are tests outside that list."
+  scope: "Complete, unconditional Lean 4 + Mathlib proof of all 4 headline questions and observations (Q1, Q2, O1, O2) from Badkobeh and Ochem (2015) across the 4 headline theorems (Theorems 1-4) and 18 supporting propositions and corollaries (numbered 5-22, comprising 15 propositions and Corollaries 13, 17, and 18; 22 numbered statements in total mapped to all 23 compared theorems, with five supplementary non-extremal residue-class plateau limits in Section 4 derived separately in exact arithmetic outside Lean, and sealed Challenge.lean docstrings retaining the equivalent version 4 ten-part Theorem 1(A)-5(B) grouping) of the companion manuscript (22-statement numbering and Section 4 computation checks introduced in version 5 of 2026-12-07 and preserved unchanged through version 6 of 2026-12-26 and version 7 of 2026-12-28, now the edition 2026-12-30-v10; 523 public theorems and lemmas explicitly listed in BadkobehOchemB5/Verify.lean, 23 compared theorems stated in Challenge.lean with intentional Palomar Comparator sorry placeholders and proved in Solution.lean, prepared for Palomar Comparator verification on submission; zero sorry in Solution.lean and the audited library modules, zero native_decide, standard axioms only): 5-interval coding of b5 via the golden-ratio 3-interval exchange T on (-phi^2/2, phi^3/2) with orbit equation x_{p+1} = T(x_p), opposite-sign law, bipartite XYX relation graph, and odd-cycle XYX avoidance (including C3, TT_n, and K_n for n >= 3), exact factor complexity 4n + 1 for every n >= 0, word-specific five-letter factorization g_fib = sigma_01 o pi_3 (pairing with the general 3-IET Sturmian morphism theorem of Arnoux et al. 2008 and Lenz-Masakova-Pelantova 2011), ternary 3-IET collapse complexity 2n + 1, exact language equality of g_fib(b5) with the Fibonacci word f (complexity n + 1), 2-state transducer equivalence T_0(f) = r, exact pointwise identity g_rf(b5) = 0 * complement(r) and complemented first-difference equality with f, exact language equality of g_rf(b5) with the Rote-Fibonacci word r, bitwise-complement invariance, and complexity 2n for n >= 1 (1 at n = 0), exact unattained critical exponent (5 + sqrt(5))/4, square-freeness, with the 338 short seeds covered by 336 distinct summaries checked in the Lean kernel, sharp second-order bound |w|/p < (5 + sqrt(5))/4 - (7 - sqrt(5))/(8p) with exact unattained deficit infimum (7 - sqrt(5))/4, exact Fibonacci closed form E_j = -F_{12+6j} + F_{11+6j}*phi = phi^-(11+6j) > 0 realized by periodic factors of b5, optimality for arbitrarily large periods, asymptotic critical exponent E*(b5) = (5 + sqrt(5))/4 (both period-threshold and length-threshold forms), irrationality of E(b5), geometric involution symmetry S(x) = phi/2 - x and reversal-swap (3 <-> 4) language invariance, F5 invariance and avoidance, unbounded balance defect, the 5th-order all-seed length recurrence, and the 4th-order and single-seed OEIS A005252(k + 3) length identity for seed [0]. BadkobehOchemB5/Verify.lean lists the axioms of 523 declarations; 114 theorems in BadkobehOchemB5/Sanity.lean are tests outside that list."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -888,8 +892,8 @@ fidelity:
     separately in exact arithmetic outside Lean), matching the companion
     manuscript (22-statement numbering and Section 4 computation checks
     introduced in version 5 of 2026-12-07 and preserved unchanged through
-    version 6 of 2026-12-26 and version 7 of 2026-12-28, the edition
-    2026-12-28-v9) on
+    version 6 of 2026-12-26 and version 7 of 2026-12-28, now the edition
+    2026-12-30-v10) on
     mathdiscoveries.org/results/badkobeh-ochem-word-b5 (the sealed Challenge.lean
     docstrings retain the equivalent version 4 Theorem 1(A)-5(B) grouping). The
     library lemma factorsOfLen_eq_range_of_iet states the distinct-letters
