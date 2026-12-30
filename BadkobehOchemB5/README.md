@@ -12,7 +12,7 @@ avoidance, and the exact 5th-order `A005252` prefix-length recurrence.
 - **Library footprint:** `8` proof modules plus `Verify.lean` (`11,812` total lines in the
   library), with **`523`** public `theorem`/`lemma` declarations (`353` baseline + `170`
   additive v2 declarations; `0` private theorems), every one listed in `Verify.lean`.
-  `Sanity.lean` (definition tests and hypothesis-satisfiability witnesses for the compared statements)
+  `Sanity.lean` (definition tests, eight binder-inhabitation checks, and the `C3` hypothesis-satisfiability witness for `HasOddCycle G` in `b5_avoids_odd_cycle_xyx`)
   imports `Challenge` (testing the compared definitions and theorem hypotheses) and is not imported by the library.
 - **Axiom & hygiene receipt:** `0` `sorry`, `0` `admit`, `0` custom `axiom`, `0` `native_decide`,
   `0` `unsafe`/`implemented_by`/`@[extern]`; standard 3 axioms only. The per-declaration axiom
@@ -34,7 +34,7 @@ avoidance, and the exact 5th-order `A005252` prefix-length recurrence.
 | `BadkobehOchemB5/SharpCriticalExponent.lean` | 1,256 | 30 | **v2 (additive):** Sharp second-order critical-exponent upper bound `|w| / p < (5 + √5) / 4 - (7 - √5) / (8 * p)` and strict deficit bound `(7 - √5) / 4 < φ * p - 2 * (|w| - p)` via pure-kernel `rfl` certification of `summarySharpE` on all 336 `seedBucket` summaries + `p_0 ≥ 41` analytic bound, exact Fibonacci closed form `1 / φ ^ (11 + 6 * j)` on `k = 6 + 6 * j` of `extremalSeedSummary`, exact deficit infimum `(7 - √5) / 4` (not attained), exact asymptotic critical exponent `E*(b_5) = (5 + √5) / 4`, and `Irrational (critExp b5)`. |
 | `BadkobehOchemB5/StructuralProperties.lean` | 1,000 | 56 | **v2 (additive):** Geometric reversal + `(3 ↔ 4)` symmetry via `invS(x) = φ / 2 - x` (`b5_language_rev_swap34_invariant`), word-specific five-letter factorization `g_fib = σ_{01} ∘ π_3` (which pairs with the general 3-IET Sturmian morphism theorem of Arnoux et al. 2008 and Lenz–Masáková–Pelantová 2011, Thm. 3) and ternary 3-IET factor complexity `factorComplexity pi3B5 n = 2 * n + 1`, unbounded balance defect (`b5_not_C_balanced` for every `C : ℕ` via integer `(-1)`-eigenvector `ψ`), Badkobeh–Ochem Theorem 1 `F_5` avoidance (`b5_avoids_F5`), and exact 5th-order `A005252` prefix-length recurrence (`fB5_iter_length_rec`). |
 | `BadkobehOchemB5/Verify.lean` | 555 | 0 | Imports `BadkobehOchemB5` and runs `#print axioms` on **100% (`523 / 523`)** of all `theorem` and `lemma` declarations across all 8 proof modules. |
-| `BadkobehOchemB5/Sanity.lean` | — | 114 | Imports `Challenge`: affirmative and negative tests of the compared `Challenge` definitions and a hypothesis-satisfiability witness for every compared theorem with hypotheses. Not imported by the library. |
+| `BadkobehOchemB5/Sanity.lean` | — | 114 | Imports `Challenge`: affirmative and negative tests of the compared `Challenge` definitions, eight binder-inhabitation checks (supplying natural-number or list values and concluding `True`), and the single substantive hypothesis-satisfiability witness using `C3` for `HasOddCycle G` in `b5_avoids_odd_cycle_xyx`. Not imported by the library. |
 
 ---
 
