@@ -61,12 +61,18 @@ sources:
       sealed docstrings in Challenge.lean retain the equivalent version 4
       Theorem 1(A)-5(B) grouping, crosswalked in README.md), and the Lean work
       formalizes them; the formalization presents no result that the paper does
-      not. Versions 6 and 7 changed only the title, prose, citations, and
-      repository pointers: all 22 numbered statements, tables, figures, Lean files, and
-      the Section 4 computation script and its emitted exact values are
-      unchanged from version 5 through version 7, so the script and values
-      shipped under paper/ in the public repository for the edition
-      2026-12-30-v10 are those of version 5. The prior-work reading log
+      not. Comparing the released snapshots version 5 (2026-12-07), version 6
+      (2026-12-26, website edition 2026-12-26-v7), and version 7 (2026-12-28,
+      website editions 2026-12-28-v8, 2026-12-28-v9, and 2026-12-30-v10),
+      versions 6 and 7 changed only the title, prose, citations, verification
+      digests, and repository pointers: all 22 numbered statements, tables,
+      figures, Section 4 computations and emitted exact values, and Lean
+      theorem statements, definitions, and proofs are unchanged across those
+      snapshots, whereas this packet updates Mathlib imports, comments, and
+      documentation (and paper/ updates a table-number comment in the
+      computation script without changing its computations or emitted values,
+      which remain those of version 5 for edition 2026-12-30-v10). The
+      prior-work reading log
       (litsearch/searchlog.md, mirrored under paper/ in the public repository)
       gained its last search on 2026-12-10 and its last edits on 2026-12-18,
       both after version 5 first appeared and before version 6, and its entries

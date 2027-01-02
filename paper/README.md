@@ -24,7 +24,8 @@ These files belong to the edition 2026-12-30-v10 of the paper.
 
 ## Checksums
 
-`SHA256SUMS` covers the files in this folder and its subfolders except this `README.md` and `SHA256SUMS` itself. Check them here with `shasum -a 256 -c SHA256SUMS`. These files are copies that differ from the originals the paper was built with:
+`SHA256SUMS` covers the files that were laid into this folder and its subfolders for the paper, except this `README.md` and `SHA256SUMS` itself. A file here that it does not list comes with the Lean package. Check them here with `shasum -a 256 -c SHA256SUMS`. These files are copies that differ from the originals the paper was built with:
 
 - `numbers.json`: the name of the file format is neutral and notes of the build are left out. SHA-256 of the original: `9419569621a16c7684dd170e9d11d518cdcf4feca1bcfd99f67b8923b92f75a5`; of this copy: `69060091821376cd5bc7c654f6b84ac38752c04199f07a52ebb36073bad11650`.
-- `ouropen_emit.py`: internal names in comments and messages are neutral, and the output always goes beside the script. SHA-256 of the original: `0bcafde5bc4b064e653447c4e60af675ec2b057176fc30af0dc08daf4e996f86`; of this copy: `e1553267f5098a3420059092aaa1e44075f93c3f0bb846ebfc4653fae0a0cb87`.
+- `ouropen_emit.py`: internal names in comments and messages are neutral, and where no path is given the output goes beside the script. SHA-256 of the original: `0bcafde5bc4b064e653447c4e60af675ec2b057176fc30af0dc08daf4e996f86`; of this copy: `e1553267f5098a3420059092aaa1e44075f93c3f0bb846ebfc4653fae0a0cb87`.
+- `compute.py`: the descriptions are those of the corrected paper; the code is the same. SHA-256 of the original: `f15e8ecf5ef83f8814b9b78361ffd190f9d90c13aa273ec7d81e813512d1600f`; of this copy: `25718b235cd7b0bf7339ddd5c85b2ac57fa04296c6d083a4b66cc2211c8e2311`.

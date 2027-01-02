@@ -4,9 +4,9 @@
   "files": [
     {
       "path": ".zenodo.json",
-      "source_sha256": "56c1f55faaaf18591827a6379a9bceaeb2d963ab5da2cbd1aa71016790b92e07",
+      "source_sha256": "37576e2735e986881873b6a184d24acf674d40128f585e3c8bc1b9b9471de1a7",
       "source_lines": 229,
-      "reader_sha256": "8dbfaaa0a0e668115a371cf766dc5dbb11c3cab1e1179020516b4233a5474bd7",
+      "reader_sha256": "047031abac3bbe7fcc8e58a2ba34ec763a3cf64e06fd426b93b2955c69ffde1f",
       "reader_lines": 269,
       "summary": "standalone reader metadata export"
     },
@@ -20,7 +20,7 @@
     },
     {
       "path": "BadkobehOchemB5/receipt.json",
-      "source_sha256": "a93fafd8595b00271ecda8a221448fa8f69ed40b458dbe95fbf8c4baf8bd8455",
+      "source_sha256": "a8542785119f18978c28fd7ce65c27b811932382a1ea22572d45b1c54f282234",
       "source_lines": 5955,
       "reader_sha256": "b3c5b98bdea35c4f6b51268f758b195d1cddb8fea8b0cdab744c6f9efe9371c2",
       "reader_lines": 5453,
@@ -410,18 +410,18 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "ac28c83540a2e8d5ca078dc94fb21bd3d8503404056000378d1745b9aae478c9",
+      "source_sha256": "f685d1f143664819ff787530c3dc0eeef4b5cbb310ae999b93c1bd5a978cbce4",
       "source_lines": 98,
-      "reader_sha256": "b3389fa879713a27a0c815c18bcb94ad8fb08c5cdbf0c204a5e8fba741110ee5",
+      "reader_sha256": "83e6a0b8f7a0789256072cb10dff06052cacabc0e0c75a412e76142823719379",
       "reader_lines": 100,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "dadefd1b2c1ba1a7afd8ef8ce7a85a4be0354178dcf698397e7c49f9171c672b",
-      "source_lines": 1039,
-      "reader_sha256": "46838f73f098ddf6c38556f7945b4dd6b3ee408e1d4080808c1a449109dda3cb",
-      "reader_lines": 980,
+      "source_sha256": "5e72582c611b8dcc4a5c3595f06bf042c34db368dded0a142ef90e83be995cc6",
+      "source_lines": 1045,
+      "reader_sha256": "e94089c264d029a51e83d54fcaef5702903eb2e0bc0c04f1e637854c33e3e931",
+      "reader_lines": 986,
       "summary": "standalone reader metadata export; claim counts taken from the audit receipt"
     }
   ]

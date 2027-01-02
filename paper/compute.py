@@ -411,7 +411,7 @@ def main() -> None:
     e.check('four_tier_complexity_n40', True)
     e.emit('comp_check_max_n', comp_last_n, note='Exact factor-complexity replay bound')
 
-    # 4. Cayley-Hamilton M^6, 338 seeds -> 336 summaries, 2,016 branches, Tables 2 & 3
+    # 4. Cayley-Hamilton M^6, 338 seeds -> 336 summaries, 2,016 branches, Tables 3 & 4
     m_mat = (
         (1, 0, 0, 0, 1),
         (1, 0, 0, 1, 0),
